@@ -6,21 +6,21 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MORI-IO Introduction &mdash; MORI 0.1.0 documentation</title>
+  <title>MORI-IO Introduction &mdash; MORI development (75550924) documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/documentation_options.js?v=2864689e"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="MORI-VIZ (Visualizer)" href="PROFILER.html" />
-    <link rel="prev" title="MORI-IR Guide" href="MORI-IR-GUIDE.html" /> 
+    <link rel="next" title="MORI-IO Benchmark" href="MORI-IO-BENCHMARK.html" />
+    <link rel="prev" title="CCO point-to-point benchmarks" href="cco-benchmarks.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -44,147 +44,44 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#requirements">Requirements</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#installation-methods">Installation Methods</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="installation.html#from-source">From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Install MORI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#environment-variables">Environment Variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#verification">Verification</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#troubleshooting">Troubleshooting</a></li>
+<p class="caption" role="heading"><span class="caption-text">MORI-EP</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="MORI-EP-GUIDE.html">User guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ep_backends.html">Choosing an API and backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MORI-EP-BENCHMARK.html">Benchmark</a></li>
+<li class="toctree-l1"><a class="reference internal" href="EPv2_PERF.html">V1 vs V2 inter-node performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rdma_bandwidth_utilization.html">RDMA bandwidth in the kernels</a></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#mori-ep-dispatch-and-combine">MORI-EP: Dispatch and Combine</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#mori-io-point-to-point-transfers">MORI-IO: Point-to-Point Transfers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#mori-shmem-symmetric-memory">MORI Shmem: Symmetric Memory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#mori-ir-device-bitcode-for-gpu-kernels">MORI-IR: Device Bitcode for GPU Kernels</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#profiling-with-mori-viz">Profiling with MORI-VIZ</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#next-steps">Next Steps</a></li>
+<p class="caption" role="heading"><span class="caption-text">MORI-FUSED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="MORI-CCO-FUSED-OPS-GUIDE.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-gemm-ar.html">GEMM + all-reduce</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-gemm-rs.html">GEMM + reduce-scatter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-gemm-a2a.html">GEMM + all-to-all</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-gemm-ag.html">GEMM + all-gather</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-ag-gemm.html">All-gather + GEMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-a2a-gemm.html">All-to-all + GEMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-mega-moe.html">Dispatch + MoE + combine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-hooks.html">Attaching your own GEMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-tests-and-benchmarks.html">Tests and benchmarks</a></li>
 </ul>
-</li>
+<p class="caption" role="heading"><span class="caption-text">MORI-SHMEM</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="MORI-SHMEM-GUIDE.html">SHMEM guide</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">User Guides</span></p>
+<p class="caption" role="heading"><span class="caption-text">MORI-CCO</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="MORI-CCO-GUIDE.html">CCO guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cco-device-api.html">Device API for FlyDSL and Triton</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cco-examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cco-benchmarks.html">Benchmarks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">MORI-IO</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="MORI-EP-GUIDE.html">MORI-EP User Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#quick-reference">Quick Reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#kernel-types">1. Kernel Types</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#configuration">2. Configuration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#epdispatchcombineconfig">EpDispatchCombineConfig</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#operator-api">3. Operator API</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#epdispatchcombineop">EpDispatchCombineOp</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#dispatch">dispatch()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#combine">combine()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#split-dispatch-combine-send-recv">Split dispatch/combine (send + recv)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#reset">reset()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#get-dispatch-src-token-pos">get_dispatch_src_token_pos()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#get-registered-combine-input-buffer">get_registered_combine_input_buffer()</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#standard-moe-compatibility-deepep">4. Standard MoE Compatibility (DeepEP)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#dispatch-standard-moe">dispatch_standard_moe()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#combine-standard-moe">combine_standard_moe()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#convert-dispatch-output">convert_dispatch_output()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#convert-combine-input">convert_combine_input()</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#initialization">5. Initialization</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#method-1-pytorch-process-group-recommended">Method 1: PyTorch Process Group (Recommended)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#method-2-unique-id-no-pytorch-distributed">Method 2: Unique ID (No PyTorch Distributed)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#launch-configuration">6. Launch Configuration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#manual-mode-default">Manual Mode (Default)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#auto-mode">Auto Mode</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#complete-example">7. Complete Example</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#environment-variables">8. Environment Variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#benchmarking">9. Benchmarking</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#intra-node">Intra-node</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#inter-node">Inter-node</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#reference-performance-deepseek-v3-config">Reference Performance (DeepSeek V3 config)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#tuning">10. Tuning</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#overview">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#tuning-config-files">Tuning Config Files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#intra-node-tuning">Intra-node Tuning</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#inter-node-tuning">Inter-node Tuning</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-GUIDE.html#tuning-on-a-new-gpu-platform">Tuning on a New GPU Platform</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#profiling-with-mori-viz">11. Profiling with MORI-VIZ</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#framework-integration">12. Framework Integration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#build-options">Build Options</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-GUIDE.html#source-files">Source Files</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="MORI-SHMEM-GUIDE.html">MORI Shmem Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#quick-reference">Quick Reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#concepts">1. Concepts</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#symmetric-memory">Symmetric Memory</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#processing-element-pe">Processing Element (PE)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#symmetric-heap">Symmetric Heap</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#initialization">2. Initialization</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#method-1-pytorch-process-group-recommended">Method 1: PyTorch Process Group (Recommended)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#method-2-unique-id-no-pytorch-distributed">Method 2: Unique ID (No PyTorch Distributed)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#method-3-mpi-communicator-c-mpi-environments">Method 3: MPI Communicator (C++ / MPI environments)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#initialization-comparison">Initialization Comparison</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#finalization">Finalization</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#query-apis">3. Query APIs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#memory-management">4. Memory Management</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#allocating-symmetric-memory">Allocating Symmetric Memory</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#freeing-symmetric-memory">Freeing Symmetric Memory</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#registering-existing-buffers">Registering Existing Buffers</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#p2p-address-translation">5. P2P Address Translation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#synchronization">6. Synchronization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#hip-module-init-triton-integration">7. HIP Module Init (Triton Integration)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#initialization-flags">8. Initialization Flags</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#environment-variables">Environment Variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-SHMEM-GUIDE.html#source-files">Source Files</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="MORI-IR-GUIDE.html">MORI-IR Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IR-GUIDE.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IR-GUIDE.html#architecture">Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IR-GUIDE.html#host-side-python-api">1. Host-Side Python API</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-IR-GUIDE.html#mori-ir-framework-agnostic"><code class="docutils literal notranslate"><span class="pre">mori.ir</span></code> (framework-agnostic)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-IR-GUIDE.html#mori-ir-triton-triton-specific-reference-backend"><code class="docutils literal notranslate"><span class="pre">mori.ir.triton</span></code> (Triton-specific reference backend)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IR-GUIDE.html#device-bitcode">2. Device Bitcode</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IR-GUIDE.html#device-functions">3. Device Functions</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-IR-GUIDE.html#query">Query</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-IR-GUIDE.html#point-to-point">Point-to-Point</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-IR-GUIDE.html#putnbi-thread-warp-block">PutNbi (Thread / Warp / Block)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-IR-GUIDE.html#putnbi-with-signal">PutNbi with Signal</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-IR-GUIDE.html#immediate-put">Immediate Put</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-IR-GUIDE.html#atomics">Atomics</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-IR-GUIDE.html#wait">Wait</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-IR-GUIDE.html#synchronization">Synchronization</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IR-GUIDE.html#integration-example-triton">4. Integration Example: Triton</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IR-GUIDE.html#integration-example-raw-bitcode-no-framework">5. Integration Example: Raw Bitcode (no framework)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IR-GUIDE.html#bitcode-jit-compilation">6. Bitcode JIT Compilation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IR-GUIDE.html#examples">7. Examples</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IR-GUIDE.html#testing">8. Testing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IR-GUIDE.html#known-limitations">Known Limitations</a></li>
-</ul>
-</li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">MORI-IO Introduction</a><ul>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">IO guide</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#table-of-contents">Table of Contents</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#design-concepts">Design &amp; Concepts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#workflow">Workflow</a></li>
@@ -192,106 +89,61 @@
 <li class="toctree-l2"><a class="reference internal" href="#python-api-quick-reference">Python API Quick Reference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#example-basic-read-write">Example: Basic Read/Write</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#environment-configuration">Environment &amp; Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#source-files">Source Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sharing-nics-with-mori-ep">Sharing NICs with MoRI EP</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#check-first">Check first</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#settings">Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#measured">Measured</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#counters">Counters</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="PROFILER.html">MORI-VIZ (Visualizer)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="PROFILER.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="PROFILER.html#overview">Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="PROFILER.html#instrumentation">Instrumentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="PROFILER.html#include-headers">1. Include Headers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="PROFILER.html#define-profiler-context">2. Define Profiler Context</a></li>
-<li class="toctree-l3"><a class="reference internal" href="PROFILER.html#add-trace-points">3. Add Trace Points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#known-issues">Known Issues</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ainic-firmware-retransmitted-rdma-reads-lose-data-or-fail-the-qp">AINIC firmware: retransmitted RDMA READs lose data or fail the QP</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="PROFILER.html#build-code-generation">Build &amp; Code Generation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="PROFILER.html#enabling-the-profiler">Enabling the Profiler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="PROFILER.html#code-generation">Code Generation</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="PROFILER.html#python-analysis">Python Analysis</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="PROFILER.html#device-side-elapsed-time-measurement">Device-side Elapsed Time Measurement</a></li>
-<li class="toctree-l3"><a class="reference internal" href="PROFILER.html#viewing-the-trace">Viewing the Trace</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="PROFILER.html#best-practices">Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#simulation-mode">Simulation Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#profiling-mori-io-with-roctx-markers">Profiling MORI-IO with ROCTX Markers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#source-files">Source Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#nic-fault-injection-test-builds">NIC fault injection (test builds)</a></li>
 </ul>
 </li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="MORI-IO-BENCHMARK.html">Benchmark</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">MORI-UMBP</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="MORI-EP-BENCHMARK.html">MORI-EP Benchmark</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-BENCHMARK.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-BENCHMARK.html#intra-node">Intra-node</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-BENCHMARK.html#profiling-intranode-kernels">Profiling intranode kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-configuration.html">Configuration and environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-pure-ssd-mode.html">Pure-SSD mode and multi-drive tiers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-numa-tier-placement.html">NUMA placement for a DRAM tier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-ualink-fabric.html">UALink fabric</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp/native-l1-cross-tray.html">Native L1 cross-tray sharing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp/multipart-fabric-dram.html">Multipart FABRIC DRAM pools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp/l1-writeback-reservations.html">L1 writeback reservations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp/l1-sdma-copy.html">L1 peer copies with batched SDMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-pool-rules.html">Pool rules: per-pool management policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-pool-rules-tuning.html">Tuning pool rules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-kv-indexer-export.html">KV indexer export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-monitoring.html">Monitoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MORI-UMBP-PD-BENCHMARK.html">PD disaggregation benchmark</a></li>
+<li class="toctree-l1"><a class="reference internal" href="UMBP-TIER-MANAGEMENT-BENCHMARK.html">Tier-management benchmark</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-simulation.html">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-calibration.html">Calibration</a></li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-EP-BENCHMARK.html#inter-node">Inter-node</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-BENCHMARK.html#nic-selection">NIC Selection</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-BENCHMARK.html#bandwidth-computation">Bandwidth Computation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-BENCHMARK.html#rdma-bandwidth">RDMA bandwidth</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="MORI-EP-BENCHMARK.html#algo-bw-vs-physical-bw">Algo BW vs Physical BW</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-BENCHMARK.html#nvl-xgmi-bandwidth">NVL / XGMI bandwidth</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-BENCHMARK.html#why-deepep-and-mori-rdma-token-counts-are-equivalent">Why DeepEP and Mori RDMA token counts are equivalent</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-BENCHMARK.html#combine">Combine</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-BENCHMARK.html#reference-print-bw-values-py">Reference: <code class="docutils literal notranslate"><span class="pre">print_bw_values.py</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-BENCHMARK.html#profiling-internode-kernels">Profiling Internode Kernels</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-EP-BENCHMARK.html#analyzing-traces-with-analyze-ep-kernel-trace-py">Analyzing traces with <code class="docutils literal notranslate"><span class="pre">analyze_ep_kernel_trace.py</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="MORI-IO-BENCHMARK.html">MORI-IO Benchmark</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IO-BENCHMARK.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IO-BENCHMARK.html#benchmark-commands">Benchmark Commands</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IO-BENCHMARK.html#benchmark-arguments">Benchmark Arguments</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IO-BENCHMARK.html#results-thor2-rdma-read">Results: Thor2 RDMA Read</a></li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IO-BENCHMARK.html#results-thor2-rdma-write">Results: Thor2 RDMA Write</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-IO-BENCHMARK.html#message-size-sweep">Message Size Sweep</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-IO-BENCHMARK.html#batch-size-sweep">Batch Size Sweep</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="MORI-IO-BENCHMARK.html#results-cx7-rdma-batch-size-1">Results: CX7 RDMA (Batch Size = 1)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="MORI-IO-BENCHMARK.html#write">Write</a></li>
-<li class="toctree-l3"><a class="reference internal" href="MORI-IO-BENCHMARK.html#read">Read</a></li>
-</ul>
-</li>
-</ul>
-</li>
+<p class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="PROFILER.html">MORI-VIZ kernel profiler</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="api/communication.html">Communication APIs</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api/communication.html#mori-ep-expert-parallelism">MORI-EP (Expert Parallelism)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/communication.html#mori-shmem-symmetric-memory">MORI Shmem (Symmetric Memory)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/communication.html#mori-io-point-to-point-i-o">MORI-IO (Point-to-Point I/O)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/communication.html#mori-ir-device-bitcode-integration">MORI-IR (Device Bitcode Integration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/communication.html">Communication APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/profiler.html">Profiler API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/umbp.html">UMBP master client</a></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="api/profiler.html">MORI-VIZ Kernel Profiler</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api/profiler.html#requirements">Requirements</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/profiler.html#usage">Usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/profiler.html#export-to-perfetto">export_to_perfetto</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/profiler.html#c-profiler-apis">C++ Profiler APIs</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="api/umbp.html">UMBP Master Client</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api/umbp.html#starting-the-master-server">Starting the Master Server</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/umbp.html#umbptiertype">UMBPTierType</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/umbp.html#umbpexternalkvnodematch">UMBPExternalKvNodeMatch</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/umbp.html#umbpmasterclient">UMBPMasterClient</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/umbp.html#cache-hit-tracking">Cache Hit Tracking</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/umbp.html#finding-hot-kv-blocks-the-typical-workflow">Finding hot KV blocks (the typical workflow)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/umbp.html#lifetime-cumulative-not-a-rate">Lifetime cumulative — not a rate</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/umbp.html#umbpexternalkvhitcountentry">UMBPExternalKvHitCountEntry</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/umbp.html#usage-examples">Usage Examples</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/umbp.html#end-to-end-example">End-to-End Example</a></li>
-</ul>
-</li>
+<p class="caption" role="heading"><span class="caption-text">Developer Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="MORI_JIT_ARCHITECTURE.html">JIT compilation framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MORI_JIT_V2_DESIGN.html">JIT v2 (in Chinese)</a></li>
 </ul>
 
         </div>
@@ -324,20 +176,24 @@
 <section id="table-of-contents">
 <h2>Table of Contents<a class="headerlink" href="#table-of-contents" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="#design--concepts"><span class="xref myst">Design &amp; Concepts</span></a></p></li>
-<li><p><a class="reference internal" href="#workflow"><span class="xref myst">Workflow</span></a></p></li>
-<li><p><a class="reference internal" href="#architecture"><span class="xref myst">Architecture</span></a></p></li>
-<li><p><a class="reference internal" href="#python-api-quick-reference"><span class="xref myst">Python API Quick Reference</span></a></p></li>
-<li><p><a class="reference internal" href="#example-basic-readwrite"><span class="xref myst">Example: Basic Read/Write</span></a></p></li>
-<li><p><a class="reference internal" href="#environment--configuration"><span class="xref myst">Environment &amp; Configuration</span></a></p></li>
-<li><p><a class="reference internal" href="#source-files"><span class="xref myst">Source Files</span></a></p></li>
+<li><p><a class="reference internal" href="#design-concepts">Design &amp; Concepts</a></p></li>
+<li><p><a class="reference internal" href="#workflow">Workflow</a></p></li>
+<li><p><a class="reference internal" href="#architecture">Architecture</a></p></li>
+<li><p><a class="reference internal" href="#python-api-quick-reference">Python API Quick Reference</a></p></li>
+<li><p><a class="reference internal" href="#example-basic-read-write">Example: Basic Read/Write</a></p></li>
+<li><p><a class="reference internal" href="#environment-configuration">Environment &amp; Configuration</a></p></li>
+<li><p><a class="reference internal" href="#sharing-nics-with-mori-ep">Sharing NICs with MoRI EP</a></p></li>
+<li><p><a class="reference internal" href="#known-issues">Known Issues</a></p></li>
+<li><p><a class="reference internal" href="#simulation-mode">Simulation Mode</a></p></li>
+<li><p><a class="reference internal" href="#profiling-mori-io-with-roctx-markers">Profiling MORI-IO with ROCTX Markers</a></p></li>
+<li><p><a class="reference internal" href="#source-files">Source Files</a></p></li>
 </ul>
 </section>
 <section id="design-concepts">
 <h2>Design &amp; Concepts<a class="headerlink" href="#design-concepts" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><strong>IOEngine</strong>: The primary interface for interacting with MORI-IO. It abstracts low-level details of P2P communications and provides high-level APIs for engine registration, memory registration, P2P transfer, etc.</p></li>
-<li><p><strong>Backend</strong>: A backend represents and manages a specific transfer medium (e.g., RDMA, XGMI, TCP). It must be created before any data transfer can occur over that medium.</p></li>
+<li><p><strong>Backend</strong>: A backend represents and manages a specific transfer medium (e.g., RDMA, XGMI, FABRIC, OFI). It must be created before any data transfer can occur over that medium.</p></li>
 <li><p><strong>Engine Registration</strong>: Before two engines can communicate, the remote engine must be registered with the local engine. This establishes the necessary context for initiating data transfers between them.</p></li>
 <li><p><strong>Memory Registration</strong>: Application memory must be registered with a local engine before it can participate in data transfer. This ensures the engine can access and manage the memory efficiently during communication.</p></li>
 <li><p><strong>Read/Write</strong>: One-sided transfer operations initiated by the initiator engine without active involvement from the target engine. These operations can move data directly between registered memory regions.</p></li>
@@ -348,7 +204,7 @@
 <section id="workflow">
 <h2>Workflow<a class="headerlink" href="#workflow" title="Link to this heading"></a></h2>
 <p>The image below shows a typical workflow of using MORI-IO.</p>
-<img src="mori_io_workflow.jpg">
+<p><img alt="MORI-IO workflow" src="_images/mori_io_workflow.jpg" /></p>
 </section>
 <section id="architecture">
 <h2>Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h2>
@@ -369,17 +225,17 @@
 <td><p>Exchanges metadata on the critical path of transfers (e.g., remote engine completion notifications). Uses RDMA network to minimize performance penalty.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Data Plane</strong></p></td>
-<td><p>Transfers bulk data. Supported transports: RDMA, XGMI, TCP.</p></td>
+<td><p>Transfers bulk data. Supported transports: RDMA, XGMI, FABRIC, OFI. TCP exists only in <a class="reference internal" href="#simulation-mode">simulation mode</a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Metadata Store</strong></p></td>
 <td><p>Manages per-engine metadata. Each engine manages its own metadata (no centralized store).</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Transport Store</strong></p></td>
-<td><p>Manages multiple transfer backends (RDMA, TCP, XGMI). Provides failover if one backend is in a failure state.</p></td>
+<td><p>Manages multiple transfer backends (RDMA, XGMI, FABRIC, OFI). Provides failover if one backend is in a failure state.</p></td>
 </tr>
 </tbody>
 </table>
-<img src="mori_io_arch.png">
+<p><img alt="MORI-IO architecture" src="_images/mori_io_arch.png" /></p>
 </section>
 <section id="python-api-quick-reference">
 <h2>Python API Quick Reference<a class="headerlink" href="#python-api-quick-reference" title="Link to this heading"></a></h2>
@@ -427,7 +283,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BackendType</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Unknown</span></code>, <code class="docutils literal notranslate"><span class="pre">XGMI</span></code>, <code class="docutils literal notranslate"><span class="pre">RDMA</span></code>, <code class="docutils literal notranslate"><span class="pre">TCP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Unknown</span></code>, <code class="docutils literal notranslate"><span class="pre">XGMI</span></code>, <code class="docutils literal notranslate"><span class="pre">RDMA</span></code>, <code class="docutils literal notranslate"><span class="pre">TCP</span></code> (simulation mode only), <code class="docutils literal notranslate"><span class="pre">FABRIC</span></code>, <code class="docutils literal notranslate"><span class="pre">OFI</span></code> (needs MORI built with libfabric)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MemoryLocationType</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Unknown</span></code>, <code class="docutils literal notranslate"><span class="pre">CPU</span></code>, <code class="docutils literal notranslate"><span class="pre">GPU</span></code></p></td>
@@ -452,16 +308,22 @@
 <td><p>Get engine descriptor for remote registration</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">create_backend(type,</span> <span class="pre">config)</span></code></p></td>
-<td><p>Create RDMA/XGMI/TCP backend</p></td>
+<td><p>Create an RDMA, XGMI, FABRIC or OFI backend (TCP only in simulation mode)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">remove_backend(type)</span></code></p></td>
 <td><p>Remove a backend</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">register_remote_engine(desc)</span></code></p></td>
-<td><p>Register a remote engine</p></td>
+<td><p>Register a remote engine. A key already registered for another process, e.g. a peer that restarted under its key, is deregistered first, as by <code class="docutils literal notranslate"><span class="pre">deregister_remote_engine</span></code>, with a warning. Each engine draws a random <code class="docutils literal notranslate"><span class="pre">incarnation</span></code> when it is created, so this holds even when the restarted peer has the same address, port and pid. Registering the description it has again changes nothing, nor does one of the same engine taken before it bound its port. Registrations and deregistrations of one key run one at a time.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deregister_remote_engine(desc)</span></code></p></td>
-<td><p>Deregister a remote engine</p></td>
+<td><p>Deregister a remote engine. Over RDMA this fences it and at once unfences it: every QP to it is cut and its in-flight transfers fail, sessions to it report <code class="docutils literal notranslate"><span class="pre">alive()</span></code> False, its routes, memory regions, cached sessions and received notifications are forgotten, and its queued <code class="docutils literal notranslate"><span class="pre">pop_peer_failure()</span></code> events are dropped. The cut QPs are destroyed after <code class="docutils literal notranslate"><span class="pre">MORI_IO_FENCE_RELEASE_DELAY_MS</span></code>, and the engine is told in the background which were cut, so if it is still up it rebuilds its ends on its next transfer. To reconnect, for example after the peer restarted under the same key, register it again: new sessions get new QPs and fetch its memory regions anew. Connection builds to it already under way are waited out. An engine the application fenced stays fenced: deregistering it does not unfence it. A description of an engine the key was since registered over is ignored, with a warning, so a late cleanup of a restarted peer leaves its replacement connected. Over XGMI, sessions to it report <code class="docutils literal notranslate"><span class="pre">alive()</span></code> False and refuse transfers, its cached sessions are forgotten, and the IPC mappings of its memory are closed once the transfers already issued have finished (they complete, unlike over RDMA); a session made after registering it again maps its memory anew.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fence_remote_engine(engine_key)</span></code></p></td>
+<td><p>Cut a peer off from this engine’s memory so buffers it was writing into can be reused. Returns a <code class="docutils literal notranslate"><span class="pre">FenceResult</span></code>; only trust it when <code class="docutils literal notranslate"><span class="pre">ok</span></code> is set (<code class="docutils literal notranslate"><span class="pre">endpoints_failed</span> <span class="pre">==</span> <span class="pre">0</span></code>, and <code class="docutils literal notranslate"><span class="pre">peer_known</span></code>: this engine had a connection with the key or has it registered, so a mistyped key is not ok). A known key can still be another peer’s; a caller that cannot rule that out should also expect <code class="docutils literal notranslate"><span class="pre">endpoints_fenced</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>. Only RDMA connections can be cut: once XGMI, fabric or OFI could have handed a peer access to this engine’s memory (a mapping, an import or a key, which outlive deregistration), the fence reports that path as a failed endpoint, so <code class="docutils literal notranslate"><span class="pre">ok</span></code> stays false. The peer stays fenced (refused in both directions) until <code class="docutils literal notranslate"><span class="pre">unfence_remote_engine</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">unfence_remote_engine(engine_key)</span></code></p></td>
+<td><p>Let a fenced peer connect again; returns whether it was fenced. Call once nothing the peer still has in flight can reach buffers that were handed out. Does no network I/O: the peer is told in the background (best effort) and reconnects on its next transfer</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">register_memory(ptr,</span> <span class="pre">size,</span> <span class="pre">device_id,</span> <span class="pre">mem_loc)</span></code></p></td>
 <td><p>Register memory by raw pointer</p></td>
@@ -492,6 +354,9 @@
 </tr>
 </tbody>
 </table>
+<p>The engine and session methods release the GIL while they run, so other Python threads go on
+while one of them waits on a peer, on a memory registration or on another thread’s backend
+change.</p>
 <p><strong>TransferStatus methods:</strong></p>
 <table class="docutils align-default">
 <thead>
@@ -507,7 +372,7 @@
 <td><p>Transfer completed successfully</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Failed()</span></code></p></td>
-<td><p>Transfer failed</p></td>
+<td><p>Transfer failed. Over RDMA it reports only once none of the transfer’s WRs can still move data, so its buffers may then be reused. Exception: when a submission gives up and has to move a QP to the error state, RDMA WRITE packets already on the wire can still land in the remote buffer shortly after; only a fence on the receiving side closes that window</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Code()</span></code></p></td>
 <td><p>Get status code</p></td>
@@ -520,6 +385,14 @@
 </tr>
 </tbody>
 </table>
+<p>For FABRIC transfers, <code class="docutils literal notranslate"><span class="pre">TransferStatus.Message()</span></code> reports routing rejection reasons and the
+specific HIP call and error when a remote memory import fails. Registration failures appear
+in logs; when another backend is selected, an INFO log gives the Fabric reason and the fallback.</p>
+<p>If a FABRIC event query fails after submission, <code class="docutils literal notranslate"><span class="pre">Message()</span></code> reports the error while
+the status stays <code class="docutils literal notranslate"><span class="pre">IN_PROGRESS</span></code> until HIP confirms that the stream has drained.
+Use C++ <code class="docutils literal notranslate"><span class="pre">WaitFor(timeoutMs)</span></code> for bounded polling. Keep the status, engine and both
+buffers alive while the transfer is pending. A persistent GPU fault can block
+<code class="docutils literal notranslate"><span class="pre">Wait()</span></code> indefinitely. A timeout alone does not make the buffers safe to reuse.</p>
 </section>
 <section id="example-basic-read-write">
 <h2>Example: Basic Read/Write<a class="headerlink" href="#example-basic-read-write" title="Link to this heading"></a></h2>
@@ -530,10 +403,10 @@
 <span class="p">)</span>
 
 <span class="c1"># Create engines on initiator and target</span>
-<span class="n">config</span> <span class="o">=</span> <span class="n">IOEngineConfig</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s2">&quot;127.0.0.1&quot;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">8080</span><span class="p">)</span>
-<span class="n">initiator</span> <span class="o">=</span> <span class="n">IOEngine</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;initiator&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">IOEngineConfig</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s2">"127.0.0.1"</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">8080</span><span class="p">)</span>
+<span class="n">initiator</span> <span class="o">=</span> <span class="n">IOEngine</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"initiator"</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
 <span class="n">config</span><span class="o">.</span><span class="n">port</span> <span class="o">=</span> <span class="mi">8081</span>
-<span class="n">target</span> <span class="o">=</span> <span class="n">IOEngine</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">&quot;target&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
+<span class="n">target</span> <span class="o">=</span> <span class="n">IOEngine</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"target"</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
 
 <span class="c1"># Create RDMA backends</span>
 <span class="n">rdma_config</span> <span class="o">=</span> <span class="n">RdmaBackendConfig</span><span class="p">(</span><span class="n">qp_per_transfer</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -548,8 +421,8 @@
 
 <span class="c1"># Register GPU tensors</span>
 <span class="n">size</span> <span class="o">=</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>  <span class="c1"># 1 MB</span>
-<span class="n">src_tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="p">(</span><span class="n">size</span><span class="p">,),</span> <span class="n">device</span><span class="o">=</span><span class="s2">&quot;cuda:0&quot;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
-<span class="n">dst_tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">&quot;cuda:1&quot;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+<span class="n">src_tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="p">(</span><span class="n">size</span><span class="p">,),</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cuda:0"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+<span class="n">dst_tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cuda:1"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
 <span class="n">initiator_mem</span> <span class="o">=</span> <span class="n">initiator</span><span class="o">.</span><span class="n">register_torch_tensor</span><span class="p">(</span><span class="n">dst_tensor</span><span class="p">)</span>
 <span class="n">target_mem</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">register_torch_tensor</span><span class="p">(</span><span class="n">src_tensor</span><span class="p">)</span>
 
@@ -585,16 +458,22 @@
 <td><p>Set MORI-IO log verbosity level</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RdmaBackendConfig.qp_per_transfer</span></code></p></td>
-<td><p>Queue pairs per transfer (default 1, increase for higher bandwidth; with multi-NIC these QPs are spread across NICs, so aim for ≥2 QP per NIC)</p></td>
+<td><p>Queue pairs per transfer (default 1, increase for higher bandwidth; with multi-NIC these QPs are spread across NICs, so aim for ≥2 QP per NIC). Env: <code class="docutils literal notranslate"><span class="pre">MORI_IO_QP_PER_TRANSFER</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RdmaBackendConfig.poll_cq_mode</span></code></p></td>
-<td><p>CQ polling mode: <code class="docutils literal notranslate"><span class="pre">POLLING</span></code> (busy-wait, lower latency) or <code class="docutils literal notranslate"><span class="pre">EVENT</span></code> (interrupt-driven)</p></td>
+<td><p>CQ polling mode: <code class="docutils literal notranslate"><span class="pre">POLLING</span></code> (busy-wait, lower latency) or <code class="docutils literal notranslate"><span class="pre">EVENT</span></code> (interrupt-driven). Env: <code class="docutils literal notranslate"><span class="pre">MORI_IO_POLL_CQ_MODE</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code>/<code class="docutils literal notranslate"><span class="pre">polling</span></code>, <code class="docutils literal notranslate"><span class="pre">1</span></code>/<code class="docutils literal notranslate"><span class="pre">event</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RdmaBackendConfig.post_batch_size</span></code></p></td>
+<td><p>WRs per <code class="docutils literal notranslate"><span class="pre">ibv_post_send</span></code> chain (default <code class="docutils literal notranslate"><span class="pre">-1</span></code> = auto). Env: <code class="docutils literal notranslate"><span class="pre">MORI_IO_POST_BATCH_SIZE</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RdmaBackendConfig.num_worker_threads</span></code></p></td>
+<td><p>Worker threads for batch posting (default <code class="docutils literal notranslate"><span class="pre">1</span></code>; ignored when multi-NIC forces inline posting, and for chunked transfers from host memory). Env: <code class="docutils literal notranslate"><span class="pre">MORI_IO_NUM_WORKER_THREADS</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RdmaBackendConfig.enable_notification</span></code></p></td>
-<td><p>Enable target-side completion notifications (default <code class="docutils literal notranslate"><span class="pre">True</span></code>)</p></td>
+<td><p>Enable target-side completion notifications (default <code class="docutils literal notranslate"><span class="pre">True</span></code>). Env: <code class="docutils literal notranslate"><span class="pre">MORI_IO_ENABLE_NOTIFICATION</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RdmaBackendConfig.enable_transfer_chunking</span></code></p></td>
-<td><p>Split a large single transfer into <code class="docutils literal notranslate"><span class="pre">chunk_bytes</span></code> chunks pipelined across QPs (default <code class="docutils literal notranslate"><span class="pre">False</span></code>). Lifts single-transfer bandwidth from single-outstanding (~28 GB/s) to NIC line rate. Forces single-thread inline posting (ignores <code class="docutils literal notranslate"><span class="pre">num_worker_threads</span></code>). Env: <code class="docutils literal notranslate"><span class="pre">MORI_IO_ENABLE_CHUNKING</span></code></p></td>
+<td><p>Split a large single transfer into <code class="docutils literal notranslate"><span class="pre">chunk_bytes</span></code> chunks pipelined across QPs (default <code class="docutils literal notranslate"><span class="pre">False</span></code>). Lifts single-transfer bandwidth from single-outstanding (~28 GB/s) to NIC line rate. With <code class="docutils literal notranslate"><span class="pre">num_worker_threads</span></code> &gt; 1 and GPU memory on the initiator, the worker threads post the chunks and segments are not merged; otherwise posting is inline. Env: <code class="docutils literal notranslate"><span class="pre">MORI_IO_ENABLE_CHUNKING</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RdmaBackendConfig.chunk_bytes</span></code></p></td>
 <td><p>Chunk size when chunking is on (default <code class="docutils literal notranslate"><span class="pre">65536</span></code> = 64 KB). Messages ≤ this are unchanged. Env: <code class="docutils literal notranslate"><span class="pre">MORI_IO_CHUNK_BYTES</span></code></p></td>
@@ -605,17 +484,409 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RdmaBackendConfig.num_nics_per_transfer</span></code></p></td>
 <td><p>Stripe a transfer across this many NICs (default <code class="docutils literal notranslate"><span class="pre">1</span></code>). Adaptive by memory type: GPU memory stays single-NIC (PCIe-bound); host memory stripes across NUMA-local NICs. Env: <code class="docutils literal notranslate"><span class="pre">MORI_IO_NUM_NICS_PER_TRANSFER</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IOEngineConfig.port</span> <span class="pre">=</span> <span class="pre">0</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_TC</span></code> / <code class="docutils literal notranslate"><span class="pre">MORI_IO_SL</span></code></p></td>
+<td><p>Traffic class (the IP TOS byte, DSCP × 4) and service level of the QPs on MORI’s ibverbs path: MORI-IO’s, and EP / shmem / CCO’s when they run over it. Each falls back to <code class="docutils literal notranslate"><span class="pre">MORI_RDMA_TC</span></code> / <code class="docutils literal notranslate"><span class="pre">MORI_RDMA_SL</span></code> (EP’s) when unset, so by default IO shares EP’s class; with neither set, the device default class and SL <code class="docutils literal notranslate"><span class="pre">0</span></code>. Each side sends with its own QPs’ values: set them in the processes on both sides. Invalid values are ignored without a warning. <code class="docutils literal notranslate"><span class="pre">MORI_IO_TC_DISABLE=1</span></code> leaves the traffic class to the device default. See <a class="reference internal" href="#sharing-nics-with-mori-ep">Sharing NICs with MoRI EP</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_QP_MAX_SEND_WR</span></code></p></td>
+<td><p>SQ depth of each IO QP in WRs (default <code class="docutils literal notranslate"><span class="pre">8192</span></code>, capped by the device; 32767 on ionic). A QP keeps at most this many WRs posted, and the transfers to one peer share its QPs: a post that finds the SQ full waits for completions, up to <code class="docutils literal notranslate"><span class="pre">MORI_IO_SQ_BACKOFF_TIMEOUT_US</span></code> (default 5 s), then fails the transfer. The post batch (<code class="docutils literal notranslate"><span class="pre">post_batch_size</span></code>) is clamped to it. It bounds the bytes in flight per peer: QPs per transfer × depth × WR size.</p></td>
+</tr>
+<tr class="row-even"><td><p>RC retry budget</p></td>
+<td><p>The RC QP retry attributes applied at RTS, bounded so an out-of-range value is ignored rather than failing QP setup. <code class="docutils literal notranslate"><span class="pre">MORI_IO_QP_TIMEOUT</span></code> (0–31, default <code class="docutils literal notranslate"><span class="pre">14</span></code>; local ACK timeout = <code class="docutils literal notranslate"><span class="pre">4.096us</span> <span class="pre">*</span> <span class="pre">2^timeout</span></code>; <code class="docutils literal notranslate"><span class="pre">0</span></code> disables it and lets an unresponsive peer stall indefinitely), <code class="docutils literal notranslate"><span class="pre">MORI_IO_QP_RETRY_CNT</span></code> (0–7, default <code class="docutils literal notranslate"><span class="pre">7</span></code>), <code class="docutils literal notranslate"><span class="pre">MORI_IO_QP_RNR_RETRY</span></code> (0–7, default <code class="docutils literal notranslate"><span class="pre">7</span></code>; <code class="docutils literal notranslate"><span class="pre">7</span></code> = retry RNR NAKs forever), <code class="docutils literal notranslate"><span class="pre">MORI_IO_QP_MIN_RNR_TIMER</span></code> (0–31, default <code class="docutils literal notranslate"><span class="pre">12</span></code>; IB-spec RNR NAK backoff). Each also honors a transport-wide <code class="docutils literal notranslate"><span class="pre">MORI_RDMA_QP_*</span></code> fallback (e.g. <code class="docutils literal notranslate"><span class="pre">MORI_RDMA_QP_TIMEOUT</span></code>) that tunes the shmem/CCO QPs sharing this path. The <code class="docutils literal notranslate"><span class="pre">MORI_IO_QP_*</span></code> name wins whenever it is set, including when its value is out of range — an invalid IO-specific value falls back to the built-in default, never to the <code class="docutils literal notranslate"><span class="pre">MORI_RDMA_QP_*</span></code> value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_QP_MAX_RD_ATOMIC</span></code></p></td>
+<td><p>RDMA READs (and atomics) each QP keeps in flight, applied as <code class="docutils literal notranslate"><span class="pre">max_rd_atomic</span></code> at RTS. Unset (the default) keeps the device limit; a value of <code class="docutils literal notranslate"><span class="pre">0</span></code>, or at or above the device limit, is ignored. The ionic driver rounds the value down to <code class="docutils literal notranslate"><span class="pre">2^k</span> <span class="pre">-</span> <span class="pre">1</span></code> (1, 3, 7, 15). Set it to <code class="docutils literal notranslate"><span class="pre">1</span></code> on AINIC firmware that mishandles retransmitted READs (see <a class="reference internal" href="#known-issues">Known Issues</a>). Also honors the transport-wide <code class="docutils literal notranslate"><span class="pre">MORI_RDMA_QP_MAX_RD_ATOMIC</span></code> fallback, like the RC retry attributes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_FAIL_ON_ASYNC_EVENT</span></code></p></td>
+<td><p>When enabled, a fatal verbs async event (QP/CQ/device fatal) fails every in-flight transfer on the affected endpoints and marks them degraded so later submissions fail fast instead of hanging on a dead QP. Default on; set <code class="docutils literal notranslate"><span class="pre">0</span></code> to disable and restore the previous hang-until-timeout behavior.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_PORT_DOWN_FAIL_FAST</span></code></p></td>
+<td><p>Default on. After local PORT_ERR, new transfers using that port fail synchronously until PORT_ACTIVE or a one-second port recheck confirms ACTIVE. Already admitted transfers and their notification SENDs keep their normal retry behavior. Set <code class="docutils literal notranslate"><span class="pre">0</span></code> to disable admission rejection; peer failure reporting remains enabled. Port recovery does not rebuild QPs that exhausted their retry budget.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_FENCE_RELEASE_DELAY_MS</span></code></p></td>
+<td><p>The connections a fence cut (QPs, CQs, notification buffers) and the sessions it evicted are kept while the peer is fenced, so their QP numbers cannot go to new QPs, and destroyed this long after the peer is unfenced (default <code class="docutils literal notranslate"><span class="pre">10000</span></code>). <code class="docutils literal notranslate"><span class="pre">deregister_remote_engine</span></code> releases the QPs it cuts the same way. The fence already stops every new use of them; the delay covers a notification send that passed admission just before the fence, the poll loop’s last pass, a caller returning from a session it took before the fence, and a write of the peer still retrying on its side of a cut QP, so keep it above the peer’s transport retry budget (<code class="docutils literal notranslate"><span class="pre">MORI_IO_QP_TIMEOUT</span></code>, <code class="docutils literal notranslate"><span class="pre">MORI_IO_QP_RETRY_CNT</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IOEngineConfig.port</span> <span class="pre">=</span> <span class="pre">0</span></code></p></td>
 <td><p>Auto-bind to a free port</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code></p></td>
 <td><p>MORI-IO loads libibverbs dynamically at runtime (<code class="docutils literal notranslate"><span class="pre">dlopen</span></code> of <code class="docutils literal notranslate"><span class="pre">libibverbs.so</span></code> / <code class="docutils literal notranslate"><span class="pre">libibverbs.so.1</span></code>) rather than linking it. To use an out-of-tree libibverbs, put its directory on <code class="docutils literal notranslate"><span class="pre">LD_LIBRARY_PATH</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
 <p>UMBP (the upper-layer cache pool) exposes a separate set of runtime-tunable
 env vars for distributed master / pool client / SPDK proxy timing. Those are
-out of scope for MORI-IO; see <span class="xref myst"><code class="docutils literal notranslate"><span class="pre">src/umbp/doc/runtime-env-vars.md</span></code></span>.</p>
+out of scope for MORI-IO; see <a class="reference external" href="https://github.com/ROCm/mori/blob/main/src/umbp/doc/runtime-env-vars.md"><code class="docutils literal notranslate"><span class="pre">src/umbp/doc/runtime-env-vars.md</span></code></a>.</p>
+</section>
+<section id="sharing-nics-with-mori-ep">
+<h2>Sharing NICs with MoRI EP<a class="headerlink" href="#sharing-nics-with-mori-ep" title="Link to this heading"></a></h2>
+<p>When MORI-IO moves KV cache over the NICs that MoRI EP uses (prefill to decode in PD disaggregation, a KV store
+feeding the decode nodes), EP can slow down although the NICs are far from busy on average. A transfer leaves at
+line rate; when it sits in EP’s queue on the switch port toward the receiving node, the EP packets behind it wait,
+and so does every decode step it overlaps. What decides this is how many bytes are in flight, not the average
+bandwidth.</p>
+<section id="check-first">
+<h3>Check first<a class="headerlink" href="#check-first" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>The traffic class of each QP.</strong> EP over IBGDA (the default) uses <code class="docutils literal notranslate"><span class="pre">MORI_RDMA_TC</span></code> / <code class="docutils literal notranslate"><span class="pre">MORI_RDMA_SL</span></code>. MORI-IO uses
+<code class="docutils literal notranslate"><span class="pre">MORI_IO_TC</span></code> / <code class="docutils literal notranslate"><span class="pre">MORI_IO_SL</span></code>, each falling back to its <code class="docutils literal notranslate"><span class="pre">MORI_RDMA_*</span></code> counterpart, so by default KV is in EP’s class.
+EP, shmem and CCO read <code class="docutils literal notranslate"><span class="pre">MORI_IO_TC</span></code> / <code class="docutils literal notranslate"><span class="pre">MORI_IO_SL</span></code> too when they run over the ibverbs path
+(<code class="docutils literal notranslate"><span class="pre">MORI_ENABLE_HOST_PROXY=1</span></code>, <code class="docutils literal notranslate"><span class="pre">ccoProxy</span></code>, the KIWI dispatch / combine). A process with none of these set sends with
+the device default class. TC values are the IP TOS byte, DSCP × 4; an invalid value is ignored without a warning.
+With <code class="docutils literal notranslate"><span class="pre">MORI_APP_LOG_LEVEL=info</span></code> QPs log what they got: <code class="docutils literal notranslate"><span class="pre">ibverbs</span> <span class="pre">attr.ah_attr.sl:...</span> <span class="pre">traffic_class:...</span></code> on the
+ibverbs path, <code class="docutils literal notranslate"><span class="pre">ionic</span> <span class="pre">attr...</span></code> on ionic’s IBGDA path.</p></li>
+<li><p><strong>What the classes are on this cluster.</strong> The DSCP to priority map, the PFC no-drop (lossless) priorities and the
+scheduling weights, on the NICs (<code class="docutils literal notranslate"><span class="pre">nicctl</span> <span class="pre">show</span> <span class="pre">qos</span></code> on ionic, <code class="docutils literal notranslate"><span class="pre">mlnx_qos</span> <span class="pre">-i</span> <span class="pre">&lt;netdev&gt;</span></code> on mlx5) and on the switches,
+which must agree. It differs between clusters. On ionic, <code class="docutils literal notranslate"><span class="pre">mori</span> <span class="pre">setup</span></code> maps every DSCP to priority 0 (lossy), then
+DSCP 26 to priority 3, the one lossless class, and DSCP 48 to priority 6 for CNPs; on mlx5 it sets only DSCP 26 and
+keeps the other mappings. Running <code class="docutils literal notranslate"><span class="pre">mori</span> <span class="pre">setup</span></code>, also as <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">$(mori</span> <span class="pre">setup</span> <span class="pre">--path)</span></code>, reconfigures the NICs with
+sudo; on a configured cluster take <code class="docutils literal notranslate"><span class="pre">MORI_RDMA_TC</span></code> (the lossless DSCP × 4) and <code class="docutils literal notranslate"><span class="pre">MORI_RDMA_SL</span></code> (its priority) from
+the QoS shown instead.</p></li>
+<li><p><strong>Whether KV delays EP.</strong> While KV runs, the receiving node’s ECN-marked packets rise (<code class="docutils literal notranslate"><span class="pre">rx_rdma_ecn_pkts</span></code>, counted
+per port over all queues), so do the CNPs at the nodes sending to it (<code class="docutils literal notranslate"><span class="pre">rx_rdma_cnp_pkts</span></code>), and the decode steps,
+or the dispatch / combine kernels, that a KV burst overlaps take longer. Compare per step: with a quarter of the KV
+of the first table below, the average rose by 0.3% while the 4 of 19 steps a burst overlapped took 6% to 18%
+longer. NIC byte counters do not show it, since EP sends the same bytes over longer steps.</p></li>
+</ol>
+</section>
+<section id="settings">
+<h3>Settings<a class="headerlink" href="#settings" title="Link to this heading"></a></h3>
+<ul>
+<li><p><strong>Nothing</strong>, while transfers stay below line rate per NIC. vLLM’s MoRIIO READ with its defaults (1 QP per
+transfer) peaked at about 230 Gb/s per 400G NIC and did not slow EP. Check again after raising <code class="docutils literal notranslate"><span class="pre">qp_per_transfer</span></code>
+or enabling chunking for more KV bandwidth.</p></li>
+<li><p><strong>A. Bound the bytes in flight</strong>, KV staying in EP’s class. On the side that calls <code class="docutils literal notranslate"><span class="pre">read</span></code> / <code class="docutils literal notranslate"><span class="pre">write</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MORI_IO_ENABLE_CHUNKING</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MORI_IO_CHUNK_BYTES</span><span class="o">=</span><span class="m">1048576</span><span class="w">   </span><span class="c1"># split segments larger than 1 MiB into 1 MiB WRs</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MORI_IO_MAX_CHUNKS</span><span class="o">=</span><span class="m">4096</span><span class="w">       </span><span class="c1"># &gt;= the largest transfer / chunk size; the default 64 enlarges the chunks</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MORI_IO_QP_PER_TRANSFER</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MORI_IO_QP_MAX_SEND_WR</span><span class="o">=</span><span class="m">2</span><span class="w">      </span><span class="c1"># WRs in flight per QP</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The SQ depth counts WRs per QP, and all transfers to one peer share its QPs, so per peer at most QPs per transfer
+× depth × WR size are in flight (2 MiB above); concurrent peers add up. 2 to 4 MiB per peer worked on the
+measured cluster; 4 QPs with depth 4 and 1 MiB chunks (16 MiB) did not help.</p></li>
+<li><p>The depth bounds WRs, not bytes. Chunking splits a WR only where one of its segments is larger than the chunk;
+segments up to the chunk size are posted as they are (inline, adjacent ones merge into WRs of up to 2 segments on
+ionic, 4 elsewhere; through the worker threads, from GPU memory, each segment is its own WR). Work out the WR
+size from the transfer’s segments and set the depth from it: small WRs with a small depth cost throughput.</p></li>
+<li><p>On ionic MORI-IO warns that one QP per transfer is prone to SQ full; that is the intent here. 4 QPs with depth 1
+are the alternative (4 MiB with 1 MiB chunks).</p></li>
+<li><p>A full SQ makes the post wait, up to <code class="docutils literal notranslate"><span class="pre">MORI_IO_SQ_BACKOFF_TIMEOUT_US</span></code>. Builds without the post-batch clamp fail a
+post batch above the depth with <code class="docutils literal notranslate"><span class="pre">SQ</span> <span class="pre">request</span> <span class="pre">exceeds</span> <span class="pre">capacity</span></code>; there, also set <code class="docutils literal notranslate"><span class="pre">MORI_IO_POST_BATCH_SIZE</span></code> and the
+framework’s post batch (vLLM: <code class="docutils literal notranslate"><span class="pre">VLLM_MORIIO_POST_BATCH_SIZE</span></code>) to at most the depth.</p></li>
+<li><p>The cost is the peak rate of one transfer: 28 GB/s per NIC with 2 MiB in flight, 45 GB/s unbounded in a class
+of its own.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_*</span></code> variables override the <code class="docutils literal notranslate"><span class="pre">RdmaBackendConfig</span></code> a framework passes. <code class="docutils literal notranslate"><span class="pre">MORI_IO_LOG_LEVEL=info</span></code> logs the
+resulting config (<code class="docutils literal notranslate"><span class="pre">RdmaBackend</span> <span class="pre">created</span> <span class="pre">with</span> <span class="pre">config</span></code>); its <code class="docutils literal notranslate"><span class="pre">maxSendWr</span></code> is the value passed in, not
+<code class="docutils literal notranslate"><span class="pre">MORI_IO_QP_MAX_SEND_WR</span></code>, so check the depth by its effect.</p></li>
+</ul>
+</li>
+<li><p><strong>B. Give KV its own queue.</strong> Pick a DSCP that the NICs and switches map to another priority than EP’s, and set
+<code class="docutils literal notranslate"><span class="pre">MORI_IO_TC</span></code> to that DSCP × 4 and <code class="docutils literal notranslate"><span class="pre">MORI_IO_SL</span></code> to that priority in the MORI-IO processes on both sides (a READ’s
+data is sent by the side being read). EP over the ibverbs path in the same process would move along with it; use A
+there.
+If the priority is lossy, as DSCP 0 is under <code class="docutils literal notranslate"><span class="pre">mori</span> <span class="pre">setup</span></code> on ionic:</p>
+<ul class="simple">
+<li><p>Several sources writing one NIC at once (incast) lose packets. Writes recover through NAKs; reads through the
+local ACK timeout, <code class="docutils literal notranslate"><span class="pre">4.096</span> <span class="pre">us</span> <span class="pre">*</span> <span class="pre">2^MORI_IO_QP_TIMEOUT</span></code> per loss (67 ms at the default 14), see the incast table. A
+transfer fails only after <code class="docutils literal notranslate"><span class="pre">MORI_IO_QP_RETRY_CNT</span></code> retries of one packet; none did here.</p></li>
+<li><p>Host-memory receive buffers on the NUMA node away from the NIC lose packets too; in EP’s lossless class they
+trigger PFC and slow EP instead. Keep them on the NIC’s NUMA node.</p></li>
+</ul>
+</li>
+<li><p><strong>A and B together</strong> when several sources write one NIC: no retransmissions, EP +0.7% under 2:1 incast.</p></li>
+<li><p><strong>Not effective.</strong> Pacing that keeps large batches. DCQCN, unless the QPs sit on a DCQCN-enabled profile
+(<code class="docutils literal notranslate"><span class="pre">nicctl</span> <span class="pre">show</span> <span class="pre">dcqcn</span></code>); on the measured cluster they did not, so CNPs flowed and no QP slowed down. Sending KV only
+between decode steps removes the slowdown, but delays every transfer by about one step and fits about 10 GB/s per
+node.</p></li>
+</ul>
+</section>
+<section id="measured">
+<h3>Measured<a class="headerlink" href="#measured" title="Link to this heading"></a></h3>
+<p>MI355X nodes with 8 AMD Pollara 400 NICs each, rail-only RoCE. NIC QoS from <code class="docutils literal notranslate"><span class="pre">mori</span> <span class="pre">setup</span></code> on ionic: DSCP 26
+lossless with 90% of the DWRR weight, DSCP 0 lossy with 10%, SL 0 throughout (the NICs classify by DSCP); the
+switches marked ECN in DSCP 26’s queue and never in DSCP 0’s. EP: the EP16 MoE decode of vLLM over two nodes, 64
+sequences per rank, steps of about 185 ms of which 56 ms are dispatch and combine, over IBGDA in DSCP 26. Columns:
+the decode step against the stretch before the KV, ECN-marked packets the decode node received, the time of one
+transfer.</p>
+<p>KV written by MORI-IO from a third node into one decode node, 1 GiB on each of 3 NICs per transfer, 6.7 transfers
+per second, 4 QPs per transfer:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>KV posted as</p></th>
+<th class="head"><p>DSCP</p></th>
+<th class="head"><p>Decode step</p></th>
+<th class="head"><p>ECN marks/s</p></th>
+<th class="head"><p>1 GiB transfer p50</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>16 MiB batches, 2 in flight</p></td>
+<td><p>26, EP’s</p></td>
+<td><p>+12.2%</p></td>
+<td><p>64,178</p></td>
+<td><p>32.4 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>the same</p></td>
+<td><p>0</p></td>
+<td><p>+0.1%</p></td>
+<td><p>0</p></td>
+<td><p>23.8 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>2 MiB batches, 1 in flight</p></td>
+<td><p>26</p></td>
+<td><p>+0.3%</p></td>
+<td><p>11</p></td>
+<td><p>38.2 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>4 MiB batches, 1 in flight</p></td>
+<td><p>26</p></td>
+<td><p>+0.8%</p></td>
+<td><p>8,119</p></td>
+<td><p>31.6 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>16 MiB batches paced to 25 GB/s per NIC</p></td>
+<td><p>26</p></td>
+<td><p>+10.9%</p></td>
+<td><p>49,722</p></td>
+<td><p>42.6 ms</p></td>
+</tr>
+</tbody>
+</table>
+<p>The same KV from two sources at once into one node (2:1 incast), written by the sources or read by the decode node:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>KV</p></th>
+<th class="head"><p>DSCP</p></th>
+<th class="head"><p>Decode step</p></th>
+<th class="head"><p>Retransmitted packets/s</p></th>
+<th class="head"><p>Transfer p50 / p99</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>written, 16 MiB batches, 2 in flight</p></td>
+<td><p>26</p></td>
+<td><p>+9.1%</p></td>
+<td><p>0</p></td>
+<td><p>29.7 / 50.3 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>the same</p></td>
+<td><p>0</p></td>
+<td><p>+0.4%</p></td>
+<td><p>about 100,000</p></td>
+<td><p>23.9 / 68.5 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>written, 2 MiB batches, 1 in flight</p></td>
+<td><p>26</p></td>
+<td><p>+0.5%</p></td>
+<td><p>0</p></td>
+<td><p>38.6 / 57.3 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>the same</p></td>
+<td><p>0</p></td>
+<td><p>+0.7%</p></td>
+<td><p>0</p></td>
+<td><p>38.9 / 57.3 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>read, 16 MiB batches, 2 in flight</p></td>
+<td><p>26</p></td>
+<td><p>+7.7%</p></td>
+<td><p>0</p></td>
+<td><p>27.1 / 51.2 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>the same</p></td>
+<td><p>0</p></td>
+<td><p>+0.3%</p></td>
+<td><p>118</p></td>
+<td><p>23.8 / 118.4 ms</p></td>
+</tr>
+</tbody>
+</table>
+<p>These batches were split by the application. Settings A keep the same bytes in flight out of one large transfer;
+they ran in the PD setup below (the last row, and with 1 QP per transfer) without errors.</p>
+<p>PD in vLLM, one prefill node and the decode above, MoRIIO’s READ mode (each decode node reads the KV of its new
+requests, about 19 GB/s per node):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>MORI-IO settings</p></th>
+<th class="head"><p>DSCP</p></th>
+<th class="head"><p>Decode step</p></th>
+<th class="head"><p>KV burst p99 per NIC</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>defaults (1 QP per transfer)</p></td>
+<td><p>26 / 0</p></td>
+<td><p>215.0 / 215.0 ms</p></td>
+<td><p>226 Gb/s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_QP_PER_TRANSFER=4</span></code></p></td>
+<td><p>26 / 0</p></td>
+<td><p>215.0 / 212.2 ms</p></td>
+<td><p>354 Gb/s</p></td>
+</tr>
+<tr class="row-even"><td><p>4 QPs, 1 MiB chunks, depth 4 (16 MiB in flight)</p></td>
+<td><p>26</p></td>
+<td><p>215.0 ms</p></td>
+<td><p>322 Gb/s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="counters">
+<h3>Counters<a class="headerlink" href="#counters" title="Link to this heading"></a></h3>
+<p>Under <code class="docutils literal notranslate"><span class="pre">/sys/class/infiniband/&lt;dev&gt;/ports/1/hw_counters/</span></code> (ionic names; other NICs name them differently):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Counter</p></th>
+<th class="head"><p>What it tells</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rx_rdma_ecn_pkts</span></code></p></td>
+<td><p>ECN-marked packets received: a switch queue toward this node is filling</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rx_rdma_cnp_pkts</span></code></p></td>
+<td><p>CNPs received: this node’s packets were marked further on</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tx_rdma_retx_pkts</span></code>, <code class="docutils literal notranslate"><span class="pre">tx_rdma_ack_timeout</span></code></p></td>
+<td><p>Retransmitted packets, local ACK timeouts</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">resp_rx_outouf_seq</span></code>, <code class="docutils literal notranslate"><span class="pre">req_rx_pkt_seq_err</span></code></p></td>
+<td><p>Out-of-sequence packets as responder, sequence-error NAKs as requester: about one per loss recovered by NAK</p></td>
+</tr>
+</tbody>
+</table>
+<p>PFC pause time per priority: <code class="docutils literal notranslate"><span class="pre">ethtool</span> <span class="pre">-S</span> <span class="pre">&lt;netdev&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">tx_pripause_&lt;p&gt;_1us_count</span></code> and <code class="docutils literal notranslate"><span class="pre">rx_pripause_&lt;p&gt;_1us_count</span></code>.
+<a class="reference external" href="https://github.com/ROCm/mori/blob/main/tools/netmon/README.md"><code class="docutils literal notranslate"><span class="pre">ainic-netmon</span></code></a> samples the RDMA counters every 2 ms
+(dashboards: <a class="reference external" href="https://github.com/ROCm/mori/blob/main/examples/monitoring/netmon/README.md"><code class="docutils literal notranslate"><span class="pre">examples/monitoring/netmon</span></code></a>);
+to see the effect, put the decode’s per-step time on the same time axis as one node’s receive rate and ECN marks.</p>
+</section>
+</section>
+<section id="known-issues">
+<h2>Known Issues<a class="headerlink" href="#known-issues" title="Link to this heading"></a></h2>
+<section id="ainic-firmware-retransmitted-rdma-reads-lose-data-or-fail-the-qp">
+<h3>AINIC firmware: retransmitted RDMA READs lose data or fail the QP<a class="headerlink" href="#ainic-firmware-retransmitted-rdma-reads-lose-data-or-fail-the-qp" title="Link to this heading"></a></h3>
+<p>On AMD Pollara (AINIC) 1.117.5 firmware after <code class="docutils literal notranslate"><span class="pre">a-45</span></code>, an RDMA READ that is retransmitted while its QP keeps several READs in flight can go wrong. This was seen on <code class="docutils literal notranslate"><span class="pre">1.117.5-a-77</span></code> and <code class="docutils literal notranslate"><span class="pre">1.117.5-a-196</span></code>, not on <code class="docutils literal notranslate"><span class="pre">1.117.5-a-45</span></code>; until a firmware build with the fix is available, treat every 1.117.5 build after <code class="docutils literal notranslate"><span class="pre">a-45</span></code> as affected. A MORI-IO read, which is an RDMA READ, can then:</p>
+<ul class="simple">
+<li><p>fail with <code class="docutils literal notranslate"><span class="pre">Work</span> <span class="pre">Request</span> <span class="pre">Flushed</span> <span class="pre">Error</span></code> and no <code class="docutils literal notranslate"><span class="pre">[ROOT</span> <span class="pre">CAUSE]</span></code> completion before it: the firmware moved the QP to the error state without failing a work request (<code class="docutils literal notranslate"><span class="pre">a-77</span></code>);</p></li>
+<li><p>report success with whole 4 KiB packets of its data never written (<code class="docutils literal notranslate"><span class="pre">a-77</span></code>);</p></li>
+<li><p>report success before all of its data is written, the rest landing up to about 2 s later, occasionally after the buffer has been reused (<code class="docutils literal notranslate"><span class="pre">a-196</span></code>, seen in a KVM guest with SR-IOV VFs).</p></li>
+</ul>
+<p>It happens only when READs are retransmitted, that is when the reader is backpressured (for example READ buffers on the other NUMA node, or many QPs or large READs per NIC); <code class="docutils literal notranslate"><span class="pre">tx_rdma_ack_timeout</span></code> and <code class="docutils literal notranslate"><span class="pre">req_rx_cqe_err</span></code> under <code class="docutils literal notranslate"><span class="pre">/sys/class/infiniband/&lt;dev&gt;/ports/1/hw_counters/</span></code> then grow.</p>
+<p><strong>Workaround:</strong> set <code class="docutils literal notranslate"><span class="pre">MORI_IO_QP_MAX_RD_ATOMIC=1</span></code>, so that each QP keeps one READ in flight. In testing, the <code class="docutils literal notranslate"><span class="pre">a-196</span></code> symptoms did not occur with it; on <code class="docutils literal notranslate"><span class="pre">a-77</span></code> no QP failed silently any more, and data went missing only under heavy receive backpressure with many QPs per NIC. Throughput dropped by about 4% without other load; with small chunks (64 KiB) use more QPs per transfer. Without this setting, MORI-IO logs this known issue once per process, at the first READ over such firmware.</p>
+</section>
+</section>
+<section id="simulation-mode">
+<h2>Simulation Mode<a class="headerlink" href="#simulation-mode" title="Link to this heading"></a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">MORI_IO_SIM_ENABLE=1</span></code>, MORI-IO runs without GPUs or NICs: <code class="docutils literal notranslate"><span class="pre">create_backend</span></code> builds a
+simulated RDMA, TCP or XGMI backend. Engines, routing, sessions, transfer status, a TCP
+control plane (remote memory check, notifications, peer failure) all run for real; no bytes
+move, and each transfer completes after a modelled delay. This lets a GPU-free simulator run
+real inference processes, for example sglang PD disaggregation, through their MORI-IO code.</p>
+<p>A transfer of <code class="docutils literal notranslate"><span class="pre">n</span></code> segments and <code class="docutils literal notranslate"><span class="pre">b</span></code> bytes holds its link for
+<code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">/</span> <span class="pre">bandwidth</span> <span class="pre">+</span> <span class="pre">n</span> <span class="pre">*</span> <span class="pre">per_segment</span> <span class="pre">+</span> <span class="pre">per_op</span></code> and completes <code class="docutils literal notranslate"><span class="pre">latency</span></code> after that. Each engine has
+one link per direction, and transfers queue on it in order.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_SIM_ENABLE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code> to simulate.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_SIM_BACKEND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tcp</span></code> or <code class="docutils literal notranslate"><span class="pre">xgmi</span></code>: simulate an RDMA request as that backend. TCP exists only in simulation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_SIM_GPU</span></code></p></td>
+<td><p>The GPU whose catalog entry times XGMI, for example <code class="docutils literal notranslate"><span class="pre">mi355x</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_SIM_NIC</span></code></p></td>
+<td><p>The NIC whose catalog entries time RDMA and TCP, for example <code class="docutils literal notranslate"><span class="pre">pollara400</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_SIM_CATALOG</span></code></p></td>
+<td><p>Catalog file(s) to read, comma-separated. An entry replaces an earlier one for the same backend and GPU or NIC.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_SIM_&lt;RDMA|TCP|XGMI&gt;_{BW_GBPS,LATENCY_US,SEGMENT_NS,OP_US}</span></code></p></td>
+<td><p>Override one value.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_SIM_TIME_SCALE</span></code></p></td>
+<td><p>Divide every delay by this factor.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_NODE_ID</span></code></p></td>
+<td><p>Node identity for XGMI’s same-node check, to simulate several nodes on one host.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The timing of each backend comes from a catalog of measured hardware, a flat YAML file read
+when a simulated backend is created. The wheel ships one as <code class="docutils literal notranslate"><span class="pre">mori/io/sim_catalog.yaml</span></code>
+(<a class="reference external" href="https://github.com/ROCm/mori/blob/main/python/mori/io/sim_catalog.yaml">source</a>). XGMI
+entries are per GPU and RDMA and TCP entries per NIC, since the numbers change with each
+generation:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">backend</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xgmi</span>
+<span class="w">  </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mi355x</span>
+<span class="w">  </span><span class="nt">bandwidth_gbps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">61.4</span>
+<span class="w">  </span><span class="nt">latency_us</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9</span>
+<span class="w">  </span><span class="nt">per_segment_ns</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">19500</span>
+<span class="w">  </span><span class="nt">per_op_us</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">  </span><span class="nt">hardware</span><span class="p">:</span><span class="w"> </span><span class="s">"AMD</span><span class="nv"> </span><span class="s">Instinct</span><span class="nv"> </span><span class="s">MI355X,</span><span class="nv"> </span><span class="s">xGMI</span><span class="nv"> </span><span class="s">full</span><span class="nv"> </span><span class="s">mesh,</span><span class="nv"> </span><span class="s">72</span><span class="nv"> </span><span class="s">GB/s</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">direction</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">GPU</span><span class="nv"> </span><span class="s">pair"</span>
+
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">backend</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rdma</span>
+<span class="w">  </span><span class="nt">nic</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pollara400</span>
+<span class="w">  </span><span class="nt">bandwidth_gbps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">47.4</span>
+<span class="w">  </span><span class="nt">latency_us</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
+<span class="w">  </span><span class="nt">per_segment_ns</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">255</span>
+<span class="w">  </span><span class="nt">per_op_us</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4.3</span>
+<span class="w">  </span><span class="nt">qp_per_transfer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span><span class="w">        </span><span class="c1"># the RDMA config it was measured with</span>
+<span class="w">  </span><span class="nt">num_worker_threads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">  </span><span class="nt">hardware</span><span class="p">:</span><span class="w"> </span><span class="s">"AMD</span><span class="nv"> </span><span class="s">Pensando</span><span class="nv"> </span><span class="s">Pollara</span><span class="nv"> </span><span class="s">400,</span><span class="nv"> </span><span class="s">400GbE"</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MORI_IO_SIM_CATALOG</span><span class="o">=</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import mori.io, os; print(os.path.join(os.path.dirname(mori.io.__file__), 'sim_catalog.yaml'))"</span><span class="k">)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MORI_IO_SIM_GPU</span><span class="o">=</span>mi355x<span class="w"> </span><span class="nv">MORI_IO_SIM_NIC</span><span class="o">=</span>pollara400
+</pre></div>
+</div>
+<p>selects these. A name the catalog does not have is an error that lists the names it has.
+Without a selection, or for a backend the
+selected hardware has no entry for (TCP above), uncalibrated guesses are used and a warning is
+logged.</p>
+<p>RDMA timing depends on the config, so an engine whose <code class="docutils literal notranslate"><span class="pre">qp_per_transfer</span></code> or
+<code class="docutils literal notranslate"><span class="pre">num_worker_threads</span></code> differ from the entry’s logs a warning. To time other hardware or another
+config, add an entry with its measured numbers to a catalog file of your own. The
+model does not cap a single transfer’s bandwidth: without <code class="docutils literal notranslate"><span class="pre">enable_transfer_chunking</span></code>, one RDMA
+transfer alone reaches only about half the link, which the simulator does not reproduce.</p>
+</section>
+<section id="profiling-mori-io-with-roctx-markers">
+<h2>Profiling MORI-IO with ROCTX Markers<a class="headerlink" href="#profiling-mori-io-with-roctx-markers" title="Link to this heading"></a></h2>
+<p>MORI-IO provides optional, runtime-gated ROCTX timeline markers for use with
+<code class="docutils literal notranslate"><span class="pre">rocprofv3</span> <span class="pre">--marker-trace</span></code>. The following variables are disabled by default and
+operate independently:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MORI_ROCTX</span></code> enables same-thread host submission ranges around MORI-IO
+batch-write dispatch and RDMA posting paths. They measure host-side submission
+and post work only, not completion latency.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MORI_ROCTX_TRANSFER</span></code> enables process-wide ranges that begin immediately
+before posting a signaled RDMA work request and end on the CQ polling thread
+after its CQE is observed. They measure post-to-completion latency.</p></li>
+</ul>
+<p>Marker fields <code class="docutils literal notranslate"><span class="pre">bytes=</span></code> and <code class="docutils literal notranslate"><span class="pre">id=</span></code> identify application payload bytes (not
+physical RoCE wire bytes) and MORI’s logical transfer ID, respectively. Key host
+marker families are <code class="docutils literal notranslate"><span class="pre">mori.io.*</span></code> and <code class="docutils literal notranslate"><span class="pre">mori.rdma.batch_post.*</span></code>; transfer markers
+use <code class="docutils literal notranslate"><span class="pre">mori.rdma.io_transfer[.read]</span></code>.</p>
+<p>Although generic to MORI-IO, these markers can help observe KV-cache
+post-to-completion latency in prefill/decode-disaggregated vLLM or SGLang
+deployments configured to use MORI-IO.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">MORI_ROCTX</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">MORI_ROCTX_TRANSFER</span><span class="o">=</span><span class="m">1</span>
+rocprofv3<span class="w"> </span>--marker-trace<span class="w"> </span>--<span class="w"> </span>&lt;your<span class="w"> </span>MORI<span class="w"> </span>command&gt;
+</pre></div>
+</div>
+<p>Either variable can be enabled alone. Enabled values include <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">on</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">true</span></code>; disable a variable by unsetting it or setting it to <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">off</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">false</span></code>.</p>
 </section>
 <section id="source-files">
 <h2>Source Files<a class="headerlink" href="#source-files" title="Link to this heading"></a></h2>
@@ -644,14 +915,45 @@ out of scope for MORI-IO; see <span class="xref myst"><code class="docutils lite
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/python/io/test_engine.py</span></code></p></td>
 <td><p>Comprehensive test suite</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/python/io/benchmark.py</span></code></p></td>
-<td><p>Performance benchmark</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tests/cpp/io/bench_engine.cpp</span></code></p></td>
+<td><p>Performance benchmark (default, nixlbench-matching)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">docs/MORI-IO-BENCHMARK.md</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/python/io/benchmark.py</span></code></p></td>
+<td><p>Performance benchmark (Python, kept for parity)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docs/MORI-IO-BENCHMARK.md</span></code></p></td>
 <td><p>Benchmark commands and results</p></td>
 </tr>
 </tbody>
 </table>
+<section id="nic-fault-injection-test-builds">
+<h3>NIC fault injection (test builds)<a class="headerlink" href="#nic-fault-injection-test-builds" title="Link to this heading"></a></h3>
+<p>Configure with <code class="docutils literal notranslate"><span class="pre">-DENABLE_IO_FAULT_INJECTION=ON</span></code>. Production builds leave this off.
+<code class="docutils literal notranslate"><span class="pre">MORI_IO_FAULT</span></code> accepts one rule (an invalid rule aborts the process, so a typo never runs fault-free), for example
+<code class="docutils literal notranslate"><span class="pre">async_event:value=cq_err:op=write</span></code>, <code class="docutils literal notranslate"><span class="pre">port_down:op=write</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">port_flap:value=200:op=write</span></code>. Async event rules require a supported event name
+or its numeric <code class="docutils literal notranslate"><span class="pre">ibv_event_type</span></code>; <code class="docutils literal notranslate"><span class="pre">skip</span></code>, <code class="docutils literal notranslate"><span class="pre">count</span></code>, <code class="docutils literal notranslate"><span class="pre">qpn</span></code>, and <code class="docutils literal notranslate"><span class="pre">op</span></code> filter matching
+posts. SRQ events are rejected because MORI-IO does not use an SRQ. Port rules
+accept only <code class="docutils literal notranslate"><span class="pre">count=1</span></code>. Runtime injection errors are logged and fail the catalog
+without throwing through the data path. QP/CQ/device fatal injections change the
+corresponding data-path state; dead CQ/device markers survive Disarm and watch removal, and are retired with
+their owning endpoint/context. New allocations do not inherit those markers. Port down
+lasts until explicit Disarm, while flap recovers after its duration even if the
+rule is disarmed earlier. Automatic
+rule exhaustion stops new triggers without clearing a port-down interval.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">MORI_IO_FAULT_CATALOG=async_events.yaml</span> <span class="pre">./build_fault/tests/cpp/test_fault_injection</span></code>
+for the async catalog, or add <code class="docutils literal notranslate"><span class="pre">--check-catalog</span></code> to validate rules without GPU/NIC
+access. <code class="docutils literal notranslate"><span class="pre">--check-async-sources</span></code> exercises the async source plumbing on the CPU.
+The default catalog is <code class="docutils literal notranslate"><span class="pre">ibverbs.yaml</span></code>. Each hardware entry uses GPU 0 and GPU 1;
+the CPU checks create no engine.
+Synthetic events must not race endpoint destruction: they do not acquire the
+provider’s event lifetime protection. The fault catalog exits without teardown.</p>
+<p>Port overrides and events are published together before the triggering post,
+so concurrent Disarm queues recovery after PORT_ERR. For a fatal async rule
+matching notification SEND, the FI-only BeforeNotify hook waits up to 5 s for
+the data status to reach SUCCESS before sending the notification. This makes
+notification failure tests reproducible; normal builds add no wait.</p>
+</section>
 </section>
 </section>
 
@@ -659,14 +961,16 @@ out of scope for MORI-IO; see <span class="xref myst"><code class="docutils lite
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="MORI-IR-GUIDE.html" class="btn btn-neutral float-left" title="MORI-IR Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="PROFILER.html" class="btn btn-neutral float-right" title="MORI-VIZ (Visualizer)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="cco-benchmarks.html" class="btn btn-neutral float-left" title="CCO point-to-point benchmarks" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="MORI-IO-BENCHMARK.html" class="btn btn-neutral float-right" title="MORI-IO Benchmark" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, AMD.</p>
+    <p>&#169; Copyright 2026, AMD.
+      <span class="lastupdated">Last updated on 2026-12-28.
+      </span></p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

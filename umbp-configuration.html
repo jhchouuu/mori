@@ -1,0 +1,1036 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMBP Runtime-Tunable Environment Variables &mdash; MORI development (75550924) documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2864689e"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Pure-SSD mode and multi-drive SSD tiers" href="umbp-pure-ssd-mode.html" />
+    <link rel="prev" title="MORI-UMBP Overview" href="umbp-overview.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #C00000" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            MORI
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Install MORI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">MORI-EP</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="MORI-EP-GUIDE.html">User guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ep_backends.html">Choosing an API and backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MORI-EP-BENCHMARK.html">Benchmark</a></li>
+<li class="toctree-l1"><a class="reference internal" href="EPv2_PERF.html">V1 vs V2 inter-node performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rdma_bandwidth_utilization.html">RDMA bandwidth in the kernels</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">MORI-FUSED</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="MORI-CCO-FUSED-OPS-GUIDE.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-gemm-ar.html">GEMM + all-reduce</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-gemm-rs.html">GEMM + reduce-scatter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-gemm-a2a.html">GEMM + all-to-all</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-gemm-ag.html">GEMM + all-gather</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-ag-gemm.html">All-gather + GEMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-a2a-gemm.html">All-to-all + GEMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-mega-moe.html">Dispatch + MoE + combine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-hooks.html">Attaching your own GEMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fused-tests-and-benchmarks.html">Tests and benchmarks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">MORI-SHMEM</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="MORI-SHMEM-GUIDE.html">SHMEM guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">MORI-CCO</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="MORI-CCO-GUIDE.html">CCO guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cco-device-api.html">Device API for FlyDSL and Triton</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cco-examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cco-benchmarks.html">Benchmarks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">MORI-IO</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="MORI-IO-GUIDE.html">IO guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MORI-IO-BENCHMARK.html">Benchmark</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">MORI-UMBP</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="umbp-overview.html">Overview</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Configuration and environment variables</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#resolution-semantics">Resolution semantics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#master-client-registry">Master / client registry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#peer-pool-client">Peer / pool client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#spdk-proxy">SPDK proxy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#umbpconfig-overlay">UMBPConfig overlay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#deployment-launcher-env-vars">Deployment / launcher env vars</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#host-memory-registered-for-gpu-access">Host memory registered for GPU access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#l1-pools-over-the-store">L1 pools over the store</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#adaptive-l1-writeback">Adaptive L1 writeback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#a-diagnostic-switch">A diagnostic switch</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#pre-existing-unrelated-knobs">Pre-existing / unrelated knobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fused-paged-gather">Fused paged gather</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#testing">Testing</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-pure-ssd-mode.html">Pure-SSD mode and multi-drive tiers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-numa-tier-placement.html">NUMA placement for a DRAM tier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-ualink-fabric.html">UALink fabric</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp/native-l1-cross-tray.html">Native L1 cross-tray sharing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp/multipart-fabric-dram.html">Multipart FABRIC DRAM pools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp/l1-writeback-reservations.html">L1 writeback reservations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp/l1-sdma-copy.html">L1 peer copies with batched SDMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-pool-rules.html">Pool rules: per-pool management policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-pool-rules-tuning.html">Tuning pool rules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-kv-indexer-export.html">KV indexer export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-monitoring.html">Monitoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MORI-UMBP-PD-BENCHMARK.html">PD disaggregation benchmark</a></li>
+<li class="toctree-l1"><a class="reference internal" href="UMBP-TIER-MANAGEMENT-BENCHMARK.html">Tier-management benchmark</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-simulation.html">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp-calibration.html">Calibration</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="PROFILER.html">MORI-VIZ kernel profiler</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/communication.html">Communication APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/profiler.html">Profiler API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/umbp.html">UMBP master client</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="MORI_JIT_ARCHITECTURE.html">JIT compilation framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MORI_JIT_V2_DESIGN.html">JIT v2 (in Chinese)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #C00000" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">MORI</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">UMBP Runtime-Tunable Environment Variables</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/umbp-configuration.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="umbp-runtime-tunable-environment-variables">
+<h1>UMBP Runtime-Tunable Environment Variables<a class="headerlink" href="#umbp-runtime-tunable-environment-variables" title="Link to this heading"></a></h1>
+<p>Reference for the <code class="docutils literal notranslate"><span class="pre">UMBP_*</span></code> env vars consumed by the Mori UMBP stack at
+runtime — both the in-process timing/retry knobs parsed by the C++ library
+and the deployment knobs read by Python launcher scripts and the
+SGLang/hicache integration layer. Not every <code class="docutils literal notranslate"><span class="pre">UMBP_*</span></code> variable the code
+reads is listed yet.</p>
+<p>See also:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ROCm/mori/blob/main/src/umbp/doc/design-master-control-plane.md"><code class="docutils literal notranslate"><span class="pre">design-master-control-plane.md</span></code></a>
+— what each knob actually affects.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/umbp/include/umbp/common/env_time.h</span></code> — parser helpers
+(<code class="docutils literal notranslate"><span class="pre">GetEnvSeconds</span> <span class="pre">/</span> <span class="pre">GetEnvMilliseconds</span> <span class="pre">/</span> <span class="pre">GetEnvMicroseconds</span> <span class="pre">/</span> <span class="pre">GetEnvUint32</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/umbp/include/umbp/common/config.h::UMBPConfig::FromEnvironment</span></code>
+— the env overlay applied to per-process <code class="docutils literal notranslate"><span class="pre">UMBPConfig</span></code> defaults.</p></li>
+</ul>
+<hr class="docutils" />
+<section id="resolution-semantics">
+<h2>Resolution semantics<a class="headerlink" href="#resolution-semantics" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Unset or empty env value → default is used, no log.</p></li>
+<li><p>Non-numeric value, negative number, trailing garbage (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;10abc&quot;</span></code>),
+<code class="docutils literal notranslate"><span class="pre">uint32</span></code> overflow, or a value below the parameter’s <code class="docutils literal notranslate"><span class="pre">min_allowed</span></code>
+threshold → default is used, and <strong>one WARN per env name per process</strong>
+is emitted on stderr via <code class="docutils literal notranslate"><span class="pre">UMBP_LOG_WARN</span></code>.</p></li>
+<li><p>Parsing uses <code class="docutils literal notranslate"><span class="pre">std::strtoll</span></code> with base 10. This means:</p>
+<ul>
+<li><p>Leading whitespace is skipped (<code class="docutils literal notranslate"><span class="pre">&quot;</span>&#160; <span class="pre">123&quot;</span></code> parses as <code class="docutils literal notranslate"><span class="pre">123</span></code>).</p></li>
+<li><p>An explicit sign prefix is accepted (<code class="docutils literal notranslate"><span class="pre">&quot;+123&quot;</span></code> OK; <code class="docutils literal notranslate"><span class="pre">&quot;-5&quot;</span></code> fails the
+non-negative check on all current params and falls back).</p></li>
+<li><p>Trailing whitespace or any non-digit suffix (<code class="docutils literal notranslate"><span class="pre">&quot;123</span> <span class="pre">&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;0x10&quot;</span></code>) is
+rejected, falling back to the default.</p></li>
+</ul>
+</li>
+<li><p>Every production call site caches the resolved value in a
+function-local <code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">const</span> <span class="pre">auto</span></code> on first use (distributed/SPDK-proxy
+consumers). <code class="docutils literal notranslate"><span class="pre">ClientRegistryConfig::FromEnvironment()</span></code> /
+<code class="docutils literal notranslate"><span class="pre">EvictionConfig::FromEnvironment()</span></code> themselves do not cache, but the
+<code class="docutils literal notranslate"><span class="pre">MasterServerConfig</span></code> they produce is built once at master startup, so
+the net effect is the same: env changes after first touch have <strong>no
+effect within the same process</strong>. To exercise a different value, fork
+a fresh binary.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std::getenv</span></code> and the logger are NOT async-signal-safe. First use must
+happen on a normal thread, not inside a signal handler.</p></li>
+</ul>
+<p>When master starts, <code class="docutils literal notranslate"><span class="pre">bin/master_main.cpp</span></code> prints one line
+<code class="docutils literal notranslate"><span class="pre">[Master]</span> <span class="pre">Resolved</span> <span class="pre">timing:</span> <span class="pre">...</span></code> after <code class="docutils literal notranslate"><span class="pre">MasterServerConfig::FromEnvironment()</span></code>
+so operators can audit the effective values.</p>
+</section>
+<hr class="docutils" />
+<section id="master-client-registry">
+<h2>Master / client registry<a class="headerlink" href="#master-client-registry" title="Link to this heading"></a></h2>
+<p>Read by the <strong>master process</strong> (<code class="docutils literal notranslate"><span class="pre">bin/master_main.cpp</span></code> via
+<code class="docutils literal notranslate"><span class="pre">MasterServerConfig::FromEnvironment()</span></code>).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Env var</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Unit</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_HEARTBEAT_TTL_SEC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10</span></code></p></td>
+<td><p>sec</p></td>
+<td><p>Registry entry TTL; client is evicted if no heartbeat arrives within <code class="docutils literal notranslate"><span class="pre">heartbeat_ttl</span> <span class="pre">×</span> <span class="pre">max_missed_heartbeats</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_REAPER_INTERVAL_SEC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td><p>sec</p></td>
+<td><p>Reaper wake-up period inside <code class="docutils literal notranslate"><span class="pre">ClientRegistry</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_MAX_MISSED_HEARTBEATS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>count</p></td>
+<td><p>Consecutive misses before a client is considered dead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_EVICTION_CHECK_INTERVAL_SEC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td><p>sec</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EvictionManager</span></code> loop period.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_LEASE_DURATION_SEC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>sec</p></td>
+<td><p>Master-side read-lease length granted by <code class="docutils literal notranslate"><span class="pre">Router::RouteGet</span></code>: <code class="docutils literal notranslate"><span class="pre">IsLeased()</span></code> keys are skipped by the eviction scan, keeping a key alive from the moment the master returns its location until the reader connects to the owning peer. Only needs to cover the master→reader gRPC round trip + reach the peer (the actual RDMA transfer is covered peer-side by <code class="docutils literal notranslate"><span class="pre">UMBP_DRAM_READ_LEASE_MS</span></code>), so seconds is already generous; larger values pin actively-read (hot) keys against eviction.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_HEARTBEAT_INTERVAL_DIVISOR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>count</p></td>
+<td><p>Recommended client heartbeat interval = <code class="docutils literal notranslate"><span class="pre">heartbeat_ttl</span> <span class="pre">/</span> <span class="pre">divisor</span></code>. <code class="docutils literal notranslate"><span class="pre">min_allowed=1</span></code> guards against div-by-zero. Read by the master and echoed in <code class="docutils literal notranslate"><span class="pre">RegisterClientResponse.heartbeat_interval_ms</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_EVICTKEY_DEADLINE_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1000</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>Per-call gRPC deadline applied to outbound <code class="docutils literal notranslate"><span class="pre">EvictKey</span></code> RPCs from <code class="docutils literal notranslate"><span class="pre">MasterPeerStubPool</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_EVICT_MAX_BYTES_PER_ROUND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>bytes</p></td>
+<td><p>Most bytes one eviction round frees from one <code class="docutils literal notranslate"><span class="pre">(node,</span> <span class="pre">tier)</span></code>. <code class="docutils literal notranslate"><span class="pre">0</span></code> = its whole overage above the low watermark. Set it to throttle eviction, e.g. how much a demoting tier copies downstream per round.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_EVICT_DEMOTION_RETRY_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30000</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>How long a peer retries an eviction demotion that failed in a way that can clear (no space at the target, e.g. an SSD staging arena full of reads, or a copy/commit error) before it drops the evicted copy so the tier still frees. Counted from the first attempt. <code class="docutils literal notranslate"><span class="pre">0</span></code> = drop on the first such failure.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_HIT_INDEX_TTL_SEC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">7200</span></code></p></td>
+<td><p>sec</p></td>
+<td><p>External KV hit-count entry TTL. A hash with no counted match for longer than this is removed from the hit index.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_HIT_INDEX_GC_INTERVAL_SEC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">60</span></code></p></td>
+<td><p>sec</p></td>
+<td><p>External KV hit-count GC sweep interval.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_HIT_QUERY_MAX_BATCH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4096</span></code></p></td>
+<td><p>count</p></td>
+<td><p>Maximum hashes accepted by one <code class="docutils literal notranslate"><span class="pre">GetExternalKvHitCounts</span></code> request. Oversized requests return gRPC <code class="docutils literal notranslate"><span class="pre">INVALID_ARGUMENT</span></code>; the server does not truncate.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_ROUTE_PUT_SELECT_ALGO</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">most_available</span></code></p></td>
+<td><p>enum</p></td>
+<td><p>Base RoutePut placement algorithm over eligible node entry pools. <code class="docutils literal notranslate"><span class="pre">most_available</span></code> = pick the node with the most projected free space; <code class="docutils literal notranslate"><span class="pre">random</span></code> = capacity-weighted random (probability proportional to projected <code class="docutils literal notranslate"><span class="pre">available_bytes</span></code>, never picks a node that cannot fit). Unknown value → default + one WARN.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_ROUTE_PUT_NODE_AFFINITY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">none</span></code></p></td>
+<td><p>enum</p></td>
+<td><p>Node-affinity bias layered on top of the base algorithm. <code class="docutils literal notranslate"><span class="pre">none</span></code> = pure base algorithm; <code class="docutils literal notranslate"><span class="pre">same</span></code> = try to place the whole batch on one node that fits the non-dedup total, else per-key sticky to the first picked node; <code class="docutils literal notranslate"><span class="pre">local</span></code> = per-key prefer the requester’s local node. All three fall back to the base algorithm so affinity never makes a key fail that the base algorithm could route. Unknown value → default + one WARN.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_MASTER_INDEX_SHARDS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32</span></code></p></td>
+<td><p>count</p></td>
+<td><p>Number of independently-locked, key-hashed shards backing the block-location index inside <code class="docutils literal notranslate"><span class="pre">InMemoryMasterMetadataStore</span></code> (the block lock domain, separate from the single <code class="docutils literal notranslate"><span class="pre">meta_mutex_</span></code> that guards client records + external-KV). A heartbeat’s event batch only takes the exclusive lock on the shards its keys hash into, so unrelated <code class="docutils literal notranslate"><span class="pre">RoutePut</span></code> / <code class="docutils literal notranslate"><span class="pre">BatchLookup</span></code> readers on other shards don’t block behind a large apply; full-sync likewise becomes N small critical sections instead of one giant one. Read once at store construction via <code class="docutils literal notranslate"><span class="pre">std::strtol</span></code>; unset / unparseable / <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1</span></code> → default <code class="docutils literal notranslate"><span class="pre">32</span></code> (a WARN is logged on unparseable input), clamped to a max of <code class="docutils literal notranslate"><span class="pre">4096</span></code>. <code class="docutils literal notranslate"><span class="pre">1</span></code> reproduces the old single-lock block index. Production guidance for heavy heartbeat fan-out (hundreds of clients): <code class="docutils literal notranslate"><span class="pre">64</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="peer-pool-client">
+<h2>Peer / pool client<a class="headerlink" href="#peer-pool-client" title="Link to this heading"></a></h2>
+<p>Read by each <strong>pool client</strong> process (typically an SGLang/vLLM worker
+that has loaded <code class="docutils literal notranslate"><span class="pre">libmori_umbp_pybinds.so</span></code>, i.e. imported <code class="docutils literal notranslate"><span class="pre">mori.umbp</span></code>).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Env var</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Unit</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_EVICTION_MODE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">local</span></code></p></td>
+<td><p>enum</p></td>
+<td><p>How a node with a master evicts. <code class="docutils literal notranslate"><span class="pre">local</span></code>: every medium at this node’s own watermarks (a tiered policy’s per-tier pair, else the SSD / DRAM config pair), by its own LRU, without asking the master; the master leaves it out of its <code class="docutils literal notranslate"><span class="pre">EvictKey</span></code> rounds. <code class="docutils literal notranslate"><span class="pre">master_ranked</span></code>: the same, with victims ranked by the master (<code class="docutils literal notranslate"><span class="pre">GetEvictionCandidates</span></code>), falling back to local LRU. <code class="docutils literal notranslate"><span class="pre">master</span></code>: DRAM/HBM wait for the master’s rounds (SSD still evicts locally). In both master modes the node reports the keys it reads locally, and the keys callers pass to <code class="docutils literal notranslate"><span class="pre">BatchTouch</span></code>, on its heartbeats (deduplicated; the master counts a heartbeat’s keys as used at once), since the master’s recency otherwise sees only <code class="docutils literal notranslate"><span class="pre">RouteGet</span></code>. A node without a master always evicts locally, and every mode still serves <code class="docutils literal notranslate"><span class="pre">EvictKey</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_LOOKUP_LEASE_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5000</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>How long a lookup – <code class="docutils literal notranslate"><span class="pre">batch_exists</span></code>, <code class="docutils literal notranslate"><span class="pre">batch_exists_consecutive</span></code>, <code class="docutils literal notranslate"><span class="pre">batch_prefetch</span></code>, and an L1 pool’s probe of its backing store – keeps the keys this node holds on a DRAM or HBM backend from eviction (local eviction and the master’s <code class="docutils literal notranslate"><span class="pre">EvictKey</span></code> both skip them), so the read that follows still finds them. Leaves recency alone: a lookup asks about more than the client reads. Media that take no lookup lease (SSD) renew the keys’ recency instead. <code class="docutils literal notranslate"><span class="pre">IUMBPClient::BatchContains</span></code>, and an L1 pool’s fetch, which reads at once, lease nothing. Not in the <code class="docutils literal notranslate"><span class="pre">master</span></code> eviction mode, where the master picks DRAM victims without knowing of leases. The lease shares the read lease’s deadline, so a leased key’s pages also outlive a <code class="docutils literal notranslate"><span class="pre">clear</span></code> until it ends, and <code class="docutils literal notranslate"><span class="pre">batch_remove</span></code> leaves a leased copy to eviction. <code class="docutils literal notranslate"><span class="pre">0</span></code> turns lookup leases off: a lookup then changes nothing on any medium, for clients that protect what they read themselves. Read once per pool; at most 600000 (10 minutes).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DRAM_READ_LEASE_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">500</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>Read lease of a DRAM or HBM backend: how long a key’s pages stay protected from local eviction while a peer reads them over RDMA. Only needs to exceed one DRAM RDMA round trip (sub-ms), so 500 ms is ~100x margin. Read once per process; <code class="docutils literal notranslate"><span class="pre">min_allowed=1</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_READ_LEASE_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3000</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>Read lease of an SSD backend. It has to cover an SSD read plus the RDMA, not just the RDMA, and it is also how long a staging page stays claimed, so it sets the backend’s read concurrency against its fixed staging arena: shortening it frees pages sooner and costs read coalescing. It is an upper bound for a remote reader that reports back (<code class="docutils literal notranslate"><span class="pre">UMBP_REMOTE_READ_VALIDATE</span></code>): its staging is released when it reports, and the full lease is spent only on a reader that never does (an older build, a reader that died, validation switched off). Read once per process; <code class="docutils literal notranslate"><span class="pre">min_allowed=1</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_RESOLVE_BUSY_TIMEOUT_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30000</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>Overall deadline for retrying a peer-local or remote batch resolve that returned <code class="docutils literal notranslate"><span class="pre">BUSY</span></code> because SSD staging was temporarily full. Retries discard the whole response and use exponential backoff capped at 50 ms. An owner push (a fabric-only read of a host-resident tier, pushed by the owner’s GPU) copies what was staged and asks for the busy keys again; the deadline is the time one push may spend in all on the rounds in which none of them could be staged (the resolve and the pause after it), and a push whose reader cancelled the call stops between rounds. A remote batch whose own working set exceeds the arena returns a permanent failure immediately and is not retried; a peer-local resolve and an owner push take such a batch part by part, and only a single key larger than the arena fails. Values above 300000 ms are clamped.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_REMOTE_READ_VALIDATE</span></code></p></td>
+<td><p>on</p></td>
+<td><p>bool</p></td>
+<td><p>Check-after-read for remote gets (#749). The peer’s read lease (<code class="docutils literal notranslate"><span class="pre">UMBP_DRAM_READ_LEASE_MS</span></code> / <code class="docutils literal notranslate"><span class="pre">UMBP_SSD_READ_LEASE_MS</span></code>) is only a timer, so after each remote batch’s RDMA read the reader sends one <code class="docutils literal notranslate"><span class="pre">ValidateReads</span></code> RPC asking whether every copy it read is still the one the peer resolved; a copy that was freed or refilled meanwhile becomes a miss instead of another key’s bytes, counted in <code class="docutils literal notranslate"><span class="pre">mori_umbp_client_remote_get_dropped_total{reason=&quot;stale&quot;}</span></code>. Fails closed: an RPC error drops the batch’s reads as <code class="docutils literal notranslate"><span class="pre">reason=&quot;unverified&quot;</span></code>. Skipped for a peer that stamps no generations (an older build). The same RPC tells the peer the reader is done with every copy it resolved, read or not, so an SSD backend expires the staging lease as soon as its last remote reader has reported instead of holding the span for the whole <code class="docutils literal notranslate"><span class="pre">UMBP_SSD_READ_LEASE_MS</span></code> (counted in the SSD medium’s <code class="docutils literal notranslate"><span class="pre">staging_reader_release</span></code> event). The RPC deadline is <code class="docutils literal notranslate"><span class="pre">UMBP_RESOLVE_BUSY_TIMEOUT_MS</span></code>. <code class="docutils literal notranslate"><span class="pre">0</span></code> disables the check and with it the early release — meant for measuring its cost, since it reopens the stale-read window. Read once per process.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_RPC_SHUTDOWN_TIMEOUT_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3000</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>Deadline for <code class="docutils literal notranslate"><span class="pre">UnregisterClient</span></code> and the last <code class="docutils literal notranslate"><span class="pre">Heartbeat</span></code> in <code class="docutils literal notranslate"><span class="pre">~MasterClient</span></code>. Bounds <code class="docutils literal notranslate"><span class="pre">~MasterClient</span></code> worst-case at ≤ 2 × this value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_GRPC_SHUTDOWN_DEADLINE_SEC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>sec</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">server_-&gt;Shutdown(deadline)</span></code> budget, shared by master and peer service.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_METRICS_REPORT_INTERVAL_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1000</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>Cadence at which the pool client’s <code class="docutils literal notranslate"><span class="pre">MasterClient</span></code> flushes buffered counters/gauges/histograms via <code class="docutils literal notranslate"><span class="pre">ReportMetrics</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_STANDALONE_METRICS_PORT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">9092</span></code></p></td>
+<td><p>port</p></td>
+<td><p>Port the <strong>standalone server</strong> serves <code class="docutils literal notranslate"><span class="pre">/metrics</span></code> on when it runs <strong>without a master</strong>, so a masterless node publishes what it measures instead of discarding it. Not the master’s <code class="docutils literal notranslate"><span class="pre">9091</span></code>, so a node running both does not have two processes contending for one port. <code class="docutils literal notranslate"><span class="pre">0</span></code>/<code class="docutils literal notranslate"><span class="pre">off</span></code>/<code class="docutils literal notranslate"><span class="pre">false</span></code>/<code class="docutils literal notranslate"><span class="pre">no</span></code> (case-insensitive) disables the endpoint; anything else that is not a port number is rejected at startup rather than read as “off”. Ignored when a master is configured — the metrics go to the master then, and a second endpoint would double-count on any Prometheus scraping both. A failed bind logs <code class="docutils literal notranslate"><span class="pre">ERROR</span></code> and the server still starts. Scrape fragment: <code class="docutils literal notranslate"><span class="pre">examples/monitoring/umbp_standalone.scrape.yml</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SUMMARY_INTERVAL_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">60000</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>Cadence of the periodic <strong>activity summary</strong>: one INFO line per window saying what this process offloaded, loaded, evicted, promoted and demoted, plus what is resident. Runs in <strong>every</strong> deployment — master, masterless, embedded — because it is the readout for the runs that have no Prometheus at all (a ctest, a one-shot benchmark, an sglang rank being bisected). <code class="docutils literal notranslate"><span class="pre">0</span></code> disables it. A window in which nothing moved still logs one line, carrying resident bytes and key count, because a node holding keys and moving none of them is the stall this is meant to catch. It replaced the per-key <code class="docutils literal notranslate"><span class="pre">DEBUG</span></code> logs on the re-cache and local-eviction paths; an unparseable value falls back to the default rather than refusing to start.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_AUTO_FLUSH_EVENT_THRESHOLD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">128</span></code></p></td>
+<td><p>count</p></td>
+<td><p>Number of unshipped <code class="docutils literal notranslate"><span class="pre">KvEvent</span></code>s at which a backend’s completed puts auto-trigger a heartbeat flush (<code class="docutils literal notranslate"><span class="pre">FlushHeartbeat</span></code>), so the ADDs become visible at the master without waiting for the heartbeat interval or an explicit <code class="docutils literal notranslate"><span class="pre">Flush()</span></code>. Every backend (DRAM, HBM, SSD) has the hook. Parsed via <code class="docutils literal notranslate"><span class="pre">std::strtoull</span></code> (no WARN on bad input); unset / unparseable -&gt; default <code class="docutils literal notranslate"><span class="pre">128</span></code>. <code class="docutils literal notranslate"><span class="pre">0</span></code> disables size-based auto-flush on DRAM and HBM backends, but an SSD backend treats <code class="docutils literal notranslate"><span class="pre">0</span></code> as <code class="docutils literal notranslate"><span class="pre">1</span></code> and flushes on every event; set a very large value to keep auto-flush armed but effectively never fire on size. Read once per process.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_WORKLOAD_TRACE_PATH</span></code></p></td>
+<td><p>empty</p></td>
+<td><p>path</p></td>
+<td><p>Records successful production PUT/GET calls in the benchmark trace format. Empty disables recording.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_WORKLOAD_TRACE_CLIENT_ID</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>id</p></td>
+<td><p>Logical client stream written into production trace events.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_WORKLOAD_TRACE_SEED</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>seed</p></td>
+<td><p>Payload seed stored in the trace header for deterministic replay.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_TRANSFER_MODE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rdma</span></code></p></td>
+<td><p>enum</p></td>
+<td><p>Which mori-io backends move bytes between nodes. <code class="docutils literal notranslate"><span class="pre">rdma</span></code> is RDMA only and unchanged. <code class="docutils literal notranslate"><span class="pre">auto</span></code> adds the UALink fabric and uses it for every pair it can carry in one hop, RDMA for the rest. <code class="docutils literal notranslate"><span class="pre">fabric_strict</span></code> uses the fabric alone, needs no RDMA device, and refuses a pair with no direct link. See <code class="docutils literal notranslate"><span class="pre">doc/ualink-fabric.md</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_FABRIC_KERNEL_PATH</span></code></p></td>
+<td><p>empty</p></td>
+<td><p>path</p></td>
+<td><p>The compiled <code class="docutils literal notranslate"><span class="pre">src/io/kernels/fabric_copy.hip</span></code> (<code class="docutils literal notranslate"><span class="pre">hipcc</span> <span class="pre">--genco</span></code>). Required by <code class="docutils literal notranslate"><span class="pre">fabric_strict</span></code>; without it <code class="docutils literal notranslate"><span class="pre">auto</span></code> stays on RDMA.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_FABRIC_HOST_ENDPOINTS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>With the fabric enabled, let registered host memory (DRAM tier buffers, scratch arenas, registered caller buffers) be the local end of a fabric copy through the address a local GPU sees it at.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_FABRIC_HOST_DEVICE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>GPU ordinal</p></td>
+<td><p>The GPU whose copy kernel serves host memory.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_FABRIC_HOST_DEVICES</span></code></p></td>
+<td><p>empty</p></td>
+<td><p>GPU ordinals, comma-separated</p></td>
+<td><p>Several GPUs that serve host memory, for example <code class="docutils literal notranslate"><span class="pre">0,1,2,3</span></code>. A copy runs on the listed GPU that the other end’s device ordinal maps to (the ordinal modulo the length of the list), so the copies for another tray’s GPUs are spread over this tray’s instead of all running on one. A piece the chosen GPU cannot address is served by the first GPU listed. Empty: <code class="docutils literal notranslate"><span class="pre">UMBP_FABRIC_HOST_DEVICE</span></code> alone. When set, its first entry takes the place of <code class="docutils literal notranslate"><span class="pre">UMBP_FABRIC_HOST_DEVICE</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_IO_FABRIC_COPY_SDMA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>Read by mori-io’s FABRIC backend, so by every copy <code class="docutils literal notranslate"><span class="pre">UMBP_TRANSFER_MODE</span></code> sends over the fabric (a DRAM tier’s owner pushes and pulls among them). <code class="docutils literal notranslate"><span class="pre">1</span></code>: the copy goes to the SDMA engines of the GPU that would launch the copy kernel (<code class="docutils literal notranslate"><span class="pre">hsa_amd_memory_async_batch_copy</span></code>), which uses none of its compute units. A copy the engines do not start is launched as a kernel; one they start and that ends in an error fails its transfer, once none of it is in flight; after either, or once a copy has been in flight for 30 s, the process keeps to the kernel. Experimental: whether the engines reach memory imported over the fabric depends on the GPU and its driver. The copy runs in the <code class="docutils literal notranslate"><span class="pre">HSA_SDMA_LINEAR_B2B</span></code> mode the process started with, and that mode decides its speed: on gfx1250 <code class="docutils literal notranslate"><span class="pre">0</span></code> keeps the copy kernel’s rate on batches of thousands of small segments, <code class="docutils literal notranslate"><span class="pre">1</span></code> or unset reaches about 40 % of it and is warned about at start-up. <code class="docutils literal notranslate"><span class="pre">0</span></code> is also the mode <code class="docutils literal notranslate"><span class="pre">UMBP_HBM_COPY_HSA</span></code> uses on gfx1250, and the standalone server sets the mode for its GPUs at its start when this switch or <code class="docutils literal notranslate"><span class="pre">UMBP_L1_FABRIC_COPY_SDMA</span></code> is on, unless the variable is already in the environment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_FABRIC_COPY_SDMA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>The same for the L1 pools’ own fabric copies (<code class="docutils literal notranslate"><span class="pre">UMBP_L1_MEMORY_KIND=hip_fabric</span></code>), on the destination pool’s GPU. A copy the engines did not take or did not finish is done again by the copy kernel; one given up on after 30 s leaves the completion unknown, as a failed kernel drain does.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_PEER_MIN_POLLERS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>count</p></td>
+<td><p>Minimum gRPC sync poller threads on the peer service. The default pool is small, and every peer RPC that stages SSD bytes holds one of those threads for the whole device read — on a loopback read the pool, not the drive, is the binding constraint. Same head-of-line-blocking fix as <code class="docutils literal notranslate"><span class="pre">UMBP_MASTER_MIN_POLLERS</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_PEER_MAX_POLLERS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">64</span></code></p></td>
+<td><p>count</p></td>
+<td><p>Maximum gRPC sync poller threads on the peer service. Clamped up to <code class="docutils literal notranslate"><span class="pre">UMBP_PEER_MIN_POLLERS</span></code> if set lower.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_SSD_STAGING_USE_HUGEPAGES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>Back the SSD staging arena with hugetlbfs pages. Every byte the SSD backend moves crosses that arena twice (device &lt;-&gt; arena, arena &lt;-&gt; wire), so its TLB behaviour is on the critical path in a way an ordinary buffer’s is not. Falls back to 4 KiB pages when no hugetlb pages are free — a node must still come up. Standalone server binary only; the SGLang path uses the pybind <code class="docutils literal notranslate"><span class="pre">ssd_staging_use_hugepages</span></code> field.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_SSD_STAGING_HUGEPAGE_SIZE</span></code></p></td>
+<td><p>2 MiB</p></td>
+<td><p>bytes</p></td>
+<td><p>Hugepage size requested for the SSD staging arena.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_RANGED_SCRATCH_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>bytes</p></td>
+<td><p>Standalone server budget for each of the get and put arenas. With a master, zero disables advertised ranged I/O on all media. Masterless clients need no scratch. By default each arena is split evenly across NUMA nodes with GPUs. Each node’s share (the whole arena without the NUMA layout) must fit the largest remote put object and the widest single remote get span. An oversized object or span fails only its key. Calls that outgrow a shard can use the full share exclusively. Each share is one NIC memory region. AINIC firmware before 1.117.5-a-190 translates only its first 2^18 pages, so with 4 KiB pages keep each region within 1 GiB or enable <code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_RANGED_SCRATCH_USE_HUGEPAGES</span></code>. The client warns at startup if this limit is exceeded. SGLang uses the pybind <code class="docutils literal notranslate"><span class="pre">ranged_scratch_size</span></code> field.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_RANGED_SCRATCH_USE_HUGEPAGES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>Back both ranged scratch arenas with hugetlbfs pages. Each arena is ONE NIC memory region whose translation entries are its pages, and NICs cap entries per region, so hugepages let an arena grow far larger. Needs <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">RANGED_SCRATCH_BYTES</span></code> of free hugetlb pages on top of any hugepage DRAM tier. Falls back to 4 KiB pages when they are not free; the startup line `[DistributedClient] ranged scratch: … pages (hugetlb</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_RANGED_SCRATCH_HUGEPAGE_SIZE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2097152</span></code></p></td>
+<td><p>bytes</p></td>
+<td><p>Hugepage size for <code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_RANGED_SCRATCH_USE_HUGEPAGES</span></code> (2 MiB or 1 GiB). Standalone server binary only; pybind field <code class="docutils literal notranslate"><span class="pre">ranged_scratch_hugepage_size</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_RANGED_SCRATCH_SHARDS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code>; one per GPU with the NUMA layout</p></td>
+<td><p>count</p></td>
+<td><p>How many shards a ranged scratch arena is cut into, counted over the whole arena (at most 64), each leased by one call at a time, so that many remote ranged calls stage concurrently; a shard is <code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_RANGED_SCRATCH_BYTES</span></code> / <code class="docutils literal notranslate"><span class="pre">SHARDS</span></code> whether or not the arena is laid out by NUMA node. The NUMA layout splits the count evenly over the nodes, so set a multiple of their number: another value is rounded down to one, with at least one shard per node, and a warning says what was used; the node count gives each node’s part a single shard. Shards split the same bytes: more of them means a smaller shard and more arena rounds for a call that moves more than one, and a call needing more than a shard takes its arena (with the NUMA layout, its node’s part) exclusively, so raise <code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_RANGED_SCRATCH_BYTES</span></code> along with it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_RANGED_SCRATCH_NUMA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>Lay the ranged scratch arenas out by NUMA node: each arena’s bytes are split evenly over the nodes that have GPUs, each part bound to its node and registered on its own, and a remote ranged call stages through the part on its caller buffer’s node (a GPU’s node for device memory). Its RDMA leg then runs on that node’s NICs and the copy into the GPU stays on its socket; total memory is unchanged. A node whose part cannot be allocated on it falls back to one arena per direction. <code class="docutils literal notranslate"><span class="pre">0</span></code> keeps one arena per direction. Standalone server binary only.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_CACHE_REMOTE_RANGE_FETCHES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">whole_and_partial</span></code></p></td>
+<td><p>enum</p></td>
+<td><p>Which remote ranged reads leave a local copy, so the next read of the key is served by this node; the ranged counterpart of <code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_CACHE_REMOTE_FETCHES</span></code>. <code class="docutils literal notranslate"><span class="pre">none</span></code>: keep nothing. Nothing takes capacity, and every read of a remote key pulls it again: concurrent whole reads of one key each pull it (remote single-flight does not apply), so a TP-replicated key is pulled up to <code class="docutils literal notranslate"><span class="pre">tp_size</span></code> times. <code class="docutils literal notranslate"><span class="pre">whole_only</span></code>: keep a copy when the read brought the whole object (its ranges tile the object in order from byte 0) — no extra bytes on the wire, but the copy takes capacity. <code class="docutils literal notranslate"><span class="pre">whole_and_partial</span></code>: also pull the whole object in the background after a read that took only part of it — up to one more copy on the wire, sized by the re-cache admission policy. vLLM reads whole objects and sglang’s layer-wise reader reads parts, so <code class="docutils literal notranslate"><span class="pre">whole_only</span></code> behaves as <code class="docutils literal notranslate"><span class="pre">whole_and_partial</span></code> for the first and as <code class="docutils literal notranslate"><span class="pre">none</span></code> for the second; the activity summary’s <code class="docutils literal notranslate"><span class="pre">ranged</span> <span class="pre">reads:</span></code> line says which shape a node sees. The startup line <code class="docutils literal notranslate"><span class="pre">[PoolClient]</span> <span class="pre">routing:</span> <span class="pre">...</span> <span class="pre">cache_remote_range_fetches=&lt;value&gt;</span></code> shows the value in effect. Standalone server binary only; pybind field <code class="docutils literal notranslate"><span class="pre">cache_remote_range_fetches</span></code> (<code class="docutils literal notranslate"><span class="pre">UMBPCacheRemoteRangeFetches</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_RANGED_LOCALITY_PREFETCH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>Deprecated. <code class="docutils literal notranslate"><span class="pre">0</span></code> lowers <code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_CACHE_REMOTE_RANGE_FETCHES</span></code> from <code class="docutils literal notranslate"><span class="pre">whole_and_partial</span></code> to <code class="docutils literal notranslate"><span class="pre">whole_only</span></code>, which is all it ever switched off. Ignored when <code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_CACHE_REMOTE_RANGE_FETCHES</span></code> is set.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_RANGED_WHOLE_OBJECT_CACHE</span></code></p></td>
+<td><p>unset</p></td>
+<td><p>bool</p></td>
+<td><p>Deprecated, for recipes written against builds that had a separate switch for whole-object copies: <code class="docutils literal notranslate"><span class="pre">0</span></code> sets <code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_CACHE_REMOTE_RANGE_FETCHES=none</span></code>; <code class="docutils literal notranslate"><span class="pre">1</span></code> changes nothing. Ignored when <code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_CACHE_REMOTE_RANGE_FETCHES</span></code> is set, so a recipe can set the deprecated variables for older builds and <code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_CACHE_REMOTE_RANGE_FETCHES</span></code> for this one.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_LOCAL_RDMA_COPY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>Carry copies between this node’s own <strong>registered</strong> host buffer and <strong>registered</strong> GPU buffer on the NIC (mori-io loopback, the GPU initiating: a pull into the GPU, a push out of it) instead of the copy engine or the gather kernel. Chosen <strong>per item by size</strong>: an item of at least <code class="docutils literal notranslate"><span class="pre">UMBP_LOCAL_RDMA_COPY_MIN_BYTES</span></code> goes to the NIC, a smaller one stays with the copy engine / gather kernel, so one batch can use both. Frees the GPU’s compute units; costs NIC and PCIe bandwidth that remote traffic shares. <strong>Not faster</strong> than the gather kernel on the measured shapes (MI355X, 2 NICs, GPU idle): ~6-23% slower at 37-42 KiB fragments, 1.3-1.9x slower at 8 KiB. Needs both buffers registered with mori-io, and the host side kept to a region the NIC fully translates: on AINIC firmware before 1.117.5-a-190 use hugepages or keep a 4 KiB-page region within 1 GiB, or the NIC silently writes the wrong place. Tune with the <code class="docutils literal notranslate"><span class="pre">MORI_IO_*</span></code> knobs (QP count, NICs per transfer). Read once at <code class="docutils literal notranslate"><span class="pre">PoolClient::Init</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_LOCAL_RDMA_COPY_MIN_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32768</span></code></p></td>
+<td><p>bytes</p></td>
+<td><p>Smallest item <code class="docutils literal notranslate"><span class="pre">UMBP_LOCAL_RDMA_COPY</span></code> sends to the NIC; <code class="docutils literal notranslate"><span class="pre">0</span></code> sends every item. Below ~32 KiB the NIC loses to the gather kernel by more than a quarter. Ignored unless <code class="docutils literal notranslate"><span class="pre">UMBP_LOCAL_RDMA_COPY=1</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_MEDIUM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DRAM</span></code></p></td>
+<td><p>enum</p></td>
+<td><p>The one medium this node serves when no backend policy is given: <code class="docutils literal notranslate"><span class="pre">DRAM</span></code>, <code class="docutils literal notranslate"><span class="pre">HBM</span></code> or <code class="docutils literal notranslate"><span class="pre">SSD</span></code>. Selecting <code class="docutils literal notranslate"><span class="pre">SSD</span></code> is the whole opt-in for a storage node — there is no separate pure-SSD flag. An unknown value is rejected at startup rather than silently defaulting. Ignored once <code class="docutils literal notranslate"><span class="pre">UMBP_BACKEND_POLICY</span></code> names a policy, which describes the backends directly. Standalone server binary only; the SGLang path uses the pybind <code class="docutils literal notranslate"><span class="pre">medium</span></code> field.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="spdk-proxy">
+<h2>SPDK proxy<a class="headerlink" href="#spdk-proxy" title="Link to this heading"></a></h2>
+<p>Read by the <strong>spdk_proxy daemon</strong> (for intervals it emits) and by the
+<strong>pool client process</strong> via <code class="docutils literal notranslate"><span class="pre">SpdkProxyTier</span></code> (for stale / poll checks).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Env var</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Unit</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_HEARTBEAT_STALE_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5000</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>Threshold after which the SHM-header heartbeat is considered stale. Consumed by <code class="docutils literal notranslate"><span class="pre">SpdkProxyTier</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_HEARTBEAT_INTERVAL_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">500</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>How often the proxy daemon’s <code class="docutils literal notranslate"><span class="pre">PollLoop</span></code> writes <code class="docutils literal notranslate"><span class="pre">proxy_heartbeat_ms</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_REAP_INTERVAL_SEC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td><p>sec</p></td>
+<td><p>Period of dead-channel reap + <code class="docutils literal notranslate"><span class="pre">SyncTelemetry</span></code> in <code class="docutils literal notranslate"><span class="pre">PollLoop</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_INIT_FAIL_SLEEP_SEC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>sec</p></td>
+<td><p>Sleep before detach when <code class="docutils literal notranslate"><span class="pre">SpdkEnv::Init</span></code> fails during daemon startup.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_BUSY_YIELD_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>Yield step used by writeback / batch-drain busy waits.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_TIMEOUT_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30000</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>Max time <code class="docutils literal notranslate"><span class="pre">SpdkProxyTier</span></code> waits for the proxy to reach <code class="docutils literal notranslate"><span class="pre">READY</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_IDLE_EXIT_TIMEOUT_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30000</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>Daemon self-exits after this much idle time with zero active sessions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_TENANT_GRACE_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30000</span></code></p></td>
+<td><p>ms</p></td>
+<td><p>Grace period before forcibly reaping an inactive tenant.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_WRITE_BACK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>Set non-zero to enable proxy write-back caching.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_DEFAULT_TENANT_QUOTA_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>bytes</p></td>
+<td><p>Per-tenant SHM data-region quota. <code class="docutils literal notranslate"><span class="pre">0</span></code> = no per-tenant cap.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_CACHE_MB</span></code> / <code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_RING_MB</span></code></p></td>
+<td><p>—</p></td>
+<td><p>MB</p></td>
+<td><p>SPDK ring buffer size in MB. <code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_RING_MB</span></code> is the canonical name; <code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_CACHE_MB</span></code> is the legacy alias.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_RAID_STRIP_KB</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">128</span></code></p></td>
+<td><p>KB</p></td>
+<td><p>RAID strip size when constructing a SPDK RAID bdev across multiple NVMe controllers.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="umbpconfig-overlay">
+<h2>UMBPConfig overlay<a class="headerlink" href="#umbpconfig-overlay" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">UMBPConfig()</span></code> (and its alias <code class="docutils literal notranslate"><span class="pre">UMBPConfig::FromEnvironment()</span></code>) overlays
+these on top of the struct defaults; fields the caller assigns afterwards
+win. Set them before constructing the config — they are read once, there.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Env var</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DRAM_CAPACITY</span></code></p></td>
+<td><p>4 GiB</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dram.capacity_bytes</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DRAM_HIGH_WM</span></code> / <code class="docutils literal notranslate"><span class="pre">UMBP_DRAM_LOW_WM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.95</span></code> / <code class="docutils literal notranslate"><span class="pre">0.9</span></code></p></td>
+<td><p>DRAM tier eviction watermarks.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_HIGH_WM</span></code> / <code class="docutils literal notranslate"><span class="pre">UMBP_SSD_LOW_WM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.9</span></code> / <code class="docutils literal notranslate"><span class="pre">0.7</span></code>, or <code class="docutils literal notranslate"><span class="pre">0.99</span></code> / <code class="docutils literal notranslate"><span class="pre">0.97</span></code> for the offset_allocator layout</p></td>
+<td><p>SSD tier eviction watermarks (<code class="docutils literal notranslate"><span class="pre">ssd.high_watermark</span></code> / <code class="docutils literal notranslate"><span class="pre">ssd.low_watermark</span></code>, unset by default: the band follows <code class="docutils literal notranslate"><span class="pre">ssd.layout_mode</span></code> however it is set, env or code, see <code class="docutils literal notranslate"><span class="pre">UMBPSsdConfig::EffectiveWatermarks</span></code>).  If only one is set, the other keeps its default.  A band with low &gt;= high is a startup error.  In a tiered <code class="docutils literal notranslate"><span class="pre">UMBP_BACKEND_POLICY</span></code>, a tier that sets <code class="docutils literal notranslate"><span class="pre">high_watermark</span></code> or <code class="docutils literal notranslate"><span class="pre">low_watermark</span></code> uses that band instead (an unset value is <code class="docutils literal notranslate"><span class="pre">0.9</span></code> / <code class="docutils literal notranslate"><span class="pre">0.7</span></code>).  An SSD in a tier that sets neither uses this band.  The segment layout frees disk a whole segment at a time and keeps the wide band.  The offset_allocator layout frees each key’s allocation at once, so it runs nearly full.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_ENABLED</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code> to disable the SSD tier entirely.  <strong>This no longer selects a medium</strong>: a single-medium SSD node is chosen with <code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_MEDIUM=SSD</span></code> (or <code class="docutils literal notranslate"><span class="pre">distributed.medium</span></code>), or named as a backend in <code class="docutils literal notranslate"><span class="pre">UMBP_BACKEND_POLICY</span></code>, and <code class="docutils literal notranslate"><span class="pre">umbp_standalone_server</span></code> refuses to start if this is set while neither named one, rather than quietly serving DRAM.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_EMBEDDED_DRAM_PAGE_SIZE</span></code></p></td>
+<td><p>64 KiB</p></td>
+<td><p>Allocation granularity of the pool an <strong>embedded</strong> deployment gets when the config names no deployment at all.  The pool is paged, so a value smaller than a page still occupies one: a caller storing KV pages should set this to the page’s exact byte size, and one storing small values wants it smaller.  Ignored once <code class="docutils literal notranslate"><span class="pre">distributed</span></code> is configured — set <code class="docutils literal notranslate"><span class="pre">distributed.dram_page_size</span></code> there instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_DIR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/tmp/umbp_ssd</span></code></p></td>
+<td><p>POSIX backend root(s).  <strong>Comma-separated for multi-drive</strong>, one directory per physical drive (e.g. <code class="docutils literal notranslate"><span class="pre">/mnt/nvme0,/mnt/nvme1</span></code>).  More than one turns the tier into a <code class="docutils literal notranslate"><span class="pre">ShardedSsdTier</span></code>: keys are placed on the drive with the most free space and batch IO runs on every drive at once, so the tier delivers their aggregate bandwidth.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_CAPACITY</span></code></p></td>
+<td><p>32 GiB</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssd.capacity_bytes</span></code>.  With multiple <code class="docutils literal notranslate"><span class="pre">UMBP_SSD_DIR</span></code> entries this is the TOTAL budget, split evenly across the drives.  Charged in <strong>padded</strong> on-disk bytes (see <code class="docutils literal notranslate"><span class="pre">UMBP_SSD_DIRECT_IO</span></code>), not raw value bytes, and in bytes <strong>on disk</strong>.  With <code class="docutils literal notranslate"><span class="pre">segmented_log</span></code>, an evicted record keeps its space until its whole segment file is deleted, so the used figure (and the eviction watermarks) count dead records too.  With <code class="docutils literal notranslate"><span class="pre">offset_allocator</span></code>, each drive preallocates its whole share as one file at startup.  An evicted record frees its space at once, so the used figure counts only allocated records.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_SEGMENT_SIZE</span></code></p></td>
+<td><p>4 GiB</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssd.segment_size_bytes</span></code>, a multiple of 4096.  Segment files are the unit disk comes back in: eviction empties whole segments (emptiest and coldest first) and a segment file is deleted once nothing in it is live.  Smaller segments free space in finer steps and drop fewer still-useful keys with each one, at the cost of more files and fds.  A drive whose share of <code class="docutils literal notranslate"><span class="pre">UMBP_SSD_CAPACITY</span></code> is under 8 segments uses 1/8 of that share instead.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_LAYOUT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">segmented_log</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssd.layout_mode</span></code>.  An empty value keeps the default.  Any other value is a startup error.  <code class="docutils literal notranslate"><span class="pre">segmented_log</span></code> is the segment log above.  <code class="docutils literal notranslate"><span class="pre">offset_allocator</span></code> (prototype) keeps one file per drive, <code class="docutils literal notranslate"><span class="pre">offset_allocator.dat</span></code>, preallocated to the drive’s share of <code class="docutils literal notranslate"><span class="pre">UMBP_SSD_CAPACITY</span></code>.  It places each record at an allocation from <code class="docutils literal notranslate"><span class="pre">OffsetAllocator</span></code> (4 KiB granularity, coarser only past ~15 TiB per drive).  Evicting, overwriting or aborting a key frees its allocation at once (after the last read on it, and after <code class="docutils literal notranslate"><span class="pre">UMBP_SSD_READ_LEASE_MS</span></code> under GDS).  So capacity counts allocated bytes, and the peer evicts in its own per-key LRU order.  The allocator runs in exact-fit mode.  Each record holds its own bytes, not the allocator’s size class (which would add up to 12.5%, about 7.6% for a 13 MiB KV block).  The next record that fits a freed allocation reuses it at once.  So a drive of same-size records fills to within one record of its capacity (<code class="docutils literal notranslate"><span class="pre">offset_allocator_padding_bytes</span></code> is 0 below the coarser granularity).  A write fails cleanly when no free range is large enough.  The drive then reports its real use and a contiguous need of that size (<code class="docutils literal notranslate"><span class="pre">offset_allocator_contiguous_need_bytes</span></code>) until a free range of that size exists.  The need starts one eviction pass, also below the watermark.  The drive reports its largest free range as <code class="docutils literal notranslate"><span class="pre">max_allocatable_bytes</span></code>.  The router prefers a tier that can place the value now.  When no tier can, it sends the value to the SSD tier with the most free bytes whose <code class="docutils literal notranslate"><span class="pre">object_limit_bytes</span></code> holds the value.  The refused write then starts the eviction pass, and a retry can fit.  A record over 1/8 of the drive does not start a pass.  The allocator keeps a node per record and per free range.  The node count is sized so a drive fills when its records average 64 KiB or more.  A node is 32 B: 443 MB for a 454 GB drive, reserved and touched as used.  Smaller records stop at about capacity / 64 KiB records, counted in <code class="docutils literal notranslate"><span class="pre">offset_allocator_node_limit_refusals</span></code>.  Under GDS, freed allocations that wait for the end of <code class="docutils literal notranslate"><span class="pre">UMBP_SSD_READ_LEASE_MS</span></code> count as free for eviction.  But placement (<code class="docutils literal notranslate"><span class="pre">max_allocatable_bytes</span></code>) does not get them until the lease ends.  A data file that cannot be opened or preallocated fails the tier’s construction.  The layout keeps no index on disk: <strong>every open starts empty</strong> and discards the file’s contents.  <code class="docutils literal notranslate"><span class="pre">UMBP_SSD_SEGMENT_SIZE</span></code> does not apply, and the SSD watermarks default to <code class="docutils literal notranslate"><span class="pre">0.99</span></code> / <code class="docutils literal notranslate"><span class="pre">0.97</span></code> (see <code class="docutils literal notranslate"><span class="pre">UMBP_SSD_HIGH_WM</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_DIRECT_IO</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssd.direct_io</span></code> — <code class="docutils literal notranslate"><span class="pre">1</span></code> opens the segment files (<code class="docutils literal notranslate"><span class="pre">segmented_log</span></code>) or <code class="docutils literal notranslate"><span class="pre">offset_allocator.dat</span></code> (<code class="docutils literal notranslate"><span class="pre">offset_allocator</span></code>) <code class="docutils literal notranslate"><span class="pre">O_DIRECT</span></code>, bypassing the page cache.  <strong>On by default</strong>; set <code class="docutils literal notranslate"><span class="pre">0</span></code> only to deliberately measure or exploit the page cache.  Buffered can serve an entire working set from page cache and move <strong>zero</strong> bytes to the device, which makes drive-count and DRAM-vs-SSD comparisons meaningless — that is why the default is direct.  Requires record format v3 (already unconditional), so a directory reads back either way.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_VERIFY_CRC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Compute checksums on write, verify on read.  Off isolates how much of the SSD path is integrity work rather than storage — the DRAM tier does no checksumming, so an unqualified comparison conflates the two.  Records written with it off carry <code class="docutils literal notranslate"><span class="pre">kFlagNoCrc</span></code> and stay readable either way.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_TIER_IO_THREADS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>Worker threads for the CPU-bound phases <em>inside one drive’s</em> batch (checksum verify on read, checksum + record assembly on write).  Matches the DRAM tier’s default so a DRAM-vs-SSD comparison is not silently 4 threads against 1.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_SHARD_IO_THREADS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Worker threads for the multi-drive fan-out.  <code class="docutils literal notranslate"><span class="pre">0</span></code> = one per drive, which is what saturates N drives.  Ignored with a single <code class="docutils literal notranslate"><span class="pre">UMBP_SSD_DIR</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_SINGLE_FLIGHT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Coalesce concurrent reads of the same key: the first requester touches the drive, the rest are served by memcpy from its buffer.  Exists for MLA + TP, where every attention-TP rank GETs a byte-identical key and one page is otherwise read <code class="docutils literal notranslate"><span class="pre">tp_size</span></code> times.  MHA keys carry a per-rank suffix and never collide, so this is a no-op there.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_DURABILITY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">strict</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">strict</span></code> fdatasync()s every batch write; <code class="docutils literal notranslate"><span class="pre">relaxed</span></code> leaves it to the kernel.  Relaxed is safe for a pure cache — the bytes are re-fetchable and the peer discards leftover segments at startup — so the flush buys nothing there while costing a large share of write time.  Unknown values leave the configured mode untouched.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_TIMING</span></code></p></td>
+<td><p>unset</p></td>
+<td><p>Diagnostic.  Prints a stage-by-stage <code class="docutils literal notranslate"><span class="pre">[SsdPerf/tier]</span></code>, <code class="docutils literal notranslate"><span class="pre">[SsdPerf/shard]</span></code> and <code class="docutils literal notranslate"><span class="pre">[SsdPerf/peer]</span></code> breakdown per batch (index lookup / device IO / CRC / fan-out, with implied GB/s), which is what answers “device or CPU?” without a profiler.  Several lines per batch — turn it off again after investigating.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SSD_BACKEND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">file</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">file</span></code> or <code class="docutils literal notranslate"><span class="pre">spdk</span></code>. Implicitly upgraded to <code class="docutils literal notranslate"><span class="pre">spdk</span></code> if <code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_NVME_PCI</span></code> is set.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_BDEV</span></code></p></td>
+<td><p>(empty)</p></td>
+<td><p>SPDK bdev name (e.g. <code class="docutils literal notranslate"><span class="pre">Malloc0</span></code>, <code class="docutils literal notranslate"><span class="pre">NVMe0n1</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_REACTOR_MASK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x1</span></code></p></td>
+<td><p>SPDK reactor CPU mask.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_MEM_MB</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">256</span></code></p></td>
+<td><p>DPDK hugepage limit (MB).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_NVME_PCI</span></code></p></td>
+<td><p>(empty)</p></td>
+<td><p>NVMe PCI BDF (e.g. <code class="docutils literal notranslate"><span class="pre">0000:47:00.0</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_NVME_CTRL</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NVMe0</span></code></p></td>
+<td><p>SPDK NVMe controller name.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_IO_WORKERS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>Internal I/O worker threads for <code class="docutils literal notranslate"><span class="pre">SpdkSsdTier</span></code> batch ops.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_SHM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/umbp_spdk_proxy</span></code></p></td>
+<td><p>SHM segment name.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_TENANT_ID</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Tenant id for this client.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_TENANT_QUOTA_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Per-tenant quota, <code class="docutils literal notranslate"><span class="pre">0</span></code> = unlimited.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_MAX_CHANNELS</span></code> (alias <code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_MAX_RANKS</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8</span></code></p></td>
+<td><p>Channel count.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_DATA_PER_CHANNEL_MB</span></code> (alias <code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_DATA_MB</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32</span></code></p></td>
+<td><p>MB of SHM data region per channel.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_BIN</span></code></p></td>
+<td><p>(auto)</p></td>
+<td><p>Path to the <code class="docutils literal notranslate"><span class="pre">spdk_proxy</span></code> binary. The Python <code class="docutils literal notranslate"><span class="pre">mori.umbp</span></code> package auto-fills this from the packaged binary.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_AUTO_START</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Auto-spawn the proxy daemon if not already running.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_ALLOW_BORROW</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Accepted for compatibility. The proxy warns on nonzero values and enforces tenant quotas without borrowing.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_SPDK_PROXY_RESERVED_SHARED_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Bytes excluded from the capacity available to tenants.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="deployment-launcher-env-vars">
+<h2>Deployment / launcher env vars<a class="headerlink" href="#deployment-launcher-env-vars" title="Link to this heading"></a></h2>
+<p>Not parsed by the C++ library directly. These are consumed by the
+SGLang / hicache wrappers to construct the
+<code class="docutils literal notranslate"><span class="pre">UMBPDistributedConfig</span></code> plumbed into the C++ side. Listed here so
+operators can find them in one place.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Env var</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_MASTER_ADDRESS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">host:port</span></code> of the master to connect to (e.g. <code class="docutils literal notranslate"><span class="pre">10.0.0.1:15558</span></code>).  <strong>Optional.</strong>  Without it the same client is an embedded deployment: same backends and transfer engine, nothing routed, registered or heartbeated, and a local miss is the final answer.  It is also what decides whether the backend evicts for itself and whether it records heartbeat events at all.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_BACKEND_POLICY</span></code></p></td>
+<td><p>JSON backend/tier policy used by a distributed-backed standalone server.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_POOL_RULES</span></code></p></td>
+<td><p>Path to a JSON file of per-pool rule tables (<code class="docutils literal notranslate"><span class="pre">{&quot;pools&quot;:</span> <span class="pre">{&quot;&lt;pool&gt;&quot;:</span> <span class="pre">{...}}}</span></code>) loaded when the storage owner starts; see <a class="reference external" href="https://github.com/ROCm/mori/blob/main/src/umbp/doc/pool-rules.md"><code class="docutils literal notranslate"><span class="pre">pool-rules.md</span></code></a>. Unset = no rules. A file that cannot be read or parsed stops the start. Tables can be replaced later with <code class="docutils literal notranslate"><span class="pre">SetPoolRules</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_MASTER_LISTEN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">host:port</span></code> the master should listen on (when starting it locally).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_MASTER_AUTO_START</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code>/<code class="docutils literal notranslate"><span class="pre">false</span></code>: auto-spawn <code class="docutils literal notranslate"><span class="pre">umbp_master</span></code> on this node before connecting.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_MASTER_BIN</span></code></p></td>
+<td><p>Path to the <code class="docutils literal notranslate"><span class="pre">umbp_master</span></code> binary. The Python <code class="docutils literal notranslate"><span class="pre">mori.umbp</span></code> package auto-fills this from the packaged binary; override to point at a custom build.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_NODE_ADDRESS</span></code></p></td>
+<td><p>This node’s address as advertised to peers. Must be reachable from every other node.  Required only <strong>with</strong> a master: with none, nothing registers and no peer can dial in, so <code class="docutils literal notranslate"><span class="pre">umbp_standalone_server</span></code> synthesizes it (as it does <code class="docutils literal notranslate"><span class="pre">UMBP_NODE_ID</span></code>) and omitting <code class="docutils literal notranslate"><span class="pre">UMBP_IO_ENGINE_HOST</span></code> simply builds no RDMA engine.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_IO_ENGINE_HOST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mori::io::IOEngine</span></code> listener host (typically <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_IO_ENGINE_PORT</span></code> / <code class="docutils literal notranslate"><span class="pre">UMBP_IO_ENGINE_PORTS</span></code></p></td>
+<td><p>IO engine port (single port, or comma-separated list for multi-engine deployments).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_PEER_SERVICE_PORT</span></code></p></td>
+<td><p>Port <code class="docutils literal notranslate"><span class="pre">PeerServiceServer</span></code> should bind.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_CACHE_REMOTE_FETCHES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code>/<code class="docutils literal notranslate"><span class="pre">false</span></code>: locally re-cache blocks fetched from a remote peer. Set to <code class="docutils literal notranslate"><span class="pre">false</span></code> for clean throughput benchmarks where you want to measure raw remote-fetch cost.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="host-memory-registered-for-gpu-access">
+<h2>Host memory registered for GPU access<a class="headerlink" href="#host-memory-registered-for-gpu-access" title="Link to this heading"></a></h2>
+<p>Read by any process that hosts a DRAM medium (<code class="docutils literal notranslate"><span class="pre">umbp_standalone_server</span></code>, an
+embedded client). The store’s DRAM buffers, and the ranged scratch arenas, are
+registered with the GPU runtime (<code class="docutils literal notranslate"><span class="pre">hipHostRegister</span></code>) so that copies between
+them and GPU memory take the pinned path and the gather kernel. A piece that
+is not registered is still used: a copy touching it takes the pageable path,
+and the gather kernel is never pointed at it.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Env var</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DRAM_HOST_REGISTER</span></code></p></td>
+<td><p>on</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code> / <code class="docutils literal notranslate"><span class="pre">off</span></code> / <code class="docutils literal notranslate"><span class="pre">false</span></code>: register nothing.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DRAM_HOST_REGISTER_CHUNK_MB</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1024</span></code></p></td>
+<td><p>Size of the pieces a region is registered in (a power of two of at least 2 MiB; <code class="docutils literal notranslate"><span class="pre">0</span></code>: each region whole). Pieces are cut at absolute multiples of it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_DRAM_HOST_REGISTER_MAX_MB</span></code></p></td>
+<td><p>unset: no limit</p></td>
+<td><p>The most host memory the process registers, over every region. Regions take their share in the order they are declared – the medium’s buffers in index order, then the scratch arenas – each from its lowest address up in whole pieces: the first regions are registered whole, one region up to the last piece that fits, and the rest not at all. For a store larger than the host can register next to an engine that registers host memory of its own. The page allocator fills the lowest buffer that has room first, so the registered part is what the store uses first and reuses first; the unregistered tail takes what does not fit there. Each region still logs its <code class="docutils literal notranslate"><span class="pre">host</span> <span class="pre">memory</span> <span class="pre">registered</span> <span class="pre">for</span> <span class="pre">GPU</span> <span class="pre">access</span></code> line, with <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">MiB</span> <span class="pre">left</span> <span class="pre">unregistered</span> <span class="pre">(UMBP_DRAM_HOST_REGISTER_MAX_MB)</span></code> when the limit cut it short. <code class="docutils literal notranslate"><span class="pre">0</span></code> is no limit.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="l1-pools-over-the-store">
+<h2>L1 pools over the store<a class="headerlink" href="#l1-pools-over-the-store" title="Link to this heading"></a></h2>
+<p>Read by <code class="docutils literal notranslate"><span class="pre">umbp_standalone_server</span></code>. The L1 pool manager manages HBM only. With
+<code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_STORE=1</span></code> what the pools evict goes to <strong>this server’s store</strong>
+and is read back from it when no pool holds the key: one store object per
+slot, placed, moved and evicted by the store as any other object is. The
+pools have no DRAM of their own: how much is kept, and on which node, is the
+store’s configuration (<code class="docutils literal notranslate"><span class="pre">UMBP_DRAM_CAPACITY</span></code>, the master’s routing), and what
+the store evicts is gone for the pools too.</p>
+<p>A block is written to the store at one of three moments: <strong>at its eviction</strong>
+(the eviction waits for the write), <strong>ahead of its eviction</strong> by a background
+writer, or, with write-through, <strong>once its publish has landed</strong>. The first
+two write only a key’s last L1 copy – a copy another pool also holds is
+dropped, not written.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Env var</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_STORE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code>: put the store under the L1 pools. Needs the server’s store on the DRAM medium. With a master, also needs the ranged scratch arenas (<code class="docutils literal notranslate"><span class="pre">UMBP_DISTRIBUTED_RANGED_SCRATCH_BYTES</span></code>, a shard at least one slot large): a slot the master routes to another node is assembled there before it is sent, and one read from another node is staged there or in this node’s DRAM.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_WRITE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ahead</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">adaptive</span></code> starts with publish writes and retains loaded copies until the first store pressure signal. It then follows the configured ahead and eviction rules and honors load removal. See the transition details below. <code class="docutils literal notranslate"><span class="pre">publish</span></code>: write-through. Every published block is offered to the store as soon as its owner’s writes have landed, the newest first, whether or not it is cold, held or a last copy; the first holder whose copy has landed writes it, once. For a store other ranks and nodes read what a rank has just computed from, and one that must already hold a block when an eviction that does not wait takes it. <code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_AHEAD</span></code> and the write at eviction stay as the fallback for a block the store refused.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_AHEAD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Fraction of each pool’s slots (<code class="docutils literal notranslate"><span class="pre">0</span></code>..<code class="docutils literal notranslate"><span class="pre">1</span></code>) whose content – the cached last copies an eviction takes next – a background thread keeps already written, so the eviction does not wait for the write.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_PEER_LAST_COPY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code>: a last copy here that a peer server (<code class="docutils literal notranslate"><span class="pre">UMBP_L1_PEERS</span></code>) also holds in its pools is not written by this server. The writer ahead asks the peers which of the last copies it is about to write they hold (<code class="docutils literal notranslate"><span class="pre">PeerHolds</span></code>, one call per peer for each window of keys, the window being the one a peer read uses; no read reference taken), leaves those alone and remembers the answer with the slot; an eviction asks nobody and drops, without a write, a slot whose answer is younger than <code class="docutils literal notranslate"><span class="pre">UMBP_L1_PEER_LAST_COPY_TTL_MS</span></code>. Everything else is written as before. The peer is then the only one that can write such a block, and answers that it holds a key only when it will: its pools have the store under them, it writes at eviction (<code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_STORE=1</span></code> and <code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_WRITE_AT_EVICTION=1</span></code> there), this switch is off there, it has not given the key to the store already, and it is in the same key space of the store as the asker. A <code class="docutils literal notranslate"><span class="pre">Clear</span></code> of a pool on either server moves that server’s group to a key space of its own, so from then on nothing of that group is left to the peer until the server that cleared has restarted (both, if both did): a server that cleared stops asking and says so in its log, and a peer that cleared logs a warning when it is asked. <strong>Set it on one side only, with a peer that writes its own last copies, and with both servers on one store</strong> (the same master): with any other peer nothing is left to it and every last copy is written here as without the switch, and a server without a master switches it off. A key the store gives up on this server’s request (<code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_LOAD_REMOVE=1</span></code>), that this node’s store drops on its own, or that a <code class="docutils literal notranslate"><span class="pre">Clear</span></code> moved to another key space loses the answer it had and is asked about again; a copy the master placed on another node is dropped there, which this server is not told, as for a key it wrote itself. A peer that crashes, whose engine reopens, detaches or clears the pool holding the block, whose owner skips the queued save of the block at a reservation fence (<code class="docutils literal notranslate"><span class="pre">drop_queued</span></code>, counted in the peer’s <code class="docutils literal notranslate"><span class="pre">dropped_queued_slots</span></code>), or whose eviction write fails, still loses a block left to it, and no counter on this side says so. Needs <code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_AHEAD</span></code> &gt; 0 here (only slots the writer ahead reaches are asked about: with <code class="docutils literal notranslate"><span class="pre">0</span></code> nothing changes) and <code class="docutils literal notranslate"><span class="pre">UMBP_L1_PEER_SOURCE=1</span></code> on both sides. A peer that does not know the call, does not answer, or refuses it (another layout of the group) counts as holding nothing, for every pool of this server, and is asked again 30 s later. While a peer does not answer, the pool being asked about is busy for up to the call’s deadline (2 s per peer): an <code class="docutils literal notranslate"><span class="pre">Open</span></code>, <code class="docutils literal notranslate"><span class="pre">Clear</span></code>, <code class="docutils literal notranslate"><span class="pre">Detach</span></code>, re-bind or replacing <code class="docutils literal notranslate"><span class="pre">Attach</span></code> of it that does not get through within its own 2 s wait fails and has to be tried again, as during a peer read, and the server’s one writer thread writes nothing meanwhile. Not applied to write-through (<code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_WRITE=publish</span></code>). Per-pool stats, also at the end of the <code class="docutils literal notranslate"><span class="pre">backing</span> <span class="pre">store</span> <span class="pre">pool=</span></code> log line while the switch is on: <code class="docutils literal notranslate"><span class="pre">peer_held_ahead_slots</span></code> (slots left unwritten ahead on a peer’s answer), <code class="docutils literal notranslate"><span class="pre">peer_held_evictions</span></code> (last copies dropped at eviction on such an answer; not in <code class="docutils literal notranslate"><span class="pre">lost_slots</span></code>), <code class="docutils literal notranslate"><span class="pre">peer_holds_calls</span></code> and <code class="docutils literal notranslate"><span class="pre">peer_holds_keys</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_PEER_LAST_COPY_TTL_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10000</span></code></p></td>
+<td><p>How long an eviction believes a peer’s answer that it holds a key. The writer ahead asks again once an answer is half that old. An eviction that finds an older answer, or none, writes the block as without the switch.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_WRITE_AT_EVICTION</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code>: an eviction never waits for the store; a last copy the store was not given beforehand is lost and counted (<code class="docutils literal notranslate"><span class="pre">lost_slots</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_STORE_EVICT_HELD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>The store evicts on its own, at its watermarks, and tells the pools what it drops: a key dropped while a pool still holds it is written again before its last L1 copy goes (or counted in <code class="docutils literal notranslate"><span class="pre">lost_slots</span></code>), never believed stored. With <code class="docutils literal notranslate"><span class="pre">1</span></code>, a store that has to evict (no master, or <code class="docutils literal notranslate"><span class="pre">UMBP_EVICTION_MODE=local</span></code>) is also named the keys the pools still hold, the most recently used first, and drops those before its own coldest: the pools’ memory then adds to the store’s instead of holding a second copy of the same blocks. Naming a key changes nothing: it counts as stored until the store reports its drop. Never named: the coldest slots of a pool (twice <code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_AHEAD</span></code> of it), which are what L1 evicts next. <code class="docutils literal notranslate"><span class="pre">0</span></code>: the store’s own order only; the reports stay. Per-pool stats: <code class="docutils literal notranslate"><span class="pre">store_released_slots</span></code> (keys named, dropped or not), <code class="docutils literal notranslate"><span class="pre">store_dropped_held_slots</span></code> (dropped while a pool held them: nothing lost), <code class="docutils literal notranslate"><span class="pre">store_dropped_keys</span></code> (every key the store dropped, a count of the group; minus the held ones over all pools, the keys really gone).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_LOAD_REMOVE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code>: load and remove. Once a pool has loaded a block from the store, the store gives its copy up, so the block is in L1 or in the store, not in both, and it re-enters the store with the age of its last use when its last L1 copy is evicted. Needs <code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_WRITE_AT_EVICTION=1</span></code>; ignored (with a warning) without it. A copy a reader still leases is asked for twice more, 2.5 s apart, and kept if still leased.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_LOAD_REMOVE_DELAY_MS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3000</span></code></p></td>
+<td><p>How long after the load the store is asked to give its copy up.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_THREADS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>Store calls one burst of evictions, or one load, is split over.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_KEEP_COPIES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Copies of a key eviction keeps in L1: a pool gives up a copy that this many other pools hold a newer copy of before it gives up its coldest slot. <code class="docutils literal notranslate"><span class="pre">0</span></code>: least recently released.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="adaptive-l1-writeback">
+<h3>Adaptive L1 writeback<a class="headerlink" href="#adaptive-l1-writeback" title="Link to this heading"></a></h3>
+<p>Set <code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_WRITE=adaptive</span></code> on the L1 service. Initially, offer each
+published block to the background writer and keep a copy in the store after
+loading. The first request for space through held-key reporting (positive
+byte and key limits), or the first nonempty eviction notice for a known
+store space, changes the policy for all pools backed by this store.</p>
+<p>From that point, new publications use <code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_AHEAD</span></code> and
+<code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_WRITE_AT_EVICTION</span></code>. If <code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_LOAD_REMOVE=1</span></code>, future
+loads use the configured removal delay. Previously loaded copies remain
+eligible for ordinary store eviction. Outstanding copies and queued publish
+hints can still drain. Hints identify slots, so a reused slot can contribute
+an extra write after the switch.</p>
+<p>The switch stays in effect until the backing store is cleared or replaced.
+A pool clear or a temporary fall in utilization does not reset the policy.
+Without a pressure signal, the service stays in its initial mode.</p>
+<p>Keep a write path for after the switch: <code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_AHEAD</span></code> above 0,
+<code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_WRITE_AT_EVICTION=1</span></code> (the default), or both. With
+<code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_AHEAD=0</span></code> and <code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_WRITE_AT_EVICTION=0</span></code> nothing is
+written once the store has asked for space, and every last copy evicted from
+L1 after that is lost. The service warns about this combination at startup.</p>
+<p>The L1 stats (<code class="docutils literal notranslate"><span class="pre">Stats</span></code> RPC, <code class="docutils literal notranslate"><span class="pre">L1Client.stats()</span></code>) say what the store was given:
+<code class="docutils literal notranslate"><span class="pre">written_back_slots</span></code> (at eviction), <code class="docutils literal notranslate"><span class="pre">written_ahead_slots</span></code> (before it,
+write-through included), <code class="docutils literal notranslate"><span class="pre">loaded_slots</span></code>, <code class="docutils literal notranslate"><span class="pre">lost_slots</span></code>, and <code class="docutils literal notranslate"><span class="pre">published_slots</span></code>,
+<code class="docutils literal notranslate"><span class="pre">offered_slots</span></code> and <code class="docutils literal notranslate"><span class="pre">unstored_slots</span></code> – the last is the number of a pool’s
+slots whose key the store has not been given by any pool, which under
+write-through is the writer’s backlog.</p>
+<p>A store call or a copy between pools that takes more than a second is logged
+at WARN when it returns, and one still out after ten seconds is logged once
+with what else is in flight.</p>
+</section>
+<section id="a-diagnostic-switch">
+<h3>A diagnostic switch<a class="headerlink" href="#a-diagnostic-switch" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Env var</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_PEER_SOURCE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code>: the pools of a group are not each other’s fetch sources and share only the store. A fetch or a probe finds a key its pool does not hold in the store or not at all; every copy is written to the store as a last copy is, once; eviction is least recently released whatever <code class="docutils literal notranslate"><span class="pre">UMBP_L1_KEEP_COPIES</span></code> says. For measuring, on one binary and one server, what the HBM-to-HBM exchange adds over the shared store: run it with <code class="docutils literal notranslate"><span class="pre">UMBP_L1_DRAM_WRITE=publish</span></code>, since a key another pool computed is reachable only once it is in the store. Not a mode to serve in.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_MEMORY_KIND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hip_ipc</span></code></p></td>
+<td><p>How an engine’s GPU allocation reaches the server. <code class="docutils literal notranslate"><span class="pre">hip_ipc</span></code>: a HIP IPC handle, pools on this node only. <code class="docutils literal notranslate"><span class="pre">hip_fabric</span></code>: FABRIC-exported memory, needed for a pool over several allocations and for peers on another tray; uses the kernel at <code class="docutils literal notranslate"><span class="pre">UMBP_FABRIC_KERNEL_PATH</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_PEERS</span></code></p></td>
+<td><p>unset</p></td>
+<td><p>Comma-separated <code class="docutils literal notranslate"><span class="pre">host:port</span></code> of the other servers whose pools are fetch sources for this one (their gRPC address, or their <code class="docutils literal notranslate"><span class="pre">UMBP_L1_PEER_ADDRESS</span></code>). Unset: no remote HBM source.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UMBP_L1_PEER_ADDRESS</span></code></p></td>
+<td><p>unset</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">host:port</span></code> on which this server also serves the L1 control RPCs over TCP, for peers on another tray when its own address is a Unix socket.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="pre-existing-unrelated-knobs">
+<h2>Pre-existing / unrelated knobs<a class="headerlink" href="#pre-existing-unrelated-knobs" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Env var</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_UMBP_LOG_LEVEL</span></code></p></td>
+<td><p>unset, which means <code class="docutils literal notranslate"><span class="pre">error</span></code></p></td>
+<td><p>UMBP’s log level: <code class="docutils literal notranslate"><span class="pre">trace</span></code>, <code class="docutils literal notranslate"><span class="pre">debug</span></code>, <code class="docutils literal notranslate"><span class="pre">info</span></code>, <code class="docutils literal notranslate"><span class="pre">warn</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code> or <code class="docutils literal notranslate"><span class="pre">critical</span></code> (case-insensitive; anything else means <code class="docutils literal notranslate"><span class="pre">error</span></code>). <code class="docutils literal notranslate"><span class="pre">MORI_GLOBAL_LOG_LEVEL</span></code> sets every MORI module. See <code class="docutils literal notranslate"><span class="pre">include/mori/utils/mori_log.hpp</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">MORI_IO_SQ_BACKOFF_TIMEOUT_US</span></code> is <strong>not</strong> in the UMBP namespace; it is
+owned by MORI-IO (<code class="docutils literal notranslate"><span class="pre">src/io/rdma/common.cpp</span></code>).</p>
+</section>
+<hr class="docutils" />
+<section id="fused-paged-gather">
+<h2>Fused paged gather<a class="headerlink" href="#fused-paged-gather" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">UMBP_FUSED_PAGED_GATHER=1</span></code> enables a local DRAM-to-GPU restore path that
+passes resolved pages and requested ranges directly to a HIP kernel. The
+kernel computes page fragments while copying, bypassing CPU transfer-item
+and transfer-plan construction. Only the page window from the first to the
+last requested byte of each object is translated and uploaded; range offsets
+are rebased onto that window. Gaps between requested ranges remain in the
+window. Default: off; cached on first ranged restore.
+For standalone mode set it on the UMBP server, not just the Python client.</p>
+<p>The kernel requires one DRAM backend, a common page size, complete local
+hits, registered destinations on one GPU, and kernel-addressable host pages.
+Helpers must be off (<code class="docutils literal notranslate"><span class="pre">UMBP_HBM_RESTORE_SCHEDULER=off</span></code>). Objects with a page
+that cannot be addressed by the kernel (for example, across host-registration
+pieces) use the existing path; eligible objects in the batch still use fused
+gather. Other unsupported batches use the existing path. An execution failure
+is reported as a failed restore, not retried as an unsupported batch. CPU
+validation, object resolution, and source-page lifetime holds remain in place
+through kernel completion.
+When both fused gather and <code class="docutils literal notranslate"><span class="pre">UMBP_HBM_COPY_HSA</span></code> are enabled, eligible restores
+use fused gather first and are not counted in the HBM copy-engine path statistics.</p>
+<p>If stream synchronization fails, the failed stream is discarded and the same
+process-wide failure latch used by the existing gather kernel is set. Subsequent
+restores skip both gather kernels and use the existing copy fallback.</p>
+</section>
+<section id="testing">
+<h2>Testing<a class="headerlink" href="#testing" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/cpp/umbp/distributed/test_env_time.cpp</span></code> covers the parser
+helpers (default / valid / empty / non-numeric / trailing garbage /
+negative / below-min / zero-when-allowed / uint32 overflow / multiple
+independent names).</p></li>
+<li><p>Business-path tests that require exercising multiple values of the
+same env within one test suite must <code class="docutils literal notranslate"><span class="pre">fork</span></code> — the function-local
+<code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">const</span></code> caches cannot be reset mid-process.</p></li>
+<li><p>CI environments that export any <code class="docutils literal notranslate"><span class="pre">UMBP_*</span></code> globally must strip those
+variables before running UMBP test targets, otherwise the first test
+to touch a given name will freeze the CI-injected value for the
+entire process.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="umbp-overview.html" class="btn btn-neutral float-left" title="MORI-UMBP Overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="umbp-pure-ssd-mode.html" class="btn btn-neutral float-right" title="Pure-SSD mode and multi-drive SSD tiers" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, AMD.
+      <span class="lastupdated">Last updated on 2026-12-28.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

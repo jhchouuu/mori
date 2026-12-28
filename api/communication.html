@@ -6,21 +6,21 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Communication APIs &mdash; MORI 0.1.0 documentation</title>
+  <title>Communication APIs &mdash; MORI development (75550924) documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/documentation_options.js?v=2864689e"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="MORI-VIZ Kernel Profiler" href="profiler.html" />
-    <link rel="prev" title="MORI-IO Benchmark" href="../MORI-IO-BENCHMARK.html" /> 
+    <link rel="prev" title="MORI-VIZ (Visualizer)" href="../PROFILER.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -44,254 +44,90 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../installation.html#requirements">Requirements</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../installation.html#installation-methods">Installation Methods</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../installation.html#from-source">From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Install MORI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../installation.html#environment-variables">Environment Variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../installation.html#verification">Verification</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../installation.html#troubleshooting">Troubleshooting</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#mori-ep-dispatch-and-combine">MORI-EP: Dispatch and Combine</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#mori-io-point-to-point-transfers">MORI-IO: Point-to-Point Transfers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#mori-shmem-symmetric-memory">MORI Shmem: Symmetric Memory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#mori-ir-device-bitcode-for-gpu-kernels">MORI-IR: Device Bitcode for GPU Kernels</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#profiling-with-mori-viz">Profiling with MORI-VIZ</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#next-steps">Next Steps</a></li>
-</ul>
-</li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">User Guides</span></p>
+<p class="caption" role="heading"><span class="caption-text">MORI-EP</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../MORI-EP-GUIDE.html">MORI-EP User Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#quick-reference">Quick Reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#kernel-types">1. Kernel Types</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#configuration">2. Configuration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#epdispatchcombineconfig">EpDispatchCombineConfig</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-EP-GUIDE.html">User guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ep_backends.html">Choosing an API and backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-EP-BENCHMARK.html">Benchmark</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../EPv2_PERF.html">V1 vs V2 inter-node performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rdma_bandwidth_utilization.html">RDMA bandwidth in the kernels</a></li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#operator-api">3. Operator API</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#epdispatchcombineop">EpDispatchCombineOp</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#dispatch">dispatch()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#combine">combine()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#split-dispatch-combine-send-recv">Split dispatch/combine (send + recv)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#reset">reset()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#get-dispatch-src-token-pos">get_dispatch_src_token_pos()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#get-registered-combine-input-buffer">get_registered_combine_input_buffer()</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#standard-moe-compatibility-deepep">4. Standard MoE Compatibility (DeepEP)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#dispatch-standard-moe">dispatch_standard_moe()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#combine-standard-moe">combine_standard_moe()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#convert-dispatch-output">convert_dispatch_output()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#convert-combine-input">convert_combine_input()</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#initialization">5. Initialization</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#method-1-pytorch-process-group-recommended">Method 1: PyTorch Process Group (Recommended)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#method-2-unique-id-no-pytorch-distributed">Method 2: Unique ID (No PyTorch Distributed)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#launch-configuration">6. Launch Configuration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#manual-mode-default">Manual Mode (Default)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#auto-mode">Auto Mode</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#complete-example">7. Complete Example</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#environment-variables">8. Environment Variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#benchmarking">9. Benchmarking</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#intra-node">Intra-node</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#inter-node">Inter-node</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#reference-performance-deepseek-v3-config">Reference Performance (DeepSeek V3 config)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#tuning">10. Tuning</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#overview">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#tuning-config-files">Tuning Config Files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#intra-node-tuning">Intra-node Tuning</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#inter-node-tuning">Inter-node Tuning</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#tuning-on-a-new-gpu-platform">Tuning on a New GPU Platform</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#profiling-with-mori-viz">11. Profiling with MORI-VIZ</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#framework-integration">12. Framework Integration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#build-options">Build Options</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#source-files">Source Files</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html">MORI Shmem Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#quick-reference">Quick Reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#concepts">1. Concepts</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#symmetric-memory">Symmetric Memory</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#processing-element-pe">Processing Element (PE)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#symmetric-heap">Symmetric Heap</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#initialization">2. Initialization</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#method-1-pytorch-process-group-recommended">Method 1: PyTorch Process Group (Recommended)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#method-2-unique-id-no-pytorch-distributed">Method 2: Unique ID (No PyTorch Distributed)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#method-3-mpi-communicator-c-mpi-environments">Method 3: MPI Communicator (C++ / MPI environments)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#initialization-comparison">Initialization Comparison</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#finalization">Finalization</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#query-apis">3. Query APIs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#memory-management">4. Memory Management</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#allocating-symmetric-memory">Allocating Symmetric Memory</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#freeing-symmetric-memory">Freeing Symmetric Memory</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#registering-existing-buffers">Registering Existing Buffers</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#p2p-address-translation">5. P2P Address Translation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#synchronization">6. Synchronization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#hip-module-init-triton-integration">7. HIP Module Init (Triton Integration)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#initialization-flags">8. Initialization Flags</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#environment-variables">Environment Variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#source-files">Source Files</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../MORI-IR-GUIDE.html">MORI-IR Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#architecture">Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#host-side-python-api">1. Host-Side Python API</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#mori-ir-framework-agnostic"><code class="docutils literal notranslate"><span class="pre">mori.ir</span></code> (framework-agnostic)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#mori-ir-triton-triton-specific-reference-backend"><code class="docutils literal notranslate"><span class="pre">mori.ir.triton</span></code> (Triton-specific reference backend)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#device-bitcode">2. Device Bitcode</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#device-functions">3. Device Functions</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#query">Query</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#point-to-point">Point-to-Point</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#putnbi-thread-warp-block">PutNbi (Thread / Warp / Block)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#putnbi-with-signal">PutNbi with Signal</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#immediate-put">Immediate Put</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#atomics">Atomics</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#wait">Wait</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#synchronization">Synchronization</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#integration-example-triton">4. Integration Example: Triton</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#integration-example-raw-bitcode-no-framework">5. Integration Example: Raw Bitcode (no framework)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#bitcode-jit-compilation">6. Bitcode JIT Compilation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#examples">7. Examples</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#testing">8. Testing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#known-limitations">Known Limitations</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../MORI-IO-GUIDE.html">MORI-IO Introduction</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#design-concepts">Design &amp; Concepts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#workflow">Workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#architecture">Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#python-api-quick-reference">Python API Quick Reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#example-basic-read-write">Example: Basic Read/Write</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#environment-configuration">Environment &amp; Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#source-files">Source Files</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../PROFILER.html">MORI-VIZ (Visualizer)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../PROFILER.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../PROFILER.html#overview">Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../PROFILER.html#instrumentation">Instrumentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../PROFILER.html#include-headers">1. Include Headers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../PROFILER.html#define-profiler-context">2. Define Profiler Context</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../PROFILER.html#add-trace-points">3. Add Trace Points</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../PROFILER.html#build-code-generation">Build &amp; Code Generation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../PROFILER.html#enabling-the-profiler">Enabling the Profiler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../PROFILER.html#code-generation">Code Generation</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../PROFILER.html#python-analysis">Python Analysis</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../PROFILER.html#device-side-elapsed-time-measurement">Device-side Elapsed Time Measurement</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../PROFILER.html#viewing-the-trace">Viewing the Trace</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../PROFILER.html#best-practices">Best Practices</a></li>
-</ul>
-</li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
+<p class="caption" role="heading"><span class="caption-text">MORI-FUSED</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../MORI-EP-BENCHMARK.html">MORI-EP Benchmark</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#intra-node">Intra-node</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#profiling-intranode-kernels">Profiling intranode kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-CCO-FUSED-OPS-GUIDE.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-gemm-ar.html">GEMM + all-reduce</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-gemm-rs.html">GEMM + reduce-scatter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-gemm-a2a.html">GEMM + all-to-all</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-gemm-ag.html">GEMM + all-gather</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-ag-gemm.html">All-gather + GEMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-a2a-gemm.html">All-to-all + GEMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-mega-moe.html">Dispatch + MoE + combine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-hooks.html">Attaching your own GEMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-tests-and-benchmarks.html">Tests and benchmarks</a></li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#inter-node">Inter-node</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#nic-selection">NIC Selection</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#bandwidth-computation">Bandwidth Computation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#rdma-bandwidth">RDMA bandwidth</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#algo-bw-vs-physical-bw">Algo BW vs Physical BW</a></li>
+<p class="caption" role="heading"><span class="caption-text">MORI-SHMEM</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html">SHMEM guide</a></li>
 </ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#nvl-xgmi-bandwidth">NVL / XGMI bandwidth</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#why-deepep-and-mori-rdma-token-counts-are-equivalent">Why DeepEP and Mori RDMA token counts are equivalent</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#combine">Combine</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#reference-print-bw-values-py">Reference: <code class="docutils literal notranslate"><span class="pre">print_bw_values.py</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#profiling-internode-kernels">Profiling Internode Kernels</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#analyzing-traces-with-analyze-ep-kernel-trace-py">Analyzing traces with <code class="docutils literal notranslate"><span class="pre">analyze_ep_kernel_trace.py</span></code></a></li>
+<p class="caption" role="heading"><span class="caption-text">MORI-CCO</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-CCO-GUIDE.html">CCO guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cco-device-api.html">Device API for FlyDSL and Triton</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cco-examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cco-benchmarks.html">Benchmarks</a></li>
 </ul>
-</li>
+<p class="caption" role="heading"><span class="caption-text">MORI-IO</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-IO-GUIDE.html">IO guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-IO-BENCHMARK.html">Benchmark</a></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../MORI-IO-BENCHMARK.html">MORI-IO Benchmark</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#benchmark-commands">Benchmark Commands</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#benchmark-arguments">Benchmark Arguments</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#results-thor2-rdma-read">Results: Thor2 RDMA Read</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#results-thor2-rdma-write">Results: Thor2 RDMA Write</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#message-size-sweep">Message Size Sweep</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#batch-size-sweep">Batch Size Sweep</a></li>
+<p class="caption" role="heading"><span class="caption-text">MORI-UMBP</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-configuration.html">Configuration and environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-pure-ssd-mode.html">Pure-SSD mode and multi-drive tiers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-numa-tier-placement.html">NUMA placement for a DRAM tier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-ualink-fabric.html">UALink fabric</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp/native-l1-cross-tray.html">Native L1 cross-tray sharing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp/multipart-fabric-dram.html">Multipart FABRIC DRAM pools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp/l1-writeback-reservations.html">L1 writeback reservations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp/l1-sdma-copy.html">L1 peer copies with batched SDMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-pool-rules.html">Pool rules: per-pool management policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-pool-rules-tuning.html">Tuning pool rules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-kv-indexer-export.html">KV indexer export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-monitoring.html">Monitoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-UMBP-PD-BENCHMARK.html">PD disaggregation benchmark</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UMBP-TIER-MANAGEMENT-BENCHMARK.html">Tier-management benchmark</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-simulation.html">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-calibration.html">Calibration</a></li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#results-cx7-rdma-batch-size-1">Results: CX7 RDMA (Batch Size = 1)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#write">Write</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#read">Read</a></li>
-</ul>
-</li>
-</ul>
-</li>
+<p class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../PROFILER.html">MORI-VIZ kernel profiler</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Communication APIs</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#mori-ep-expert-parallelism">MORI-EP (Expert Parallelism)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mori-ep-expert-parallelism">MORI-EP (Expert Parallelism)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#asyncll-v2-sdma-overlap">AsyncLL v2 SDMA overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#v2-sdma-kernel-family">v2 SDMA kernel family</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#mori-shmem-symmetric-memory">MORI Shmem (Symmetric Memory)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#mori-io-point-to-point-i-o">MORI-IO (Point-to-Point I/O)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#mori-ir-device-bitcode-integration">MORI-IR (Device Bitcode Integration)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#device-bitcode-integration-mori-ir">Device Bitcode Integration (mori.ir)</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="profiler.html">MORI-VIZ Kernel Profiler</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="profiler.html#requirements">Requirements</a></li>
-<li class="toctree-l2"><a class="reference internal" href="profiler.html#usage">Usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="profiler.html#export-to-perfetto">export_to_perfetto</a></li>
-<li class="toctree-l2"><a class="reference internal" href="profiler.html#c-profiler-apis">C++ Profiler APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="profiler.html">Profiler API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="umbp.html">UMBP master client</a></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="umbp.html">UMBP Master Client</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="umbp.html#starting-the-master-server">Starting the Master Server</a></li>
-<li class="toctree-l2"><a class="reference internal" href="umbp.html#umbptiertype">UMBPTierType</a></li>
-<li class="toctree-l2"><a class="reference internal" href="umbp.html#umbpexternalkvnodematch">UMBPExternalKvNodeMatch</a></li>
-<li class="toctree-l2"><a class="reference internal" href="umbp.html#umbpmasterclient">UMBPMasterClient</a></li>
-<li class="toctree-l2"><a class="reference internal" href="umbp.html#cache-hit-tracking">Cache Hit Tracking</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="umbp.html#finding-hot-kv-blocks-the-typical-workflow">Finding hot KV blocks (the typical workflow)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="umbp.html#lifetime-cumulative-not-a-rate">Lifetime cumulative — not a rate</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="umbp.html#umbpexternalkvhitcountentry">UMBPExternalKvHitCountEntry</a></li>
-<li class="toctree-l2"><a class="reference internal" href="umbp.html#usage-examples">Usage Examples</a></li>
-<li class="toctree-l2"><a class="reference internal" href="umbp.html#end-to-end-example">End-to-End Example</a></li>
-</ul>
-</li>
+<p class="caption" role="heading"><span class="caption-text">Developer Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MORI_JIT_ARCHITECTURE.html">JIT compilation framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MORI_JIT_V2_DESIGN.html">JIT v2 (in Chinese)</a></li>
 </ul>
 
         </div>
@@ -320,7 +156,7 @@
              
   <section id="communication-apis">
 <h1>Communication APIs<a class="headerlink" href="#communication-apis" title="Link to this heading"></a></h1>
-<p>MORI provides three communication layers, each targeting different use cases.</p>
+<p>MORI’s communication layers, each targeting a different use case.</p>
 <section id="mori-ep-expert-parallelism">
 <h2>MORI-EP (Expert Parallelism)<a class="headerlink" href="#mori-ep-expert-parallelism" title="Link to this heading"></a></h2>
 <p>Dispatch and combine kernels for MoE expert parallelism.</p>
@@ -361,6 +197,10 @@
 <td><p>4</p></td>
 <td><p>Async low-latency with pipelining</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IntraNodeLL</span></code></p></td>
+<td><p>5</p></td>
+<td><p>Single-node low-latency, for small token counts</p></td>
+</tr>
 </tbody>
 </table>
 <p><strong>EpDispatchCombineOp methods:</strong></p>
@@ -398,7 +238,326 @@
 </tr>
 </tbody>
 </table>
-<p>See <a class="reference external" href="../MORI-EP-GUIDE.md">MORI-EP Guide</a> for full API reference.</p>
+<p>See <a class="reference internal" href="../MORI-EP-GUIDE.html"><span class="doc">MORI-EP Guide</span></a> for full API reference.</p>
+<section id="asyncll-v2-sdma-overlap">
+<h3>AsyncLL v2 SDMA overlap<a class="headerlink" href="#asyncll-v2-sdma-overlap" title="Link to this heading"></a></h3>
+<p>The HIP backend of <code class="docutils literal notranslate"><span class="pre">mori.ops.dispatch_combine_v2</span></code> supports
+<code class="docutils literal notranslate"><span class="pre">async_ll=True,</span> <span class="pre">async_ll_transport=&quot;sdma&quot;</span></code>. Run independent computation
+between <code class="docutils literal notranslate"><span class="pre">dispatch_send()</span></code> and <code class="docutils literal notranslate"><span class="pre">dispatch_recv()</span></code>, and between
+<code class="docutils literal notranslate"><span class="pre">combine_send()</span></code> and <code class="docutils literal notranslate"><span class="pre">combine_recv()</span></code>. Receive data and counts are ready
+after the corresponding receive phase completes on the stream.</p>
+<p>SDMA queues are shared per GPU pair by all ops in a process. When two ops
+interleave on one stream (single-stream two-batch overlap), set
+<code class="docutils literal notranslate"><span class="pre">async_ll_own_sdma_queue=True</span></code> on both so a receive does not wait for the
+other op’s send. When the ops run on separate streams the option is not a
+clear win: a two-op microbenchmark gets slower, while DeepSeek-V4 prefill with
+two-stream two-batch overlap got faster. It is off by default; measure your
+workload before turning it on there. Only the <code class="docutils literal notranslate"><span class="pre">&quot;sdma&quot;</span></code> transport uses it.</p>
+<p>On a single gfx950 or gfx1250 node, the send phase now posts each payload followed by
+its ready notification on the same SDMA queue. The receive phase still waits
+for outgoing copies before the source buffers can be reused. Zero-token peers
+also exchange notifications. The redundant dispatch receive-count reset is
+omitted because the receive copy writes the total, including zero.</p>
+<p>These options are read once when an op is constructed:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Environment variable</p></th>
+<th class="head"><p>Default and effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_EARLY_NOTIFY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code> on single-node gfx950 and gfx1250 SDMA; <code class="docutils literal notranslate"><span class="pre">0</span></code> elsewhere. Posts
+notifications in the send phase. Other architectures can opt in with
+<code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_SKIP_RESET</span></code></p></td>
+<td><p>No longer has an effect. It skipped the host-side <code class="docutils literal notranslate"><span class="pre">total_recv</span></code> reset
+before each dispatch; that reset has been removed for every kernel
+family (the dispatch kernels now produce the count themselves), and
+AsyncLL’s receive copy always assigned it. Still accepted, so existing
+settings do not fail.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_FUSED_RECV</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code>. Set <code class="docutils literal notranslate"><span class="pre">1</span></code> to fold receive waits into the copy passes. One wave
+per block waits, then an acquire and block barrier release the copy waves.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_FUSED_RECV_BLOCKS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code>, meaning half the compute units this process may use: the
+device’s, or its share under <code class="docutils literal notranslate"><span class="pre">HSA_CU_MASK</span></code>. Grid ceiling for the
+fused receive copies; ignored unless <code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_FUSED_RECV=1</span></code>.
+The former name, <code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_FUSED_RECV_CTAS</span></code>, is still accepted.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_DIRECT</span></code></p></td>
+<td><p>Unset: on for an op on gfx950 without a quantized combine (the
+segmented layout directly, the compact one through
+<code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_COMPACT_RESERVE</span></code>), off otherwise. <code class="docutils literal notranslate"><span class="pre">1</span></code> turns it on
+(also on gfx942), <code class="docutils literal notranslate"><span class="pre">0</span></code> off, which also turns compact reserve off. Direct sources have the copy engines read the tokens where the
+caller left them: dispatch posts each peer’s rows from the input, one
+packet per run of adjacent source tokens (and, in the segmented layout,
+one more for the run’s scale rows), and combine posts each peer’s rows
+from the expert output, so neither send phase gathers them first. The
+dispatch input and scales and the combine input are read until the
+matching <code class="docutils literal notranslate"><span class="pre">dispatch_recv</span></code> / <code class="docutils literal notranslate"><span class="pre">combine_recv</span></code>: do not write them in between,
+and do not pass a tensor this op returns from a receive as the dispatch
+input. The op’s arena then leaves out the send staging the engines no
+longer read, about a third of it, so every rank must use the same
+value. Needs early notification; ignored
+without it. <code class="docutils literal notranslate"><span class="pre">1</span></code> is refused with a quantized combine (<code class="docutils literal notranslate"><span class="pre">quant_type</span></code>),
+which is packed on the send side. gfx942 and gfx950 only.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_FUSE_META</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code>. With direct sources (<code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_DIRECT</span></code>) on an op whose
+<code class="docutils literal notranslate"><span class="pre">async_ll_recv_layout</span></code> resolves to <code class="docutils literal notranslate"><span class="pre">&quot;segmented&quot;</span></code>, slot assignment
+also writes the metadata rows, so a segmented round’s <code class="docutils literal notranslate"><span class="pre">dispatch_send</span></code>
+runs two passes instead of three; compact reserve needs it. <code class="docutils literal notranslate"><span class="pre">0</span></code> keeps
+the separate metadata pass, and on a compact op also turns compact
+reserve off, which changes the arena, so every rank must use the same
+value. Otherwise ignored without direct sources.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_COMPACT_RESERVE</span></code></p></td>
+<td><p>Applies to a compact op with early notification (single-node SDMA);
+segmented, LSA and multi-node ops ignore it. Unset: on for such an op on
+gfx950 without a <code class="docutils literal notranslate"><span class="pre">quant_type</span></code> unless <code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_DIRECT</span></code> or
+<code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_FUSE_META</span></code> is <code class="docutils literal notranslate"><span class="pre">0</span></code>; <code class="docutils literal notranslate"><span class="pre">0</span></code> turns it off; <code class="docutils literal notranslate"><span class="pre">1</span></code> requires
+it, and is refused there on another arch, with a <code class="docutils literal notranslate"><span class="pre">quant_type</span></code>, or with
+either of those set to <code class="docutils literal notranslate"><span class="pre">0</span></code>. Each source reserves its rows’
+range in every receiver’s recv views with one remote atomic per peer,
+and the copy engines place rows, scales and metadata there, so
+<code class="docutils literal notranslate"><span class="pre">dispatch_recv</span></code> copies nothing. Direct sources and fused metadata
+come with it. The views keep the compact contract, a dense prefix of
+<code class="docutils literal notranslate"><span class="pre">total_recv</span></code> rows located by the reverse map, but sources appear in
+arrival order (each source’s rows contiguous, in slot order), and since
+peers write them the views are valid only until this rank’s
+<code class="docutils literal notranslate"><span class="pre">combine_send</span></code>. A combine input inside the recv views (an expert run
+in place on them) is first copied to <code class="docutils literal notranslate"><span class="pre">combine_in_view()</span></code>; any other
+tensor, or <code class="docutils literal notranslate"><span class="pre">combine_in_view()</span></code> itself, is sent in place. The arena
+leaves out the dispatch landing, so every rank must use the same value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_SEND_BLOCKS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code>, meaning the whole device. Grid ceiling for the send-side copy
+passes: slot assignment and the dispatch and combine gathers (not the
+LSA transport’s fused dispatch gather). A positive value is rounded down
+to a multiple of the world size, and up to the world size if smaller; it
+never widens a pass’s default grid. With direct sources and
+fused metadata (<code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_FUSE_META</span></code>, on by default) in the
+segmented layout, or with compact reserve, it also
+sets the send transfer’s blocks per peer,
+ceiling / world size (one when 0), up to the device.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_RECV_BLOCKS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code>, meaning the whole device. Grid ceiling for the receive-side copy
+passes: the dispatch and combine receive copies, in either receive
+layout. Rounded like <code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_SEND_BLOCKS</span></code>. On gfx942 and gfx950
+the segmented <code class="docutils literal notranslate"><span class="pre">dispatch_recv</span></code>, which copies no tokens, already runs
+on at most two rows per thread of its largest round, world size times
+the largest segment stride (16 blocks of 1024 threads at EP8 and 4096
+tokens per rank); the ceiling only lowers that. With
+<code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_FUSED_RECV=1</span></code> the lower of this and the fused receive
+ceiling (<code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_FUSED_RECV_BLOCKS</span></code>, half the usable compute units
+by default) applies.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_SEND_BLOCKS_SCHEDULE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_RECV_BLOCKS_SCHEDULE</span></code></p></td>
+<td><p>Unset: one ceiling per op, from the two variables above. Set to
+<code class="docutils literal notranslate"><span class="pre">tokens:blocks</span></code> pairs, for example <code class="docutils literal notranslate"><span class="pre">128:64,0:128</span></code>, to pick the
+ceiling per call: the first pair with T &lt;= <code class="docutils literal notranslate"><span class="pre">tokens</span></code> applies,
+<code class="docutils literal notranslate"><span class="pre">tokens</span></code> 0 matches any T, and a T past every bound keeps the single
+ceiling. The send schedule uses the call’s token count; the receive
+schedule uses the matching send’s token count, or the segment stride
+for a segmented <code class="docutils literal notranslate"><span class="pre">dispatch_recv</span></code>. <code class="docutils literal notranslate"><span class="pre">blocks</span></code> follows the rounding above
+and 0 means no ceiling. All entries share one compiled module.</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_EARLY_NOTIFY</span></code>, <code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_SKIP_RESET</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_FUSED_RECV</span></code>, <code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_DIRECT</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_FUSE_META</span></code> and <code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_COMPACT_RESERVE</span></code> accept <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code>; the <code class="docutils literal notranslate"><span class="pre">*_BLOCKS</span></code> variables
+accept a non-negative integer and the schedules a comma-separated list of
+<code class="docutils literal notranslate"><span class="pre">tokens:blocks</span></code> pairs. Skipping the reset or fusing receive requires
+early notification. Set the first three to <code class="docutils literal notranslate"><span class="pre">0</span></code> for the legacy sequence.
+LSA and multi-node ops retain their existing protocol and ignore the SDMA
+options; <code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_SEND_BLOCKS</span></code> and <code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_RECV_BLOCKS</span></code> apply to
+every AsyncLL op. The resolved notification mode is part of every native Plan’s
+configuration and generated source, so different ops can coexist without
+changing the protocol of an already constructed Plan.</p>
+<p>Migrating from earlier releases: on single-node gfx950 SDMA without a
+<code class="docutils literal notranslate"><span class="pre">quant_type</span></code>, an AsyncLL op runs direct sources (segmented layout) or compact
+reserve (compact layout) by default. Three behaviors a caller may rely on change:</p>
+<ul class="simple">
+<li><p>Compact row order. Sources appear in arrival order, so the row order of the
+compact recv views can differ between runs; each source’s rows stay
+contiguous. Locate a row through the reverse map, not by its position.</p></li>
+<li><p>Compact recv view lifetime. Peers write the compact recv views (tokens,
+indices, weights, scales, reverse map), so they are valid only until this
+rank’s <code class="docutils literal notranslate"><span class="pre">combine_send</span></code>, not until the next dispatch. Copy what is needed
+later before <code class="docutils literal notranslate"><span class="pre">combine_send</span></code>.</p></li>
+<li><p>Source buffers, in both layouts. The copy engines read the dispatch input
+and scales until <code class="docutils literal notranslate"><span class="pre">dispatch_recv</span></code>, and the combine input until
+<code class="docutils literal notranslate"><span class="pre">combine_recv</span></code>, so do not write them in between. The op keeps them alive
+until then.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_COMPACT_RESERVE=0</span></code> restores the earlier compact behavior, and
+<code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_DIRECT=0</span></code> restores the earlier source-buffer behavior in both
+layouts. Neither is checked at run time.</p>
+<p>For two-batch overlap on the fewest compute units on gfx950, either receive
+layout works: the segmented one turns on direct sources by default, and the
+compact one compact reserve, which runs the same send and combine passes and
+keeps the dense compact views (on gfx942 use the segmented layout with
+<code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_DIRECT=1</span></code>). Add <code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_FUSED_RECV=1</span></code> when
+both micro-batches run on one stream (see below), with schedules such as
+<code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_SEND_BLOCKS_SCHEDULE=1024:8,0:32</span></code> and
+<code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_RECV_BLOCKS_SCHEDULE=128:64,0:128</span></code>. Both send phases then run on
+eight blocks, the dispatch receive only marks the unused rows of each segment
+on its own small grid (compact reserve: one block, nothing to mark), and the
+combine receive, the one phase whose time follows
+its block count, is sized by the token count. The send schedule assumes direct
+sources: without them the send passes gather the token rows and need the whole
+device.</p>
+<p>The default targets single-node gfx950 and gfx1250 overlap. On MI355X (gfx950,
+EP8, hidden 7168, top-6), early notification beat the legacy sequence at every
+token count from 128 to 4096: by 2-5% on one stream and 3-11% with two
+overlapping streams. Receive fusion remains opt-in because its additional
+benefit depends on the token count and compute window.</p>
+<p>Receive fusion is a single-stream optimisation. A fused receive copy waits for
+its peers inside every block, so its whole grid stays resident for the wait. When
+two micro-batches overlap on two streams (two-batch overlap), that grid can
+crowd out the send pass the other stream must run before any peer’s wait can
+end, and the ranks deadlock. The grid ceiling makes this unlikely but cannot
+rule it out: it is sized from the compute units the process may use, not from
+those another stream, kernel or process is occupying at the time.</p>
+<p>Do not combine receive fusion with micro-batches on two streams, especially
+when the device may be shared. On MI355X, two streams gained nothing from
+fusion over early notification, so dual-stream callers should use early
+notification alone, which is the gfx950 default.</p>
+</section>
+<section id="v2-sdma-kernel-family">
+<h3>v2 SDMA kernel family<a class="headerlink" href="#v2-sdma-kernel-family" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">v2_sdma=True</span></code> in <code class="docutils literal notranslate"><span class="pre">EpDispatchCombineConfig</span></code> moves every byte between ranks
+with the SDMA copy engines, so the transfers occupy no compute units. Dispatch is
+one launch: one block per peer reserves its rows in the peer’s output and posts
+them straight from the input, so the receive side copies nothing. Combine is one
+launch or two (<code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_COMBINE</span></code> below). The recv views, <code class="docutils literal notranslate"><span class="pre">total_recv</span></code>,
+the routing handle and the combine output, weight fold
+(<code class="docutils literal notranslate"><span class="pre">combine(...,</span> <span class="pre">weights=...)</span></code>) included, match the v2 intranode kernels; only
+the order of the received rows can differ. <code class="docutils literal notranslate"><span class="pre">kernel_config()</span></code> reports the family
+<code class="docutils literal notranslate"><span class="pre">&quot;v2_sdma&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">capabilities</span></code> contains <code class="docutils literal notranslate"><span class="pre">&quot;v2_sdma&quot;</span></code>.</p>
+<p>Like <code class="docutils literal notranslate"><span class="pre">async_ll</span></code>, it is an op-level switch rather than a <code class="docutils literal notranslate"><span class="pre">*_kernel</span></code> value,
+because it needs host resources of its own: a device communicator with SDMA
+queues only (no GDA connections, signals or counters). It does not combine with
+<code class="docutils literal notranslate"><span class="pre">async_ll</span></code>.</p>
+<p>A dispatch with <code class="docutils literal notranslate"><span class="pre">routing=</span></code> replays the routing of the op’s last
+<code class="docutils literal notranslate"><span class="pre">dispatch(return_routing=True)</span></code> on every rank, with that dispatch’s indices (as
+for the v2 kernels): the rows land where that round put them, with no count or
+reservation. Only the handle of the op’s last fresh dispatch replays; one from an
+earlier round, one after a dispatch without <code class="docutils literal notranslate"><span class="pre">return_routing</span></code> or after
+<code class="docutils literal notranslate"><span class="pre">reset()</span></code>, and one rebuilt with <code class="docutils literal notranslate"><span class="pre">from_tensors</span></code> are refused on every rank
+alike. As for every kernel, a handle that aliases the op’s buffers stays valid
+only until the next <code class="docutils literal notranslate"><span class="pre">dispatch(return_routing=True)</span></code>.</p>
+<p>The weight fold is collective: every rank passes <code class="docutils literal notranslate"><span class="pre">weights=</span></code> to the same
+<code class="docutils literal notranslate"><span class="pre">combine()</span></code>, or none does. <code class="docutils literal notranslate"><span class="pre">dispatch()</span></code> needs <code class="docutils literal notranslate"><span class="pre">indices</span></code> on every rank (an
+empty <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">topk]</span></code> tensor on a rank without tokens); a rank without tokens may
+pass <code class="docutils literal notranslate"><span class="pre">weights=None</span></code>. A rank with tokens that dispatched without weights still
+runs a weighted combine, so that its peers do not wait for it, and then raises:
+its <code class="docutils literal notranslate"><span class="pre">out_weights</span></code> are not valid.</p>
+<p>It runs on the HIP backend (picked when <code class="docutils literal notranslate"><span class="pre">kernel_backend</span></code> is unset), on one
+gfx942 or gfx950 node with <code class="docutils literal notranslate"><span class="pre">MORI_ENABLE_SDMA=1</span></code>, with a gather combine, without
+a <code class="docutils literal notranslate"><span class="pre">quant_type</span></code>, StdMoE or <code class="docutils literal notranslate"><span class="pre">low_latency=True</span></code>, and with at most 65534 tokens per
+rank. <code class="docutils literal notranslate"><span class="pre">MORI_ENABLE_SDMA</span></code> is process-wide: it also moves mori shmem’s same-host
+transport to SDMA and its heap to uncached memory. The launch geometry is fixed
+per kernel: leave <code class="docutils literal notranslate"><span class="pre">dispatch_block_num</span></code>, <code class="docutils literal notranslate"><span class="pre">combine_block_num</span></code>,
+<code class="docutils literal notranslate"><span class="pre">warp_num_per_block</span></code> and <code class="docutils literal notranslate"><span class="pre">schedule</span></code> unset (a value equal to the fixed one is
+accepted); <code class="docutils literal notranslate"><span class="pre">combine_warp_num_per_block</span></code> sets the pair receive’s block width.
+Each <code class="docutils literal notranslate"><span class="pre">dispatch()</span></code> pairs with the next <code class="docutils literal notranslate"><span class="pre">combine()</span></code>; the split calls,
+<code class="docutils literal notranslate"><span class="pre">segment_stride</span></code> and <code class="docutils literal notranslate"><span class="pre">snapshot=True</span></code> are refused.</p>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">max_num_inp_token_across_ranks</span></code> to every <code class="docutils literal notranslate"><span class="pre">dispatch()</span></code>, the same on every
+rank: it picks the round’s copy queues and combine. Without it the op picks them
+from <code class="docutils literal notranslate"><span class="pre">max_num_inp_token_per_rank</span></code> and rank 0 warns once. A value above the
+capacity is refused; one below this rank’s token count is allowed. Ranks that
+pass different values are counted by <code class="docutils literal notranslate"><span class="pre">hint_mismatches()</span></code>, but values on both
+sides of <code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_DUAL_MIN</span></code> (gfx950) or, under
+<code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_COMBINE=auto</span></code>, of <code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_STREAM_MIN</span></code> make the ranks pick
+different dispatches or combines and hang.</p>
+<p>The op shares the process’s SDMA queues with every other SDMA user in the
+process, including ops on other streams. It asks its communicator for two queues
+per peer (<code class="docutils literal notranslate"><span class="pre">q</span></code> and <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">^</span> <span class="pre">1</span></code>), or four with <code class="docutils literal notranslate"><span class="pre">v2_sdma_own_queue=True</span></code> so that
+two such ops take a pair each and neither waits behind the other’s copies; an
+own-queue op also avoids the queues of own-queue AsyncLL ops on the device while
+there are enough. <code class="docutils literal notranslate"><span class="pre">v2_sdma_queue_count</span></code>, else <code class="docutils literal notranslate"><span class="pre">MORI_SDMA_NUM_CHANNELS</span></code>, sets
+another count. The first device communicator on a communicator that asks for
+queues fixes their count, and rank 0 warns when the op got another count than it
+asked for: build an own-queue op (or any SDMA operator that needs more queues)
+first, or give it its own communicator. On MI308X (at most three queues per peer)
+the queues are not paired.</p>
+<p>On gfx950, from a <code class="docutils literal notranslate"><span class="pre">max_num_inp_token_across_ranks</span></code> of <code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_DUAL_MIN</span></code>,
+the dispatch splits each peer’s rows over queues <code class="docutils literal notranslate"><span class="pre">q</span></code> and <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">^</span> <span class="pre">1</span></code> when the
+device communicator reports them on two engines on every rank
+(<code class="docutils literal notranslate"><span class="pre">DevCommHandle.sdma_paired_engines</span></code>; rank 0 warns when they are not).
+Otherwise, and always on gfx942 (MI300X), each peer’s rows stay on one queue. The
+combine sends each peer’s replies on one queue.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Environment variable</p></th>
+<th class="head"><p>Default and effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_COMBINE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code>. <code class="docutils literal notranslate"><span class="pre">pair</span></code> sends the replies in one launch and reduces them in a
+second once all have landed. <code class="docutils literal notranslate"><span class="pre">stream</span></code> runs the combine as one launch:
+the replies go back in chunks, and each token is reduced as soon as its
+rows have landed. <code class="docutils literal notranslate"><span class="pre">auto</span></code> takes <code class="docutils literal notranslate"><span class="pre">stream</span></code> from a
+<code class="docutils literal notranslate"><span class="pre">max_num_inp_token_across_ranks</span></code> of <code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_STREAM_MIN</span></code> and
+<code class="docutils literal notranslate"><span class="pre">pair</span></code> below it. Every rank must use the same value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_STREAM_MIN</span></code></p></td>
+<td><p>From the config: the <code class="docutils literal notranslate"><span class="pre">max_num_inp_token_across_ranks</span></code> at which each link
+carries about 13 MB of replies on MI355X (gfx950) and 9 MB on MI300X
+(gfx942) at 8 ranks, times sqrt(7 / (ranks − 1)) at other sizes. A link
+carries that value × P(a token has an expert on the peer) × <code class="docutils literal notranslate"><span class="pre">hidden_dim</span></code>
+× the combine element size. For DeepSeek-R1 (hidden 7168, top-8 of 256
+experts, bf16 combine, 8 ranks) that is 1371 on MI355X and 949 on MI300X.
+Every rank must use the same value.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_DUAL_MIN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1536</span></code>. gfx950: rounds with a <code class="docutils literal notranslate"><span class="pre">max_num_inp_token_across_ranks</span></code> from this
+value run the dispatch on two queues per peer; a value above
+<code class="docutils literal notranslate"><span class="pre">max_num_inp_token_per_rank</span></code> keeps every round on one. Every rank must use
+the same value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_STREAM_BLOCKS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">64</span></code>. The streamed combine’s grid (0 means 24 blocks).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_SMALL_MAX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code>. Rounds with a <code class="docutils literal notranslate"><span class="pre">max_num_inp_token_across_ranks</span></code> up to this value
+run the small dispatch: when a rank has at most 8 rows for a peer, it sends
+the rows, their index, weight and scale rows and the count in one post
+instead of two. 0 turns it off. On gfx950 rounds from
+<code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_DUAL_MIN</span></code> run the two-queue dispatch even when this value is
+higher, and a replay never runs the small dispatch. Every rank must use the
+same value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_RECV_BLOCKS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8:8,16:16,32:32,64:64,0:0</span></code>. The pair combine’s receive grid by this rank’s
+token count, as <code class="docutils literal notranslate"><span class="pre">tokens:blocks</span></code> pairs: the first bound at or above the
+count wins, bound 0 matches any count, and blocks 0 is the receive cap.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Every grid is a multiple of the world size. The receive grids are capped at half
+the CUs the process can use (<code class="docutils literal notranslate"><span class="pre">HSA_CU_MASK</span></code> included), since a receive waits for
+its peers with its whole grid resident and must leave room for another stream’s
+sends. The <code class="docutils literal notranslate"><span class="pre">MORI_ASYNCLL_*</span></code> variables do not apply to a <code class="docutils literal notranslate"><span class="pre">v2_sdma</span></code> op. When
+<code class="docutils literal notranslate"><span class="pre">torch.distributed</span></code>’s default group is the op’s ranks, the op compares
+<code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_COMBINE</span></code>, <code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_DUAL_MIN</span></code>, <code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_STREAM_MIN</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_SMALL_MAX</span></code> and <code class="docutils literal notranslate"><span class="pre">MORI_JIT_EXTRA_FLAGS</span></code> across ranks when it is
+built and refuses ranks that differ; an invalid <code class="docutils literal notranslate"><span class="pre">MORI_V2_SDMA_*</span></code> value on one
+rank then refuses the op on every rank. It also refuses a
+<code class="docutils literal notranslate"><span class="pre">MORI_JIT_EXTRA_FLAGS</span></code> that sets <code class="docutils literal notranslate"><span class="pre">MORI_V2SDMA_DUAL</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MORI_V2SDMA_FIELDQ</span></code>, <code class="docutils literal notranslate"><span class="pre">MORI_V2SDMA_DUAL_MIN</span></code>, <code class="docutils literal notranslate"><span class="pre">MORI_V2SDMA_FIELDQ_MIN</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MORI_V2SDMA_CDUAL</span></code> or <code class="docutils literal notranslate"><span class="pre">MORI_V2SDMA_CDUAL_MIN</span></code>: the op picks the dispatch’s
+queues itself.</p>
+</section>
 </section>
 <section id="mori-shmem-symmetric-memory">
 <h2>MORI Shmem (Symmetric Memory)<a class="headerlink" href="#mori-shmem-symmetric-memory" title="Link to this heading"></a></h2>
@@ -502,7 +661,7 @@
 </tr>
 </tbody>
 </table>
-<p>See <a class="reference external" href="../MORI-SHMEM-GUIDE.md">Shmem Guide</a> for full API reference.</p>
+<p>See <a class="reference internal" href="../MORI-SHMEM-GUIDE.html"><span class="doc">Shmem Guide</span></a> for full API reference.</p>
 </section>
 <section id="mori-io-point-to-point-i-o">
 <h2>MORI-IO (Point-to-Point I/O)<a class="headerlink" href="#mori-io-point-to-point-i-o" title="Link to this heading"></a></h2>
@@ -533,7 +692,7 @@
 <td><p>Get engine descriptor for remote registration</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">create_backend(type,</span> <span class="pre">config)</span></code></p></td>
-<td><p>Create RDMA/XGMI/TCP backend</p></td>
+<td><p>Create an RDMA, XGMI, FABRIC or OFI backend (TCP only in simulation mode)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">register_remote_engine(desc)</span></code></p></td>
 <td><p>Register a remote engine</p></td>
@@ -554,13 +713,14 @@
 </table>
 <p><strong>Enums:</strong></p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">BackendType</span></code>: <code class="docutils literal notranslate"><span class="pre">Unknown</span></code>, <code class="docutils literal notranslate"><span class="pre">XGMI</span></code>, <code class="docutils literal notranslate"><span class="pre">RDMA</span></code>, <code class="docutils literal notranslate"><span class="pre">TCP</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BackendType</span></code>: <code class="docutils literal notranslate"><span class="pre">Unknown</span></code>, <code class="docutils literal notranslate"><span class="pre">XGMI</span></code>, <code class="docutils literal notranslate"><span class="pre">RDMA</span></code>, <code class="docutils literal notranslate"><span class="pre">TCP</span></code> (simulation mode only),
+<code class="docutils literal notranslate"><span class="pre">FABRIC</span></code>, <code class="docutils literal notranslate"><span class="pre">OFI</span></code> (needs MORI built with libfabric)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">StatusCode</span></code>: <code class="docutils literal notranslate"><span class="pre">SUCCESS</span></code>, <code class="docutils literal notranslate"><span class="pre">INIT</span></code>, <code class="docutils literal notranslate"><span class="pre">IN_PROGRESS</span></code>, <code class="docutils literal notranslate"><span class="pre">ERR_INVALID_ARGS</span></code>, <code class="docutils literal notranslate"><span class="pre">ERR_NOT_FOUND</span></code>, <code class="docutils literal notranslate"><span class="pre">ERR_RDMA_OP</span></code>, <code class="docutils literal notranslate"><span class="pre">ERR_BAD_STATE</span></code>, <code class="docutils literal notranslate"><span class="pre">ERR_GPU_OP</span></code></p></li>
 </ul>
-<p>See <a class="reference external" href="../MORI-IO-GUIDE.md">MORI-IO Guide</a> for full API reference.</p>
+<p>See <a class="reference internal" href="../MORI-IO-GUIDE.html"><span class="doc">MORI-IO Guide</span></a> for full API reference.</p>
 </section>
-<section id="mori-ir-device-bitcode-integration">
-<h2>MORI-IR (Device Bitcode Integration)<a class="headerlink" href="#mori-ir-device-bitcode-integration" title="Link to this heading"></a></h2>
+<section id="device-bitcode-integration-mori-ir">
+<h2>Device Bitcode Integration (mori.ir)<a class="headerlink" href="#device-bitcode-integration-mori-ir" title="Link to this heading"></a></h2>
 <p>Framework-agnostic device bitcode and ABI metadata for integrating MORI shmem
 into GPU kernel frameworks (Triton, FlyDSL, MLIR, custom HIP, etc.).</p>
 <p><strong>Imports:</strong></p>
@@ -663,7 +823,7 @@ into GPU kernel frameworks (Triton, FlyDSL, MLIR, custom HIP, etc.).</p>
 </tr>
 </tbody>
 </table>
-<p>See <a class="reference external" href="../MORI-IR-GUIDE.md">MORI-IR Guide</a> for full device function table and integration examples.</p>
+<p>See the <a class="reference internal" href="../MORI-SHMEM-GUIDE.html"><span class="doc">Shmem Guide</span></a> for the full device function table and integration examples.</p>
 </section>
 </section>
 
@@ -671,14 +831,16 @@ into GPU kernel frameworks (Triton, FlyDSL, MLIR, custom HIP, etc.).</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../MORI-IO-BENCHMARK.html" class="btn btn-neutral float-left" title="MORI-IO Benchmark" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../PROFILER.html" class="btn btn-neutral float-left" title="MORI-VIZ (Visualizer)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="profiler.html" class="btn btn-neutral float-right" title="MORI-VIZ Kernel Profiler" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, AMD.</p>
+    <p>&#169; Copyright 2026, AMD.
+      <span class="lastupdated">Last updated on 2026-12-28.
+      </span></p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

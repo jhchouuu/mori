@@ -6,19 +6,20 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UMBP Master Client &mdash; MORI 0.1.0 documentation</title>
+  <title>UMBP Master Client &mdash; MORI development (75550924) documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/documentation_options.js?v=2864689e"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="MORI JIT Compilation Framework" href="../MORI_JIT_ARCHITECTURE.html" />
     <link rel="prev" title="MORI-VIZ Kernel Profiler" href="profiler.html" /> 
 </head>
 
@@ -43,240 +44,75 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../installation.html#requirements">Requirements</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../installation.html#installation-methods">Installation Methods</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../installation.html#from-source">From Source</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Install MORI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../installation.html#environment-variables">Environment Variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../installation.html#verification">Verification</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../installation.html#troubleshooting">Troubleshooting</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#mori-ep-dispatch-and-combine">MORI-EP: Dispatch and Combine</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#mori-io-point-to-point-transfers">MORI-IO: Point-to-Point Transfers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#mori-shmem-symmetric-memory">MORI Shmem: Symmetric Memory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#mori-ir-device-bitcode-for-gpu-kernels">MORI-IR: Device Bitcode for GPU Kernels</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#profiling-with-mori-viz">Profiling with MORI-VIZ</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#next-steps">Next Steps</a></li>
-</ul>
-</li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">User Guides</span></p>
+<p class="caption" role="heading"><span class="caption-text">MORI-EP</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../MORI-EP-GUIDE.html">MORI-EP User Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#quick-reference">Quick Reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#kernel-types">1. Kernel Types</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#configuration">2. Configuration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#epdispatchcombineconfig">EpDispatchCombineConfig</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-EP-GUIDE.html">User guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ep_backends.html">Choosing an API and backend</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-EP-BENCHMARK.html">Benchmark</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../EPv2_PERF.html">V1 vs V2 inter-node performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rdma_bandwidth_utilization.html">RDMA bandwidth in the kernels</a></li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#operator-api">3. Operator API</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#epdispatchcombineop">EpDispatchCombineOp</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#dispatch">dispatch()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#combine">combine()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#split-dispatch-combine-send-recv">Split dispatch/combine (send + recv)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#reset">reset()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#get-dispatch-src-token-pos">get_dispatch_src_token_pos()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#get-registered-combine-input-buffer">get_registered_combine_input_buffer()</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#standard-moe-compatibility-deepep">4. Standard MoE Compatibility (DeepEP)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#dispatch-standard-moe">dispatch_standard_moe()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#combine-standard-moe">combine_standard_moe()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#convert-dispatch-output">convert_dispatch_output()</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#convert-combine-input">convert_combine_input()</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#initialization">5. Initialization</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#method-1-pytorch-process-group-recommended">Method 1: PyTorch Process Group (Recommended)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#method-2-unique-id-no-pytorch-distributed">Method 2: Unique ID (No PyTorch Distributed)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#launch-configuration">6. Launch Configuration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#manual-mode-default">Manual Mode (Default)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#auto-mode">Auto Mode</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#complete-example">7. Complete Example</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#environment-variables">8. Environment Variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#benchmarking">9. Benchmarking</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#intra-node">Intra-node</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#inter-node">Inter-node</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#reference-performance-deepseek-v3-config">Reference Performance (DeepSeek V3 config)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#tuning">10. Tuning</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#overview">Overview</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#tuning-config-files">Tuning Config Files</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#intra-node-tuning">Intra-node Tuning</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#inter-node-tuning">Inter-node Tuning</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-GUIDE.html#tuning-on-a-new-gpu-platform">Tuning on a New GPU Platform</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#profiling-with-mori-viz">11. Profiling with MORI-VIZ</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#framework-integration">12. Framework Integration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#build-options">Build Options</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-GUIDE.html#source-files">Source Files</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html">MORI Shmem Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#quick-reference">Quick Reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#concepts">1. Concepts</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#symmetric-memory">Symmetric Memory</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#processing-element-pe">Processing Element (PE)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#symmetric-heap">Symmetric Heap</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#initialization">2. Initialization</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#method-1-pytorch-process-group-recommended">Method 1: PyTorch Process Group (Recommended)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#method-2-unique-id-no-pytorch-distributed">Method 2: Unique ID (No PyTorch Distributed)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#method-3-mpi-communicator-c-mpi-environments">Method 3: MPI Communicator (C++ / MPI environments)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#initialization-comparison">Initialization Comparison</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#finalization">Finalization</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#query-apis">3. Query APIs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#memory-management">4. Memory Management</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#allocating-symmetric-memory">Allocating Symmetric Memory</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#freeing-symmetric-memory">Freeing Symmetric Memory</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#registering-existing-buffers">Registering Existing Buffers</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#p2p-address-translation">5. P2P Address Translation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#synchronization">6. Synchronization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#hip-module-init-triton-integration">7. HIP Module Init (Triton Integration)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#initialization-flags">8. Initialization Flags</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#environment-variables">Environment Variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html#source-files">Source Files</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../MORI-IR-GUIDE.html">MORI-IR Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#architecture">Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#host-side-python-api">1. Host-Side Python API</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#mori-ir-framework-agnostic"><code class="docutils literal notranslate"><span class="pre">mori.ir</span></code> (framework-agnostic)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#mori-ir-triton-triton-specific-reference-backend"><code class="docutils literal notranslate"><span class="pre">mori.ir.triton</span></code> (Triton-specific reference backend)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#device-bitcode">2. Device Bitcode</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#device-functions">3. Device Functions</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#query">Query</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#point-to-point">Point-to-Point</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#putnbi-thread-warp-block">PutNbi (Thread / Warp / Block)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#putnbi-with-signal">PutNbi with Signal</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#immediate-put">Immediate Put</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#atomics">Atomics</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#wait">Wait</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IR-GUIDE.html#synchronization">Synchronization</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#integration-example-triton">4. Integration Example: Triton</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#integration-example-raw-bitcode-no-framework">5. Integration Example: Raw Bitcode (no framework)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#bitcode-jit-compilation">6. Bitcode JIT Compilation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#examples">7. Examples</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#testing">8. Testing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IR-GUIDE.html#known-limitations">Known Limitations</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../MORI-IO-GUIDE.html">MORI-IO Introduction</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#design-concepts">Design &amp; Concepts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#workflow">Workflow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#architecture">Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#python-api-quick-reference">Python API Quick Reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#example-basic-read-write">Example: Basic Read/Write</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#environment-configuration">Environment &amp; Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-GUIDE.html#source-files">Source Files</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../PROFILER.html">MORI-VIZ (Visualizer)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../PROFILER.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../PROFILER.html#overview">Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../PROFILER.html#instrumentation">Instrumentation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../PROFILER.html#include-headers">1. Include Headers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../PROFILER.html#define-profiler-context">2. Define Profiler Context</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../PROFILER.html#add-trace-points">3. Add Trace Points</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../PROFILER.html#build-code-generation">Build &amp; Code Generation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../PROFILER.html#enabling-the-profiler">Enabling the Profiler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../PROFILER.html#code-generation">Code Generation</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../PROFILER.html#python-analysis">Python Analysis</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../PROFILER.html#device-side-elapsed-time-measurement">Device-side Elapsed Time Measurement</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../PROFILER.html#viewing-the-trace">Viewing the Trace</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../PROFILER.html#best-practices">Best Practices</a></li>
-</ul>
-</li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Benchmarks</span></p>
+<p class="caption" role="heading"><span class="caption-text">MORI-FUSED</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../MORI-EP-BENCHMARK.html">MORI-EP Benchmark</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#intra-node">Intra-node</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#profiling-intranode-kernels">Profiling intranode kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-CCO-FUSED-OPS-GUIDE.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-gemm-ar.html">GEMM + all-reduce</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-gemm-rs.html">GEMM + reduce-scatter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-gemm-a2a.html">GEMM + all-to-all</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-gemm-ag.html">GEMM + all-gather</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-ag-gemm.html">All-gather + GEMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-a2a-gemm.html">All-to-all + GEMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-mega-moe.html">Dispatch + MoE + combine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-hooks.html">Attaching your own GEMM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../fused-tests-and-benchmarks.html">Tests and benchmarks</a></li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#inter-node">Inter-node</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#nic-selection">NIC Selection</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#bandwidth-computation">Bandwidth Computation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#rdma-bandwidth">RDMA bandwidth</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#algo-bw-vs-physical-bw">Algo BW vs Physical BW</a></li>
+<p class="caption" role="heading"><span class="caption-text">MORI-SHMEM</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-SHMEM-GUIDE.html">SHMEM guide</a></li>
 </ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#nvl-xgmi-bandwidth">NVL / XGMI bandwidth</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#why-deepep-and-mori-rdma-token-counts-are-equivalent">Why DeepEP and Mori RDMA token counts are equivalent</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#combine">Combine</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#reference-print-bw-values-py">Reference: <code class="docutils literal notranslate"><span class="pre">print_bw_values.py</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#profiling-internode-kernels">Profiling Internode Kernels</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-EP-BENCHMARK.html#analyzing-traces-with-analyze-ep-kernel-trace-py">Analyzing traces with <code class="docutils literal notranslate"><span class="pre">analyze_ep_kernel_trace.py</span></code></a></li>
+<p class="caption" role="heading"><span class="caption-text">MORI-CCO</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-CCO-GUIDE.html">CCO guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cco-device-api.html">Device API for FlyDSL and Triton</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cco-examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cco-benchmarks.html">Benchmarks</a></li>
 </ul>
-</li>
+<p class="caption" role="heading"><span class="caption-text">MORI-IO</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-IO-GUIDE.html">IO guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-IO-BENCHMARK.html">Benchmark</a></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../MORI-IO-BENCHMARK.html">MORI-IO Benchmark</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#table-of-contents">Table of Contents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#benchmark-commands">Benchmark Commands</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#benchmark-arguments">Benchmark Arguments</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#results-thor2-rdma-read">Results: Thor2 RDMA Read</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#results-thor2-rdma-write">Results: Thor2 RDMA Write</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#message-size-sweep">Message Size Sweep</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#batch-size-sweep">Batch Size Sweep</a></li>
+<p class="caption" role="heading"><span class="caption-text">MORI-UMBP</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-configuration.html">Configuration and environment variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-pure-ssd-mode.html">Pure-SSD mode and multi-drive tiers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-numa-tier-placement.html">NUMA placement for a DRAM tier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-ualink-fabric.html">UALink fabric</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp/native-l1-cross-tray.html">Native L1 cross-tray sharing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp/multipart-fabric-dram.html">Multipart FABRIC DRAM pools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp/l1-writeback-reservations.html">L1 writeback reservations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp/l1-sdma-copy.html">L1 peer copies with batched SDMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-pool-rules.html">Pool rules: per-pool management policy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-pool-rules-tuning.html">Tuning pool rules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-kv-indexer-export.html">KV indexer export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-monitoring.html">Monitoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MORI-UMBP-PD-BENCHMARK.html">PD disaggregation benchmark</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UMBP-TIER-MANAGEMENT-BENCHMARK.html">Tier-management benchmark</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-simulation.html">Simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../umbp-calibration.html">Calibration</a></li>
 </ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#results-cx7-rdma-batch-size-1">Results: CX7 RDMA (Batch Size = 1)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#write">Write</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../MORI-IO-BENCHMARK.html#read">Read</a></li>
-</ul>
-</li>
-</ul>
-</li>
+<p class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../PROFILER.html">MORI-VIZ kernel profiler</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="communication.html">Communication APIs</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="communication.html#mori-ep-expert-parallelism">MORI-EP (Expert Parallelism)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="communication.html#mori-shmem-symmetric-memory">MORI Shmem (Symmetric Memory)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="communication.html#mori-io-point-to-point-i-o">MORI-IO (Point-to-Point I/O)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="communication.html#mori-ir-device-bitcode-integration">MORI-IR (Device Bitcode Integration)</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="profiler.html">MORI-VIZ Kernel Profiler</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="profiler.html#requirements">Requirements</a></li>
-<li class="toctree-l2"><a class="reference internal" href="profiler.html#usage">Usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="profiler.html#export-to-perfetto">export_to_perfetto</a></li>
-<li class="toctree-l2"><a class="reference internal" href="profiler.html#c-profiler-apis">C++ Profiler APIs</a></li>
-</ul>
-</li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">UMBP Master Client</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="communication.html">Communication APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="profiler.html">Profiler API</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">UMBP master client</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#starting-the-master-server">Starting the Master Server</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#umbptiertype">UMBPTierType</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#umbpexternalkvnodematch">UMBPExternalKvNodeMatch</a></li>
@@ -291,6 +127,11 @@
 <li class="toctree-l2"><a class="reference internal" href="#end-to-end-example">End-to-End Example</a></li>
 </ul>
 </li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MORI_JIT_ARCHITECTURE.html">JIT compilation framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MORI_JIT_V2_DESIGN.html">JIT v2 (in Chinese)</a></li>
 </ul>
 
         </div>
@@ -341,10 +182,10 @@ event forwarding normally uses the distributed UMBP client owned by
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span># After cmake build
 build/src/umbp/umbp_master
 
-# Inside an installed wheel (auto-detected by UMBPMasterClient)
-python/mori/umbp_master
+# Importing mori.umbp discovers this binary under site-packages
+mori/umbp_master
 
-# Override at runtime
+# Set the override before importing mori.umbp
 export UMBP_MASTER_BIN=/path/to/umbp_master
 </pre></div>
 </div>
@@ -378,7 +219,7 @@ export UMBP_MASTER_BIN=/path/to/umbp_master
 <p>All <code class="docutils literal notranslate"><span class="pre">UMBP_*</span></code> timing knobs (<code class="docutils literal notranslate"><span class="pre">UMBP_HEARTBEAT_TTL_SEC</span></code>, <code class="docutils literal notranslate"><span class="pre">UMBP_REAPER_INTERVAL_SEC</span></code>,
 <code class="docutils literal notranslate"><span class="pre">UMBP_LEASE_DURATION_SEC</span></code>, …) are honored at master startup and printed once as
 <code class="docutils literal notranslate"><span class="pre">[Master]</span> <span class="pre">Resolved</span> <span class="pre">timing:</span> <span class="pre">...</span></code>. See
-<a class="reference external" href="../../src/umbp/doc/runtime-env-vars.md">runtime-env-vars.md</a> for the full list.</p>
+<a class="reference external" href="https://github.com/ROCm/mori/blob/main/src/umbp/doc/runtime-env-vars.md">runtime-env-vars.md</a> for the full list.</p>
 <p><strong>Examples:</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Defaults: gRPC on 0.0.0.0:50051, metrics on 9091</span>
 ./build/src/umbp/umbp_master
@@ -396,14 +237,13 @@ export UMBP_MASTER_BIN=/path/to/umbp_master
 <p>The server exits cleanly on <code class="docutils literal notranslate"><span class="pre">SIGINT</span></code> / <code class="docutils literal notranslate"><span class="pre">SIGTERM</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">Ctrl-C</span></code> or <code class="docutils literal notranslate"><span class="pre">kill</span></code>).</p>
 <p><strong>Building the binary:</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
-cmake<span class="w"> </span>..<span class="w"> </span>-DUMBP<span class="o">=</span>ON
+cmake<span class="w"> </span>..<span class="w"> </span>-DBUILD_UMBP<span class="o">=</span>ON
 make<span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span><span class="w"> </span>umbp_master
 </pre></div>
 </div>
-<p>The Python <code class="docutils literal notranslate"><span class="pre">mori.umbp</span></code> package auto-detects <code class="docutils literal notranslate"><span class="pre">umbp_master</span></code> packaged inside the
-wheel and exports <code class="docutils literal notranslate"><span class="pre">UMBP_MASTER_BIN</span></code> to that path (see
-<code class="docutils literal notranslate"><span class="pre">mori/python/mori/umbp/__init__.py::_configure_packaged_umbp_master</span></code>). Set
-<code class="docutils literal notranslate"><span class="pre">UMBP_MASTER_BIN</span></code> explicitly to point at a custom build.</p>
+<p>Importing <code class="docutils literal notranslate"><span class="pre">mori.umbp</span></code> sets <code class="docutils literal notranslate"><span class="pre">UMBP_MASTER_BIN</span></code> to the executable
+<code class="docutils literal notranslate"><span class="pre">umbp_master</span></code> bundled in the wheel when available. To use a custom
+build, set <code class="docutils literal notranslate"><span class="pre">UMBP_MASTER_BIN</span></code> before importing the package.</p>
 <hr class="docutils" />
 <p><strong>Imports:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mori.cpp</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -494,8 +334,8 @@ routing decisions; use <code class="docutils literal notranslate"><span class="p
 <p><strong>Constructor:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">UMBPMasterClient</span><span class="p">(</span>
     <span class="n">master_address</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
-    <span class="n">node_address</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+    <span class="n">node_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+    <span class="n">node_address</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -708,8 +548,8 @@ time ranking — snapshot the counter at two points and diff:</p>
     <span class="k">if</span> <span class="n">after</span><span class="p">[</span><span class="n">h</span><span class="p">]</span> <span class="o">-</span> <span class="n">before</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
 <span class="p">}</span>
 <span class="n">recent_hottest</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">delta</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">kv</span><span class="p">:</span> <span class="n">kv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)[:</span><span class="mi">32</span><span class="p">]</span>
-<span class="c1"># delta[h] is &quot;hits during the 5-minute window&quot;.  Hashes absent from</span>
-<span class="c1"># `after` either had zero traffic in the window or were GC&#39;d from the</span>
+<span class="c1"># delta[h] is "hits during the 5-minute window".  Hashes absent from</span>
+<span class="c1"># `after` either had zero traffic in the window or were GC'd from the</span>
 <span class="c1"># hit index after UMBP_HIT_INDEX_TTL_SEC of inactivity.</span>
 </pre></div>
 </div>
@@ -772,7 +612,7 @@ request batch on the client side.</p></td>
 </tbody>
 </table>
 <p>See the
-<a class="reference external" href="../../src/umbp/doc/runtime-env-vars.md">master env-var reference</a> for the
+<a class="reference external" href="https://github.com/ROCm/mori/blob/main/src/umbp/doc/runtime-env-vars.md">master env-var reference</a> for the
 full master env-var list.</p>
 <p><strong>Where to call from.</strong>  External-KV query methods are reachable through two
 Python clients.  Both ultimately go to the same master and read the same
@@ -795,10 +635,9 @@ means “no matches <strong>or</strong> the underlying RPC failed”.  If you ne
 distinguish the two (e.g. surface oversized-batch errors), call through
 <code class="docutils literal notranslate"><span class="pre">UMBPMasterClient</span></code> instead.</p></li>
 </ul>
-<p>Both methods are also defined on <code class="docutils literal notranslate"><span class="pre">StandaloneClient</span></code>, but the standalone
-implementation is a stub that always returns an empty list and never
-contacts a master — it exists only so the <code class="docutils literal notranslate"><span class="pre">IUMBPClient</span></code> interface stays
-uniform for non-distributed deployments.</p>
+<p>In standalone-process mode the data-plane client is a
+<code class="docutils literal notranslate"><span class="pre">StandaloneProcessClient</span></code>, which forwards both methods to the node’s
+standalone server over gRPC.</p>
 <p>For placement writes, use <code class="docutils literal notranslate"><span class="pre">UMBPMasterClient.report_external_kv_blocks(node_id,</span>
 <span class="pre">hashes,</span> <span class="pre">tier)</span></code> when a scheduler or sidecar reports on behalf of a registered
 worker.  In-process distributed clients use the two-argument synchronous
@@ -843,9 +682,9 @@ inactivity or if the master restarts.</p></td>
 <span class="n">_1GB</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">UMBPMasterClient</span><span class="p">(</span>
-    <span class="s2">&quot;127.0.0.1:15558&quot;</span><span class="p">,</span>
-    <span class="n">node_id</span><span class="o">=</span><span class="s2">&quot;worker-0&quot;</span><span class="p">,</span>
-    <span class="n">node_address</span><span class="o">=</span><span class="s2">&quot;worker-0:8080&quot;</span><span class="p">,</span>
+    <span class="s2">"127.0.0.1:15558"</span><span class="p">,</span>
+    <span class="n">node_id</span><span class="o">=</span><span class="s2">"worker-0"</span><span class="p">,</span>
+    <span class="n">node_address</span><span class="o">=</span><span class="s2">"worker-0:8080"</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="c1"># Register with available DRAM capacity</span>
@@ -861,14 +700,14 @@ inactivity or if the master restarts.</p></td>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mori.cpp</span><span class="w"> </span><span class="kn">import</span> <span class="n">UMBPMasterClient</span><span class="p">,</span> <span class="n">UMBPTierType</span>
 
 <span class="n">_1GB</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
-<span class="n">master</span> <span class="o">=</span> <span class="s2">&quot;127.0.0.1:15558&quot;</span>
+<span class="n">master</span> <span class="o">=</span> <span class="s2">"127.0.0.1:15558"</span>
 
 <span class="c1"># Node A reports that it holds some KV blocks in DRAM</span>
-<span class="n">node_a</span> <span class="o">=</span> <span class="n">UMBPMasterClient</span><span class="p">(</span><span class="n">master</span><span class="p">,</span> <span class="n">node_id</span><span class="o">=</span><span class="s2">&quot;node-a&quot;</span><span class="p">,</span> <span class="n">node_address</span><span class="o">=</span><span class="s2">&quot;node-a:8080&quot;</span><span class="p">)</span>
+<span class="n">node_a</span> <span class="o">=</span> <span class="n">UMBPMasterClient</span><span class="p">(</span><span class="n">master</span><span class="p">,</span> <span class="n">node_id</span><span class="o">=</span><span class="s2">"node-a"</span><span class="p">,</span> <span class="n">node_address</span><span class="o">=</span><span class="s2">"node-a:8080"</span><span class="p">)</span>
 <span class="n">node_a</span><span class="o">.</span><span class="n">register_self</span><span class="p">({</span><span class="n">UMBPTierType</span><span class="o">.</span><span class="n">DRAM</span><span class="p">:</span> <span class="p">(</span><span class="n">_1GB</span><span class="p">,</span> <span class="n">_1GB</span><span class="p">)})</span>
 
-<span class="n">hashes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;sha256-abc&quot;</span><span class="p">,</span> <span class="s2">&quot;sha256-def&quot;</span><span class="p">,</span> <span class="s2">&quot;sha256-ghi&quot;</span><span class="p">]</span>
-<span class="n">node_a</span><span class="o">.</span><span class="n">report_external_kv_blocks</span><span class="p">(</span><span class="s2">&quot;node-a&quot;</span><span class="p">,</span> <span class="n">hashes</span><span class="p">,</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">DRAM</span><span class="p">)</span>
+<span class="n">hashes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"sha256-abc"</span><span class="p">,</span> <span class="s2">"sha256-def"</span><span class="p">,</span> <span class="s2">"sha256-ghi"</span><span class="p">]</span>
+<span class="n">node_a</span><span class="o">.</span><span class="n">report_external_kv_blocks</span><span class="p">(</span><span class="s2">"node-a"</span><span class="p">,</span> <span class="n">hashes</span><span class="p">,</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">DRAM</span><span class="p">)</span>
 
 <span class="c1"># Node B queries which nodes hold these blocks</span>
 <span class="n">node_b</span> <span class="o">=</span> <span class="n">UMBPMasterClient</span><span class="p">(</span><span class="n">master</span><span class="p">)</span>
@@ -876,30 +715,30 @@ inactivity or if the master restarts.</p></td>
 
 <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">matches</span><span class="p">:</span>
     <span class="n">per_tier</span> <span class="o">=</span> <span class="p">{</span><span class="n">t</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">hs</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">hs</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">hashes_by_tier</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
-    <span class="n">peer</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">peer_address</span> <span class="ow">or</span> <span class="s2">&quot;&lt;no PeerService&gt;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;node </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">node_id</span><span class="si">}</span><span class="s2"> @ </span><span class="si">{</span><span class="n">peer</span><span class="si">}</span><span class="s2"> has </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">matched_hash_count</span><span class="p">()</span><span class="si">}</span><span class="s2"> blocks: </span><span class="si">{</span><span class="n">per_tier</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="c1"># → &quot;node node-a @ &lt;no PeerService&gt; has 3 blocks: {&#39;DRAM&#39;: 3}&quot;</span>
+    <span class="n">peer</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">peer_address</span> <span class="ow">or</span> <span class="s2">"&lt;no PeerService&gt;"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"node </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">node_id</span><span class="si">}</span><span class="s2"> @ </span><span class="si">{</span><span class="n">peer</span><span class="si">}</span><span class="s2"> has </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">matched_hash_count</span><span class="p">()</span><span class="si">}</span><span class="s2"> blocks: </span><span class="si">{</span><span class="n">per_tier</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="c1"># → "node node-a @ &lt;no PeerService&gt; has 3 blocks: {'DRAM': 3}"</span>
 </pre></div>
 </div>
 <p><strong>Revoking blocks when one tier is evicted:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># GPU was evicted but the host (DRAM) mirror is still alive — drop only</span>
 <span class="c1"># the HBM bucket; node-a stays in the index with its DRAM bucket intact.</span>
-<span class="n">evicted</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;sha256-abc&quot;</span><span class="p">,</span> <span class="s2">&quot;sha256-def&quot;</span><span class="p">]</span>
-<span class="n">node_a</span><span class="o">.</span><span class="n">revoke_external_kv_blocks</span><span class="p">(</span><span class="s2">&quot;node-a&quot;</span><span class="p">,</span> <span class="n">evicted</span><span class="p">,</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">HBM</span><span class="p">)</span>
+<span class="n">evicted</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"sha256-abc"</span><span class="p">,</span> <span class="s2">"sha256-def"</span><span class="p">]</span>
+<span class="n">node_a</span><span class="o">.</span><span class="n">revoke_external_kv_blocks</span><span class="p">(</span><span class="s2">"node-a"</span><span class="p">,</span> <span class="n">evicted</span><span class="p">,</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">HBM</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Bulk revoke when an entire tier is wiped:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Storage backend was cleared — drop every SSD bucket this node has in</span>
 <span class="c1"># one RPC.  HBM and DRAM buckets are untouched.</span>
-<span class="n">node_a</span><span class="o">.</span><span class="n">revoke_all_external_kv_blocks_at_tier</span><span class="p">(</span><span class="s2">&quot;node-a&quot;</span><span class="p">,</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">SSD</span><span class="p">)</span>
+<span class="n">node_a</span><span class="o">.</span><span class="n">revoke_all_external_kv_blocks_at_tier</span><span class="p">(</span><span class="s2">"node-a"</span><span class="p">,</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">SSD</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><strong>Same node holding the same blocks on multiple tiers:</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># write_through created a CPU mirror while the GPU copy is still alive</span>
 <span class="c1"># — report both tiers; the master keeps both buckets.</span>
-<span class="n">hashes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;sha256-prefix-0&quot;</span><span class="p">,</span> <span class="s2">&quot;sha256-prefix-1&quot;</span><span class="p">]</span>
-<span class="n">node_a</span><span class="o">.</span><span class="n">report_external_kv_blocks</span><span class="p">(</span><span class="s2">&quot;node-a&quot;</span><span class="p">,</span> <span class="n">hashes</span><span class="p">,</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">HBM</span><span class="p">)</span>
-<span class="n">node_a</span><span class="o">.</span><span class="n">report_external_kv_blocks</span><span class="p">(</span><span class="s2">&quot;node-a&quot;</span><span class="p">,</span> <span class="n">hashes</span><span class="p">,</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">DRAM</span><span class="p">)</span>
+<span class="n">hashes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"sha256-prefix-0"</span><span class="p">,</span> <span class="s2">"sha256-prefix-1"</span><span class="p">]</span>
+<span class="n">node_a</span><span class="o">.</span><span class="n">report_external_kv_blocks</span><span class="p">(</span><span class="s2">"node-a"</span><span class="p">,</span> <span class="n">hashes</span><span class="p">,</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">HBM</span><span class="p">)</span>
+<span class="n">node_a</span><span class="o">.</span><span class="n">report_external_kv_blocks</span><span class="p">(</span><span class="s2">"node-a"</span><span class="p">,</span> <span class="n">hashes</span><span class="p">,</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">DRAM</span><span class="p">)</span>
 
 <span class="n">matches</span> <span class="o">=</span> <span class="n">node_a</span><span class="o">.</span><span class="n">match_external_kv</span><span class="p">(</span><span class="n">hashes</span><span class="p">)</span>
 <span class="n">m</span> <span class="o">=</span> <span class="n">matches</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -909,21 +748,21 @@ inactivity or if the master restarts.</p></td>
 </div>
 <p><strong>Multiple nodes holding the same blocks (different tiers):</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">_1GB</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
-<span class="n">hashes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;sha256-shared-0&quot;</span><span class="p">,</span> <span class="s2">&quot;sha256-shared-1&quot;</span><span class="p">]</span>
+<span class="n">hashes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"sha256-shared-0"</span><span class="p">,</span> <span class="s2">"sha256-shared-1"</span><span class="p">]</span>
 
-<span class="n">node_a</span> <span class="o">=</span> <span class="n">UMBPMasterClient</span><span class="p">(</span><span class="n">master</span><span class="p">,</span> <span class="n">node_id</span><span class="o">=</span><span class="s2">&quot;node-a&quot;</span><span class="p">,</span> <span class="n">node_address</span><span class="o">=</span><span class="s2">&quot;node-a:8080&quot;</span><span class="p">)</span>
+<span class="n">node_a</span> <span class="o">=</span> <span class="n">UMBPMasterClient</span><span class="p">(</span><span class="n">master</span><span class="p">,</span> <span class="n">node_id</span><span class="o">=</span><span class="s2">"node-a"</span><span class="p">,</span> <span class="n">node_address</span><span class="o">=</span><span class="s2">"node-a:8080"</span><span class="p">)</span>
 <span class="n">node_a</span><span class="o">.</span><span class="n">register_self</span><span class="p">({</span><span class="n">UMBPTierType</span><span class="o">.</span><span class="n">DRAM</span><span class="p">:</span> <span class="p">(</span><span class="n">_1GB</span><span class="p">,</span> <span class="n">_1GB</span><span class="p">)})</span>
-<span class="n">node_a</span><span class="o">.</span><span class="n">report_external_kv_blocks</span><span class="p">(</span><span class="s2">&quot;node-a&quot;</span><span class="p">,</span> <span class="n">hashes</span><span class="p">,</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">DRAM</span><span class="p">)</span>
+<span class="n">node_a</span><span class="o">.</span><span class="n">report_external_kv_blocks</span><span class="p">(</span><span class="s2">"node-a"</span><span class="p">,</span> <span class="n">hashes</span><span class="p">,</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">DRAM</span><span class="p">)</span>
 
-<span class="n">node_b</span> <span class="o">=</span> <span class="n">UMBPMasterClient</span><span class="p">(</span><span class="n">master</span><span class="p">,</span> <span class="n">node_id</span><span class="o">=</span><span class="s2">&quot;node-b&quot;</span><span class="p">,</span> <span class="n">node_address</span><span class="o">=</span><span class="s2">&quot;node-b:8080&quot;</span><span class="p">)</span>
+<span class="n">node_b</span> <span class="o">=</span> <span class="n">UMBPMasterClient</span><span class="p">(</span><span class="n">master</span><span class="p">,</span> <span class="n">node_id</span><span class="o">=</span><span class="s2">"node-b"</span><span class="p">,</span> <span class="n">node_address</span><span class="o">=</span><span class="s2">"node-b:8080"</span><span class="p">)</span>
 <span class="n">node_b</span><span class="o">.</span><span class="n">register_self</span><span class="p">({</span><span class="n">UMBPTierType</span><span class="o">.</span><span class="n">HBM</span><span class="p">:</span> <span class="p">(</span><span class="n">_1GB</span><span class="p">,</span> <span class="n">_1GB</span><span class="p">)})</span>
-<span class="n">node_b</span><span class="o">.</span><span class="n">report_external_kv_blocks</span><span class="p">(</span><span class="s2">&quot;node-b&quot;</span><span class="p">,</span> <span class="n">hashes</span><span class="p">,</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">HBM</span><span class="p">)</span>
+<span class="n">node_b</span><span class="o">.</span><span class="n">report_external_kv_blocks</span><span class="p">(</span><span class="s2">"node-b"</span><span class="p">,</span> <span class="n">hashes</span><span class="p">,</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">HBM</span><span class="p">)</span>
 
 <span class="c1"># match_external_kv returns one entry per node; each entry breaks the</span>
 <span class="c1"># matched hashes down by every tier they live on for that node.</span>
 <span class="n">matches</span> <span class="o">=</span> <span class="n">node_a</span><span class="o">.</span><span class="n">match_external_kv</span><span class="p">(</span><span class="n">hashes</span><span class="p">)</span>
 <span class="n">matched_nodes</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="o">.</span><span class="n">node_id</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">hashes_by_tier</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">matches</span><span class="p">}</span>
-<span class="c1"># → {&quot;node-a&quot;: [UMBPTierType.DRAM], &quot;node-b&quot;: [UMBPTierType.HBM]}</span>
+<span class="c1"># → {"node-a": [UMBPTierType.DRAM], "node-b": [UMBPTierType.HBM]}</span>
 </pre></div>
 </div>
 <p><strong>Using ``match_external_kv`` for KV-cache-aware scheduling:</strong></p>
@@ -933,14 +772,14 @@ and per-hash source locations from this response.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mori.cpp</span><span class="w"> </span><span class="kn">import</span> <span class="n">UMBPMasterClient</span><span class="p">,</span> <span class="n">UMBPTierType</span>
 
-<span class="n">master</span> <span class="o">=</span> <span class="s2">&quot;127.0.0.1:15558&quot;</span>
+<span class="n">master</span> <span class="o">=</span> <span class="s2">"127.0.0.1:15558"</span>
 <span class="n">query_client</span> <span class="o">=</span> <span class="n">UMBPMasterClient</span><span class="p">(</span><span class="n">master</span><span class="p">)</span>
 
 <span class="n">query_hashes</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;sha256-prefix-0&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sha256-prefix-1&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sha256-prefix-2&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sha256-prefix-3&quot;</span><span class="p">,</span>
+    <span class="s2">"sha256-prefix-0"</span><span class="p">,</span>
+    <span class="s2">"sha256-prefix-1"</span><span class="p">,</span>
+    <span class="s2">"sha256-prefix-2"</span><span class="p">,</span>
+    <span class="s2">"sha256-prefix-3"</span><span class="p">,</span>
 <span class="p">]</span>
 <span class="n">matches</span> <span class="o">=</span> <span class="n">query_client</span><span class="o">.</span><span class="n">match_external_kv</span><span class="p">(</span><span class="n">query_hashes</span><span class="p">)</span>
 
@@ -952,9 +791,9 @@ and per-hash source locations from this response.</p>
         <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">hashes</span><span class="p">:</span>
             <span class="n">locations_by_hash</span><span class="p">[</span><span class="n">h</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;node_id&quot;</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">node_id</span><span class="p">,</span>
-                    <span class="s2">&quot;peer_address&quot;</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">peer_address</span><span class="p">,</span>
-                    <span class="s2">&quot;tier&quot;</span><span class="p">:</span> <span class="n">tier</span><span class="p">,</span>
+                    <span class="s2">"node_id"</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">node_id</span><span class="p">,</span>
+                    <span class="s2">"peer_address"</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">peer_address</span><span class="p">,</span>
+                    <span class="s2">"tier"</span><span class="p">:</span> <span class="n">tier</span><span class="p">,</span>
                 <span class="p">}</span>
             <span class="p">)</span>
 
@@ -969,19 +808,19 @@ and per-hash source locations from this response.</p>
 
     <span class="n">summaries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
         <span class="p">{</span>
-            <span class="s2">&quot;node_id&quot;</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">node_id</span><span class="p">,</span>
-            <span class="s2">&quot;matched_blocks&quot;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">best_tier_by_hash</span><span class="p">),</span>  <span class="c1"># distinct hashes</span>
-            <span class="s2">&quot;per_tier_blocks&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"node_id"</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">node_id</span><span class="p">,</span>
+            <span class="s2">"matched_blocks"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">best_tier_by_hash</span><span class="p">),</span>  <span class="c1"># distinct hashes</span>
+            <span class="s2">"per_tier_blocks"</span><span class="p">:</span> <span class="p">{</span>
                 <span class="n">tier</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">hashes</span><span class="p">))</span>
                 <span class="k">for</span> <span class="n">tier</span><span class="p">,</span> <span class="n">hashes</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">hashes_by_tier</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
             <span class="p">},</span>
             <span class="c1"># Fastest tier for each matched hash on this node.</span>
-            <span class="s2">&quot;best_tier_by_hash&quot;</span><span class="p">:</span> <span class="n">best_tier_by_hash</span><span class="p">,</span>
+            <span class="s2">"best_tier_by_hash"</span><span class="p">:</span> <span class="n">best_tier_by_hash</span><span class="p">,</span>
         <span class="p">}</span>
     <span class="p">)</span>
 
 <span class="n">not_found</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">query_hashes</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">locations_by_hash</span><span class="p">)</span>
-<span class="n">best_node</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">summaries</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="s2">&quot;matched_blocks&quot;</span><span class="p">],</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">best_node</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">summaries</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="s2">"matched_blocks"</span><span class="p">],</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 
 <span class="c1"># Example policy sketch:</span>
 <span class="c1"># - HBM hits are best routed to the same worker/rank.</span>
@@ -996,7 +835,7 @@ and per-hash source locations from this response.</p>
 <span class="k">def</span><span class="w"> </span><span class="nf">estimated_fetch_cost</span><span class="p">(</span><span class="n">summary</span><span class="p">):</span>
     <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span>
         <span class="n">tier_cost</span><span class="p">[</span><span class="n">tier</span><span class="p">]</span>
-        <span class="k">for</span> <span class="n">tier</span> <span class="ow">in</span> <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;best_tier_by_hash&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">tier</span> <span class="ow">in</span> <span class="n">summary</span><span class="p">[</span><span class="s2">"best_tier_by_hash"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
     <span class="p">)</span>
 
 <span class="n">cost_aware_node</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">summaries</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">estimated_fetch_cost</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
@@ -1012,7 +851,7 @@ with <code class="docutils literal notranslate"><span class="pre">count_as_hit=T
 gets one increment on the master:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mori.cpp</span><span class="w"> </span><span class="kn">import</span> <span class="n">UMBPMasterClient</span>
 
-<span class="n">router</span> <span class="o">=</span> <span class="n">UMBPMasterClient</span><span class="p">(</span><span class="s2">&quot;127.0.0.1:15558&quot;</span><span class="p">)</span>
+<span class="n">router</span> <span class="o">=</span> <span class="n">UMBPMasterClient</span><span class="p">(</span><span class="s2">"127.0.0.1:15558"</span><span class="p">)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">route_request</span><span class="p">(</span><span class="n">prefix_hashes</span><span class="p">):</span>
     <span class="c1"># count_as_hit=True is the ONLY thing that feeds the hit index.</span>
@@ -1034,7 +873,7 @@ universe in your caller; the master has no scan / top-N RPC.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mori.cpp</span><span class="w"> </span><span class="kn">import</span> <span class="n">UMBPMasterClient</span>
 
-<span class="n">monitor</span> <span class="o">=</span> <span class="n">UMBPMasterClient</span><span class="p">(</span><span class="s2">&quot;127.0.0.1:15558&quot;</span><span class="p">)</span>
+<span class="n">monitor</span> <span class="o">=</span> <span class="n">UMBPMasterClient</span><span class="p">(</span><span class="s2">"127.0.0.1:15558"</span><span class="p">)</span>
 
 <span class="c1"># The set of hashes you want to observe — typically the union of</span>
 <span class="c1"># hashes your workers have reported, or the prefix hashes your</span>
@@ -1054,9 +893,9 @@ universe in your caller; the master has no scan / top-N RPC.</p>
 <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
     <span class="n">counts</span> <span class="o">=</span> <span class="n">fetch_counts</span><span class="p">(</span><span class="n">monitor</span><span class="p">,</span> <span class="n">tracked_hashes</span><span class="p">)</span>
     <span class="c1"># Hashes with no recorded routing hit are absent — that is NOT the</span>
-    <span class="c1"># same as hit_count_total == 0.  Treat absent as &quot;no counted</span>
-    <span class="c1"># routing lookup yet&quot; / &quot;GC&#39;d after UMBP_HIT_INDEX_TTL_SEC of</span>
-    <span class="c1"># inactivity&quot;.</span>
+    <span class="c1"># same as hit_count_total == 0.  Treat absent as "no counted</span>
+    <span class="c1"># routing lookup yet" / "GC'd after UMBP_HIT_INDEX_TTL_SEC of</span>
+    <span class="c1"># inactivity".</span>
     <span class="n">hottest</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">kv</span><span class="p">:</span> <span class="n">kv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)[:</span><span class="mi">32</span><span class="p">]</span>
 
     <span class="c1"># What you do with `hottest` is entirely up to you — UMBP does not</span>
@@ -1143,9 +982,9 @@ lose tier information or double-count hits.</p>
             <span class="n">client</span><span class="o">.</span><span class="n">unregister_self</span><span class="p">()</span>
 
 <span class="n">_1GB</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
-<span class="k">with</span> <span class="n">registered_client</span><span class="p">(</span><span class="s2">&quot;127.0.0.1:15558&quot;</span><span class="p">,</span> <span class="s2">&quot;worker-0&quot;</span><span class="p">,</span> <span class="p">{</span><span class="n">UMBPTierType</span><span class="o">.</span><span class="n">DRAM</span><span class="p">:</span> <span class="p">(</span><span class="n">_1GB</span><span class="p">,</span> <span class="n">_1GB</span><span class="p">)})</span> <span class="k">as</span> <span class="n">c</span><span class="p">:</span>
-    <span class="n">c</span><span class="o">.</span><span class="n">report_external_kv_blocks</span><span class="p">(</span><span class="s2">&quot;worker-0&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;sha256-abc&quot;</span><span class="p">],</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">DRAM</span><span class="p">)</span>
-    <span class="n">matches</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">match_external_kv</span><span class="p">([</span><span class="s2">&quot;sha256-abc&quot;</span><span class="p">])</span>
+<span class="k">with</span> <span class="n">registered_client</span><span class="p">(</span><span class="s2">"127.0.0.1:15558"</span><span class="p">,</span> <span class="s2">"worker-0"</span><span class="p">,</span> <span class="p">{</span><span class="n">UMBPTierType</span><span class="o">.</span><span class="n">DRAM</span><span class="p">:</span> <span class="p">(</span><span class="n">_1GB</span><span class="p">,</span> <span class="n">_1GB</span><span class="p">)})</span> <span class="k">as</span> <span class="n">c</span><span class="p">:</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">report_external_kv_blocks</span><span class="p">(</span><span class="s2">"worker-0"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"sha256-abc"</span><span class="p">],</span> <span class="n">UMBPTierType</span><span class="o">.</span><span class="n">DRAM</span><span class="p">)</span>
+    <span class="n">matches</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">match_external_kv</span><span class="p">([</span><span class="s2">"sha256-abc"</span><span class="p">])</span>
 </pre></div>
 </div>
 </section>
@@ -1163,7 +1002,7 @@ python<span class="w"> </span>examples/umbp/umbp_master_client_demo.py
 </pre></div>
 </div>
 <p>The script is reproduced in full at
-<a class="reference external" href="../../examples/umbp/umbp_master_client_demo.py">examples/umbp/umbp_master_client_demo.py</a>.</p>
+<a class="reference external" href="https://github.com/ROCm/mori/blob/main/examples/umbp/umbp_master_client_demo.py">examples/umbp/umbp_master_client_demo.py</a>.</p>
 </section>
 </section>
 
@@ -1172,12 +1011,15 @@ python<span class="w"> </span>examples/umbp/umbp_master_client_demo.py
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="profiler.html" class="btn btn-neutral float-left" title="MORI-VIZ Kernel Profiler" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../MORI_JIT_ARCHITECTURE.html" class="btn btn-neutral float-right" title="MORI JIT Compilation Framework" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, AMD.</p>
+    <p>&#169; Copyright 2026, AMD.
+      <span class="lastupdated">Last updated on 2026-12-28.
+      </span></p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
